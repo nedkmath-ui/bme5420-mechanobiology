@@ -35,40 +35,40 @@ One of two main focal adhesion proteins.
 α-integrin is a transmembrane protein that connects to fibronectin.
 
 ### α-integrin — Final Results Takeaway
-Integrin proteins are the start of the connection in a focal adhesion. The α-integrin binds with the β-integrin to connect the cell inside and outside. α-integrin is responsible for binding with signaling proteins in the ECM.
+Integrin proteins are the start of the connection in a focal adhesion. The α-integrin binds with the β-integrin to connect the cell inside and outside. α-integrin is responsible for binding with specific proteins inside and outside the cell.
 
 ### α-integrin — Robot Quiz Greeting
 *What the Robot says in the speech bubble when α-integrin's quiz pops up.*
 
 ### α-integrin — Question 1 (Role: Structural vs. Signaling)
-- **Question Prompt:** *Ask whether α-integrin is primarily Structural, Signaling, or Both.*
-- **Correct Role (`structural` / `signaling` / `both`):** 
-- **Explanation (shown after answering correctly):** 
+- Question Prompt: Is α-integrin is primarily Structural, Signaling, or Both.
+- Correct Role (`structural` / `signaling` / `both`): structural
+- Explanation (shown after answering correctly): The two integrin protein are largely responsible for the FA structure.
 
 ### α-integrin — Question 2 (Function Multiple Choice)
-- **Question Prompt:** 
-- **Option A:** 
-- **Option B:** 
-- **Option C:** 
-- **Option D:** 
-- **Correct Option (`a` / `b` / `c` / `d`):** 
-- **Explanation (shown after answering correctly):** 
+- Question Prompt: A cell is interacting with the extracellular matrix (ECM) through integrin receptors. A mutation alters the extracellular portion of the alpha (α) integrin subunit but leaves the beta (β) subunit's cytoplasmic tail intact. Which function would most likely be affected?
+- Option A: Binding specificity for extracellular matrix ligands
+- Option B: Direct binding to intracellular actin filaments
+- Option C: Recruitment of talin to the integrin cytoplasmic tail
+- Option D: Activation of downstream RhoA/ROCK signaling
+- Correct Option (`a` / `b` / `c` / `d`): a
+- Explanation (shown after answering correctly): The α integrin subunit helps determine which extracellular matrix proteins the integrin can recognize and bind to. It contributes to the receptor’s ligand-binding specificity.
 
 ---
 
 ## 2. β-integrin
 
 ### β-integrin — Parts List Clue
-*1 short line shown under "β-integrin" in the Parts panel.*
+One of two main focal adhesion proteins.
 
 ### β-integrin — Wrong-Spot Hint
-*What the Robot says if a student drops β-integrin onto the wrong dotted slot.*
+β-integrin is a transmembrane protein that connects to fibronectin.
 
 ### β-integrin — Final Results Takeaway
-*1–2 sentences summarizing β-integrin in the end-of-session Results popup.*
+β-integrin connects to the α integrin subunit to create the full integrin. β-integrin's intracellular tail recruits proteins such as Talin.
 
 ### β-integrin — Robot Quiz Greeting
-*What the Robot says in the speech bubble when β-integrin's quiz pops up.*
+Lets quiz you on some β-integrin info.
 
 ### β-integrin — Question 1 (Role: Structural vs. Signaling)
 - **Question Prompt:** 
@@ -76,13 +76,13 @@ Integrin proteins are the start of the connection in a focal adhesion. The α-in
 - **Explanation (shown after answering correctly):** 
 
 ### β-integrin — Question 2 (Function Multiple Choice)
-- **Question Prompt:** 
-- **Option A:** 
-- **Option B:** 
-- **Option C:** 
-- **Option D:** 
-- **Correct Option (`a` / `b` / `c` / `d`):** 
-- **Explanation (shown after answering correctly):** 
+- Question Prompt: What is the main protein that β-integrin connects directly to within the cell?
+- Option A: p130
+- Option B: RhoA
+- Option C: Talin
+- Option D: Microtubule
+- Correct Option (`a` / `b` / `c` / `d`): C
+- Explanation (shown after answering correctly): The β-integrin is the protein mainly responsible for the physical connection within the cell in an integrin unit.
 
 ---
 
@@ -149,16 +149,16 @@ Integrin proteins are the start of the connection in a focal adhesion. The α-in
 ## 5. Talin
 
 ### Talin — Parts List Clue
-*1 short line shown under "Talin" in the Parts panel.*
+Long protein involved in intracellular binding
 
 ### Talin — Wrong-Spot Hint
-*What the Robot says if a student drops Talin onto the wrong dotted slot.*
+Connection between integrin and actin.
 
 ### Talin — Final Results Takeaway
-*1–2 sentences summarizing Talin in the end-of-session Results popup.*
+Talin is an intracellular protein that binds the β-integrin tail and connects integrins to actin, helping activate and stabilize focal adhesions. Talin plays a role in mechanotransduction by recruiting signaling proteins, interaction is essential for integrin activation and signaling and cell movement. 
 
 ### Talin — Robot Quiz Greeting
-*What the Robot says in the speech bubble when Talin's quiz pops up.*
+Let's quiz you on Talin.
 
 ### Talin — Question 1 (Role: Structural vs. Signaling)
 - **Question Prompt:** 
@@ -166,13 +166,13 @@ Integrin proteins are the start of the connection in a focal adhesion. The α-in
 - **Explanation (shown after answering correctly):** 
 
 ### Talin — Question 2 (Function Multiple Choice)
-- **Question Prompt:** 
-- **Option A:** 
-- **Option B:** 
-- **Option C:** 
-- **Option D:** 
-- **Correct Option (`a` / `b` / `c` / `d`):** 
-- **Explanation (shown after answering correctly):** 
+- Question Prompt: What happens as force is applied to Talin?
+- Option A: With a force a conformation change happens to prevent binding.
+- Option B: As forces increases, sight on Talin are exposed through domain unfolding.
+- Option C: As forces decreases, sight on Talin are exposed through domain unfolding
+- Option D: Talin is phosphorylated to bind with integrins with increasing force.
+- Correct Option (`a` / `b` / `c` / `d`): b
+- Explanation (shown after answering correctly): Domain unfolding is when mechanical force causes a protein’s folded structural region (domain) to stretch or unfold, exposing previously hidden binding sites or functional regions.
 
 ---
 
