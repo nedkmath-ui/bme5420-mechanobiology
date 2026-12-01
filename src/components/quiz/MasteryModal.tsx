@@ -72,8 +72,9 @@ export const MasteryModal: React.FC<MasteryModalProps> = ({
           </div>
           <div className="stat-tile">
             <span className="stat-value">
-              {metrics.firstTryCorrectCount} / {metrics.totalChecks} (
-              {metrics.accuracyPercent}%)
+              {metrics.answeredChecks > 0
+                ? `${metrics.firstTryCorrectCount} / ${metrics.answeredChecks} (${metrics.accuracyPercent}%)`
+                : "—"}
             </span>
             <span className="stat-label">First-Try Score</span>
           </div>
@@ -81,11 +82,15 @@ export const MasteryModal: React.FC<MasteryModalProps> = ({
             <span className="stat-value">
               {metrics.isComplete
                 ? metrics.isKnowledgeable
-                  ? "Mastered"
-                  : "Needs Review"
+                  ? "Mastered!"
+                  : "Keep Practicing"
                 : "In Progress"}
             </span>
-            <span className="stat-label">Status (80%+)</span>
+            <span className="stat-label">
+              {metrics.isComplete && metrics.isKnowledgeable
+                ? "80%+ Goal Reached"
+                : "Goal: 80%+ First-Try"}
+            </span>
           </div>
         </div>
 

@@ -46,6 +46,9 @@ export const App: React.FC = () => {
     "Help! I need assistance building an integrin! Drag or click a piece to get started."
   );
 
+  // Prevents drag-end cleanup from clobbering feedback just set by a drop handler
+  const handledDropInDragRef = React.useRef<boolean>(false);
+
   React.useEffect(() => {
     saveSessionProgress(progress);
   }, [progress]);
@@ -57,6 +60,41 @@ export const App: React.FC = () => {
 
   const hasActivity = metrics.placedCount > 0 || metrics.quizzedCount > 0;
 
+  const setIdleGuidance = React.useCallback(
+    (
+      nextPlacedCount: number,
+      nextQuizzedCount: number,
+      total: number
+    ) => {
+      if (nextPlacedCount === total && nextQuizzedCount === total) {
+        setRobotMood("celebrate");
+        setRobotHintLabel("ALL DONE");
+        setRobotMessage(
+          "Awesome work! Every protein is built and checked. Click Results ★ to see your score!"
+        );
+      } else if (nextPlacedCount === total) {
+        setRobotMood("happy");
+        setRobotHintLabel("FINISH QUIZZES");
+        setRobotMessage(
+          "All 9 pieces are placed! Click any piece marked Needs Quiz to finish up."
+        );
+      } else if (nextPlacedCount === 0) {
+        setRobotMood("idle");
+        setRobotHintLabel("");
+        setRobotMessage(
+          "Help! I need assistance building an integrin! Drag or click a piece to get started."
+        );
+      } else {
+        setRobotMood("idle");
+        setRobotHintLabel("");
+        setRobotMessage(
+          "Drag or click another protein from the Parts list to keep building!"
+        );
+      }
+    },
+    []
+  );
+
   const handleSelectComponent = (id: ComponentId) => {
     const next = selectedComponentId === id ? null : id;
     setSelectedComponentId(next);
@@ -67,18 +105,56 @@ export const App: React.FC = () => {
       setRobotMessage(
         `Click a dotted spot on the diagram to place ${comp.name}!`
       );
+    } else {
+      setIdleGuidance(
+        metrics.placedCount,
+        metrics.quizzedCount,
+        metrics.totalComponents
+      );
     }
+  };
+
+  const handleDragStartComponent = (id: ComponentId) => {
+    handledDropInDragRef.current = false;
+    setDraggingComponentId(id);
+    setSelectedComponentId(null);
+    const comp = COMPONENT_BY_ID[id];
+    setRobotMood("asking");
+    setRobotHintLabel(comp.name.toUpperCase());
+    setRobotMessage(`Drop ${comp.name} onto its matching dotted spot!`);
+  };
+
+  const handleDragEndComponent = () => {
+    setDraggingComponentId(null);
+    if (!handledDropInDragRef.current) {
+      setIdleGuidance(
+        metrics.placedCount,
+        metrics.quizzedCount,
+        metrics.totalComponents
+      );
+    }
+    handledDropInDragRef.current = false;
+  };
+
+  const handleClickSlotWithoutPart = () => {
+    setRobotMood("asking");
+    setRobotHintLabel("PICK A PART");
+    setRobotMessage(
+      "Choose a protein from the Parts list on the right first, then click a dotted spot!"
+    );
   };
 
   const handleAttemptPlace = (
     componentId: ComponentId,
     targetSlotId: ComponentId
   ) => {
+    handledDropInDragRef.current = true;
     setDraggingComponentId(null);
     setSelectedComponentId(null);
 
+    const comp = COMPONENT_BY_ID[componentId];
+
     if (componentId === targetSlotId) {
-      const comp = COMPONENT_BY_ID[componentId];
       setProgress((prev) => {
         if (prev.placedIds.includes(componentId)) return prev;
         return {
@@ -92,20 +168,76 @@ export const App: React.FC = () => {
       setRobotHintLabel(`${comp.name.toUpperCase()} PLACED`);
       setRobotMessage(`Nice! Let's check what ${comp.name} does.`);
       setActiveQuizId(componentId);
+      return;
+    }
+
+    // Wrong placement: distinguish occupied spot vs empty wrong slot
+    const targetOccupied = progress.placedIds.includes(targetSlotId);
+    setProgress((prev) => ({
+      ...prev,
+      wrongDrops: prev.wrongDrops + 1,
+      updatedAt: Date.now(),
+    }));
+    setShakingSlotId(targetSlotId);
+    window.setTimeout(() => {
+      setShakingSlotId((curr) => (curr === targetSlotId ? null : curr));
+    }, 450);
+
+    setRobotMood("oops");
+    if (targetOccupied) {
+      const occupant = COMPONENT_BY_ID[targetSlotId];
+      setRobotHintLabel(`SPOT TAKEN · ${comp.name.toUpperCase()}`);
+      setRobotMessage(
+        `That spot already holds ${occupant.name}! ${comp.placementHint}`
+      );
     } else {
-      const comp = COMPONENT_BY_ID[componentId];
-      setProgress((prev) => ({
-        ...prev,
-        wrongDrops: prev.wrongDrops + 1,
-        updatedAt: Date.now(),
-      }));
-      setShakingSlotId(targetSlotId);
-      window.setTimeout(() => {
-        setShakingSlotId((curr) => (curr === targetSlotId ? null : curr));
-      }, 450);
-      setRobotMood("oops");
       setRobotHintLabel(`HINT · ${comp.name.toUpperCase()}`);
       setRobotMessage(comp.placementHint);
+    }
+  };
+
+  const handleInspectPlaced = (id: ComponentId) => {
+    const comp = COMPONENT_BY_ID[id];
+    const qp = progress.quizProgress[id];
+    const done = qp.roleSolved && qp.mcqSolved;
+    setRobotMood(done ? "happy" : "asking");
+    setRobotHintLabel(comp.name.toUpperCase());
+    setRobotMessage(
+      done
+        ? `Reviewing ${comp.name}'s quiz answers.`
+        : `Finish the quick check for ${comp.name}!`
+    );
+    setActiveQuizId(id);
+  };
+
+  const handleCloseQuiz = () => {
+    const closedId = activeQuizId;
+    setActiveQuizId(null);
+    if (!closedId) return;
+
+    if (metrics.isComplete) {
+      setIdleGuidance(
+        metrics.placedCount,
+        metrics.quizzedCount,
+        metrics.totalComponents
+      );
+      return;
+    }
+
+    const comp = COMPONENT_BY_ID[closedId];
+    const qp = progress.quizProgress[closedId];
+    if (qp.roleSolved && qp.mcqSolved) {
+      setRobotMood("happy");
+      setRobotHintLabel(`${comp.name.toUpperCase()} DONE`);
+      setRobotMessage(
+        `Great job on ${comp.name}! Pick another protein from the Parts list to keep going.`
+      );
+    } else {
+      setRobotMood("idle");
+      setRobotHintLabel(`${comp.name.toUpperCase()} PLACED`);
+      setRobotMessage(
+        `${comp.name} is in place—click it anytime to finish its quiz, or keep building!`
+      );
     }
   };
 
@@ -262,7 +394,8 @@ export const App: React.FC = () => {
             shakingSlotId={shakingSlotId}
             recentlyPlacedId={recentlyPlacedId}
             onAttemptPlace={handleAttemptPlace}
-            onInspectPlaced={(id) => setActiveQuizId(id)}
+            onClickSlotWithoutPart={handleClickSlotWithoutPart}
+            onInspectPlaced={handleInspectPlaced}
           />
         </div>
 
@@ -271,12 +404,9 @@ export const App: React.FC = () => {
           quizProgress={progress.quizProgress}
           selectedComponentId={selectedComponentId}
           onSelectComponent={handleSelectComponent}
-          onDragStartComponent={(id) => {
-            setDraggingComponentId(id);
-            setSelectedComponentId(null);
-          }}
-          onDragEndComponent={() => setDraggingComponentId(null)}
-          onInspectPlaced={(id) => setActiveQuizId(id)}
+          onDragStartComponent={handleDragStartComponent}
+          onDragEndComponent={handleDragEndComponent}
+          onInspectPlaced={handleInspectPlaced}
         />
 
         <RobotCorner
@@ -294,10 +424,15 @@ export const App: React.FC = () => {
           allComplete={metrics.isComplete}
           onAnswerRole={handleAnswerRole}
           onAnswerMcq={handleAnswerMcq}
-          onClose={() => setActiveQuizId(null)}
+          onClose={handleCloseQuiz}
           onOpenSummary={() => {
             setActiveQuizId(null);
             setShowSummary(true);
+            setIdleGuidance(
+              metrics.placedCount,
+              metrics.quizzedCount,
+              metrics.totalComponents
+            );
           }}
         />
       )}
@@ -310,7 +445,7 @@ export const App: React.FC = () => {
           onClose={() => setShowSummary(false)}
           onReviewComponent={(id) => {
             setShowSummary(false);
-            setActiveQuizId(id);
+            handleInspectPlaced(id);
           }}
           onReset={handleReset}
         />

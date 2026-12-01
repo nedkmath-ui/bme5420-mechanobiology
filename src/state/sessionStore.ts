@@ -145,6 +145,7 @@ export interface MasteryMetrics {
   placedCount: number;
   quizzedCount: number;
   totalChecks: number;
+  answeredChecks: number;
   firstTryCorrectCount: number;
   accuracyPercent: number;
   isComplete: boolean;
@@ -157,6 +158,7 @@ export function computeMasteryMetrics(
   const totalComponents = COMPONENTS.length;
   const placedCount = progress.placedIds.length;
   let quizzedCount = 0;
+  let answeredChecks = 0;
   let firstTryCorrectCount = 0;
   const totalChecks = totalComponents * 2; // 1 role check + 1 function MCQ per protein
 
@@ -165,17 +167,24 @@ export function computeMasteryMetrics(
     if (entry.roleSolved && entry.mcqSolved) {
       quizzedCount += 1;
     }
-    if (entry.roleCorrectFirstTry === true) {
-      firstTryCorrectCount += 1;
+    if (entry.roleCorrectFirstTry !== null) {
+      answeredChecks += 1;
+      if (entry.roleCorrectFirstTry) {
+        firstTryCorrectCount += 1;
+      }
     }
-    if (entry.mcqCorrectFirstTry === true) {
-      firstTryCorrectCount += 1;
+    if (entry.mcqCorrectFirstTry !== null) {
+      answeredChecks += 1;
+      if (entry.mcqCorrectFirstTry) {
+        firstTryCorrectCount += 1;
+      }
     }
   }
 
-  const accuracyPercent = Math.round(
-    (firstTryCorrectCount / totalChecks) * 100
-  );
+  const accuracyPercent =
+    answeredChecks === 0
+      ? 0
+      : Math.round((firstTryCorrectCount / answeredChecks) * 100);
   const isComplete =
     placedCount === totalComponents && quizzedCount === totalComponents;
 
@@ -184,6 +193,7 @@ export function computeMasteryMetrics(
     placedCount,
     quizzedCount,
     totalChecks,
+    answeredChecks,
     firstTryCorrectCount,
     accuracyPercent,
     isComplete,

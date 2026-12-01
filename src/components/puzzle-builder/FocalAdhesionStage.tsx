@@ -19,6 +19,7 @@ interface FocalAdhesionStageProps {
   shakingSlotId: ComponentId | null;
   recentlyPlacedId: ComponentId | null;
   onAttemptPlace: (componentId: ComponentId, targetSlotId: ComponentId) => void;
+  onClickSlotWithoutPart: () => void;
   onInspectPlaced: (componentId: ComponentId) => void;
 }
 
@@ -47,6 +48,7 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
   shakingSlotId,
   recentlyPlacedId,
   onAttemptPlace,
+  onClickSlotWithoutPart,
   onInspectPlaced,
 }) => {
   const [hoveredSlotId, setHoveredSlotId] = React.useState<ComponentId | null>(
@@ -80,6 +82,8 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
     }
     if (selectedComponentId) {
       onAttemptPlace(selectedComponentId, targetSlotId);
+    } else {
+      onClickSlotWithoutPart();
     }
   };
 
@@ -458,19 +462,115 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
             </g>
           )}
 
-          {/* Subtle dashed tether linking p130Cas to Talin/Vinculin when placed (Slide 4 callout) */}
-          {placedSet.has("p130cas") && (
-            <path
-              d="M 548,244 Q 572,226 594,242"
-              fill="none"
-              stroke="#DDD6FE"
-              strokeWidth="2.5"
-              strokeDasharray="6 6"
-              opacity="0.8"
-            />
-          )}
+          {/* Subtle dashed tether linking p130Cas slot to Force Transduction complex */}
+          <path
+            d="M 570,235 Q 588,220 604,234"
+            fill="none"
+            stroke="#DDD6FE"
+            strokeWidth="2.5"
+            strokeDasharray="6 6"
+            opacity={placedSet.has("p130cas") ? "0.85" : "0.45"}
+          />
 
-          {/* 9. Large Unlabeled Dotted Target Drop Zones (Unplaced Slots) */}
+          {/* 9. Placed Protein Components (rendered behind unplaced slots so slots never hide) */}
+          {(
+            [
+              "alpha-integrin",
+              "beta-integrin",
+              "talin",
+              "paxillin",
+              "fak",
+              "vinculin",
+              "p130cas",
+              "zyxin",
+              "vasp",
+            ] as ComponentId[]
+          ).map((compId) => {
+            if (!placedSet.has(compId)) return null;
+            const slot = SLOT_GEOMETRY[compId];
+            const comp = COMPONENT_BY_ID[compId];
+            const qp = quizProgress[compId];
+            const isQuizzed = qp.roleSolved && qp.mcqSolved;
+            const isJustPlaced = recentlyPlacedId === compId;
+
+            return (
+              <g
+                key={compId}
+                transform={`translate(${slot.cx}, ${slot.cy})`}
+                onDragOver={(e) => {
+                  if (activeCandidateId) e.preventDefault();
+                }}
+                onDrop={(e) => handleDropOnSlot(e, compId)}
+                onClick={() => {
+                  if (selectedComponentId) {
+                    onAttemptPlace(selectedComponentId, compId);
+                  } else {
+                    onInspectPlaced(compId);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    if (selectedComponentId) {
+                      onAttemptPlace(selectedComponentId, compId);
+                    } else {
+                      onInspectPlaced(compId);
+                    }
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-label={`${comp.name} placed — click to open quiz`}
+                className={`placed-protein ${
+                  isJustPlaced ? "placed-protein-pop" : ""
+                }`}
+                style={{ cursor: "pointer" }}
+              >
+                <g filter="url(#soft-glow)">
+                  <ProteinArt id={compId} idPrefix="stage" />
+                </g>
+
+                {/* Crisp pill label + completion checkmark */}
+                <g transform={`translate(${slot.labelDx}, ${slot.labelDy})`}>
+                  <rect
+                    x="-50"
+                    y="-14"
+                    width="100"
+                    height="28"
+                    rx="14"
+                    fill="#FFFBEB"
+                    stroke={isQuizzed ? "#16A34A" : slot.accentColor}
+                    strokeWidth="2.5"
+                  />
+                  <text
+                    x={isQuizzed ? -6 : 0}
+                    y="4.5"
+                    textAnchor="middle"
+                    fill="#0F172A"
+                    fontSize="12.5"
+                    fontWeight="800"
+                  >
+                    {comp.shortLabel}
+                  </text>
+                  {isQuizzed && (
+                    <g transform="translate(34, 0)">
+                      <circle cx="0" cy="0" r="8" fill="#16A34A" />
+                      <path
+                        d="M -3.5,0.5 L -1,3 L 4,-2.5"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </g>
+                  )}
+                </g>
+              </g>
+            );
+          })}
+
+          {/* 10. Large Unlabeled Dotted Target Drop Zones (always unobstructed on top) */}
           {(Object.keys(SLOT_GEOMETRY) as ComponentId[]).map((slotId) => {
             if (placedSet.has(slotId)) return null;
             const slot = SLOT_GEOMETRY[slotId];
@@ -504,8 +604,8 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                 }}
                 tabIndex={canClickPlace ? 0 : -1}
                 role="button"
-                aria-label="Unlabeled focal adhesion target slot"
-                style={{ cursor: canClickPlace ? "pointer" : "default" }}
+                aria-label="Target slot"
+                style={{ cursor: "pointer" }}
               >
                 {/* Invisible generous hit area so dropping feels super forgiving */}
                 <rect
@@ -555,90 +655,6 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />
-              </g>
-            );
-          })}
-
-          {/* 10. Placed Protein Components (rendered in biological back-to-front order) */}
-          {(
-            [
-              "alpha-integrin",
-              "beta-integrin",
-              "talin",
-              "paxillin",
-              "fak",
-              "vinculin",
-              "p130cas",
-              "zyxin",
-              "vasp",
-            ] as ComponentId[]
-          ).map((compId) => {
-            if (!placedSet.has(compId)) return null;
-            const slot = SLOT_GEOMETRY[compId];
-            const comp = COMPONENT_BY_ID[compId];
-            const qp = quizProgress[compId];
-            const isQuizzed = qp.roleSolved && qp.mcqSolved;
-            const isJustPlaced = recentlyPlacedId === compId;
-
-            return (
-              <g
-                key={compId}
-                transform={`translate(${slot.cx}, ${slot.cy})`}
-                onClick={() => onInspectPlaced(compId)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onInspectPlaced(compId);
-                  }
-                }}
-                tabIndex={0}
-                role="button"
-                aria-label={`${comp.name} placed — click to review quiz`}
-                className={`placed-protein ${
-                  isJustPlaced ? "placed-protein-pop" : ""
-                }`}
-                style={{ cursor: "pointer" }}
-              >
-                <g filter="url(#soft-glow)">
-                  <ProteinArt id={compId} idPrefix="stage" />
-                </g>
-
-                {/* Crisp pill label + completion checkmark */}
-                <g transform={`translate(${slot.labelDx}, ${slot.labelDy})`}>
-                  <rect
-                    x="-54"
-                    y="-15"
-                    width="108"
-                    height="30"
-                    rx="15"
-                    fill="#FFFBEB"
-                    stroke={isQuizzed ? "#16A34A" : slot.accentColor}
-                    strokeWidth="2.5"
-                  />
-                  <text
-                    x={isQuizzed ? -6 : 0}
-                    y="5"
-                    textAnchor="middle"
-                    fill="#0F172A"
-                    fontSize="13"
-                    fontWeight="800"
-                  >
-                    {comp.shortLabel}
-                  </text>
-                  {isQuizzed && (
-                    <g transform="translate(36, 0)">
-                      <circle cx="0" cy="0" r="8.5" fill="#16A34A" />
-                      <path
-                        d="M -3.5,0.5 L -1,3 L 4,-2.5"
-                        fill="none"
-                        stroke="#FFFFFF"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </g>
-                  )}
-                </g>
               </g>
             );
           })}
