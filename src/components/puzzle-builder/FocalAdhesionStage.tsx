@@ -385,10 +385,10 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
               />
               {/* Non-canonical mechanosensitive callout zone for p130Cas (Slide 4) */}
               <rect
-                x={explodedView ? 610 : 494}
-                y="164"
-                width={explodedView ? 130 : 124}
-                height="138"
+                x={explodedView ? 610 : 484}
+                y={explodedView ? 174 : 264}
+                width={explodedView ? 130 : 96}
+                height={explodedView ? 136 : 62}
                 rx="14"
                 fill="#C4B5FD"
                 opacity="0.07"
@@ -397,8 +397,8 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                 strokeOpacity="0.45"
               />
               <text
-                x={explodedView ? 675 : 556}
-                y="293"
+                x={explodedView ? 675 : 532}
+                y={explodedView ? 298 : 256}
                 textAnchor="middle"
                 fill="#DDD6FE"
                 fontSize="10.5"
