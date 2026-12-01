@@ -9,7 +9,7 @@ Write your text directly beneath each subheading below (replacing the italic gui
 ### Opening Robot Speech Bubble (Bottom-Right Corner)
 *Currently set to match Slide 2. Edit if you want a different opening prompt when the page loads.*
 
-Help! I need assistance building an integrin! Drag or click a piece to get started.
+I need help building a focal adhesion! Move the components into their correct locations on the FA.
 
 ---
 
@@ -29,13 +29,13 @@ Help! I need assistance building an integrin! Drag or click a piece to get start
 ## 1. α-integrin
 
 ### α-integrin — Parts List Clue
-*1 short line shown under "α-integrin" in the Parts panel.*
+One of two main focal adhesion proteins.
 
 ### α-integrin — Wrong-Spot Hint
-*What the Robot says if a student drops α-integrin onto the wrong dotted slot.*
+α-integrin is a transmembrane protein that connects to fibronectin.
 
 ### α-integrin — Final Results Takeaway
-*1–2 sentences summarizing α-integrin in the end-of-session Results popup.*
+Integrin proteins are the start of the connection in a focal adhesion. The α-integrin binds with the β-integrin to connect the cell inside and outside. α-integrin is responsible for binding with signaling proteins in the ECM.
 
 ### α-integrin — Robot Quiz Greeting
 *What the Robot says in the speech bubble when α-integrin's quiz pops up.*
