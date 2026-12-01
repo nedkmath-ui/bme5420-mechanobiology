@@ -415,6 +415,7 @@ export const App: React.FC = () => {
           placedIds={progress.placedIds}
           quizProgress={progress.quizProgress}
           selectedComponentId={selectedComponentId}
+          showLayerHints={showLayerHints}
           onSelectComponent={handleSelectComponent}
           onDragStartComponent={handleDragStartComponent}
           onDragEndComponent={handleDragEndComponent}
@@ -434,6 +435,7 @@ export const App: React.FC = () => {
           componentId={activeQuizId}
           progress={progress.quizProgress[activeQuizId]}
           allComplete={metrics.isComplete}
+          showLayerHints={showLayerHints}
           onAnswerRole={handleAnswerRole}
           onAnswerMcq={handleAnswerMcq}
           onClose={handleCloseQuiz}
@@ -454,6 +456,7 @@ export const App: React.FC = () => {
         <MasteryModal
           metrics={metrics}
           progress={progress}
+          showLayerHints={showLayerHints}
           onClose={() => setShowSummary(false)}
           onReviewComponent={(id) => {
             setShowSummary(false);

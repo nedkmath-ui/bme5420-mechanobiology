@@ -15,6 +15,7 @@ interface QuizModalProps {
   componentId: ComponentId;
   progress: ComponentQuizProgress;
   allComplete: boolean;
+  showLayerHints: boolean;
   onAnswerRole: (componentId: ComponentId, chosen: ProteinRole) => boolean;
   onAnswerMcq: (componentId: ComponentId, chosen: OptionId) => boolean;
   onClose: () => void;
@@ -31,6 +32,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   componentId,
   progress,
   allComplete,
+  showLayerHints,
   onAnswerRole,
   onAnswerMcq,
   onClose,
@@ -147,7 +149,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
             <div>
               <div className="modal-kicker-row">
                 <span className="modal-kicker">QUICK CHECK</span>
-                {comp.mechanosensitive && (
+                {showLayerHints && comp.mechanosensitive && (
                   <span className="part-status-pill pill-mechano">
                     Mechanosensitive Adaptor
                   </span>

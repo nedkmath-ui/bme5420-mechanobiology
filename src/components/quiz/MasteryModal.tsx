@@ -6,6 +6,7 @@ import { RobotMascot } from "../animations/RobotMascot";
 interface MasteryModalProps {
   metrics: MasteryMetrics;
   progress: SessionProgress;
+  showLayerHints: boolean;
   onClose: () => void;
   onReviewComponent: (id: ComponentId) => void;
   onReset: () => void;
@@ -14,6 +15,7 @@ interface MasteryModalProps {
 export const MasteryModal: React.FC<MasteryModalProps> = ({
   metrics,
   progress,
+  showLayerHints,
   onClose,
   onReviewComponent,
   onReset,
@@ -106,7 +108,7 @@ export const MasteryModal: React.FC<MasteryModalProps> = ({
                 <div className="mastery-row-main">
                   <div className="modal-kicker-row">
                     <strong>{comp.name}</strong>
-                    {comp.mechanosensitive && (
+                    {showLayerHints && comp.mechanosensitive && (
                       <span className="part-status-pill pill-mechano">
                         Mechanosensitive
                       </span>

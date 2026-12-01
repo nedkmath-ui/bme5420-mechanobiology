@@ -11,6 +11,7 @@ interface PartsTrayProps {
   placedIds: ComponentId[];
   quizProgress: Record<ComponentId, ComponentQuizProgress>;
   selectedComponentId: ComponentId | null;
+  showLayerHints: boolean;
   onSelectComponent: (id: ComponentId) => void;
   onDragStartComponent: (id: ComponentId) => void;
   onDragEndComponent: () => void;
@@ -21,6 +22,7 @@ export const PartsTray: React.FC<PartsTrayProps> = ({
   placedIds,
   quizProgress,
   selectedComponentId,
+  showLayerHints,
   onSelectComponent,
   onDragStartComponent,
   onDragEndComponent,
@@ -108,7 +110,7 @@ export const PartsTray: React.FC<PartsTrayProps> = ({
                     </span>
                   ) : comp.recommendedStart ? (
                     <span className="part-status-pill pill-start">Start</span>
-                  ) : comp.mechanosensitive ? (
+                  ) : showLayerHints && comp.mechanosensitive ? (
                     <span className="part-status-pill pill-mechano">
                       Mechanosensitive
                     </span>

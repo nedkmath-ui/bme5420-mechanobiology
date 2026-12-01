@@ -608,7 +608,7 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                       />
                     </g>
                   )}
-                  {comp.mechanosensitive && (
+                  {showLayerHints && comp.mechanosensitive && (
                     <text
                       x="0"
                       y="26"
