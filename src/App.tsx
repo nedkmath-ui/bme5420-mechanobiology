@@ -29,6 +29,7 @@ export const App: React.FC = () => {
   const [draggingComponentId, setDraggingComponentId] =
     React.useState<ComponentId | null>(null);
   const [showLayerHints, setShowLayerHints] = React.useState<boolean>(false);
+  const [explodedView, setExplodedView] = React.useState<boolean>(true);
   const [shakingSlotId, setShakingSlotId] = React.useState<ComponentId | null>(
     null
   );
@@ -355,6 +356,16 @@ export const App: React.FC = () => {
           <button
             type="button"
             className={`workshop-btn ${
+              explodedView ? "btn-toggle-on" : "btn-subtle"
+            }`}
+            onClick={() => setExplodedView((v) => !v)}
+          >
+            {explodedView ? "Exploded View: ON" : "Exploded View: OFF"}
+          </button>
+
+          <button
+            type="button"
+            className={`workshop-btn ${
               showLayerHints ? "btn-toggle-on" : "btn-subtle"
             }`}
             onClick={() => setShowLayerHints((v) => !v)}
@@ -391,6 +402,7 @@ export const App: React.FC = () => {
             selectedComponentId={selectedComponentId}
             draggingComponentId={draggingComponentId}
             showLayerHints={showLayerHints}
+            explodedView={explodedView}
             shakingSlotId={shakingSlotId}
             recentlyPlacedId={recentlyPlacedId}
             onAttemptPlace={handleAttemptPlace}

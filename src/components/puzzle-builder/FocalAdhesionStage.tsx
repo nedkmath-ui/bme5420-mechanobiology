@@ -2,6 +2,7 @@ import React from "react";
 import {
   COMPONENT_BY_ID,
   ComponentId,
+  DOCKED_GEOMETRY,
   LAYERS,
   SLOT_GEOMETRY,
   STAGE_HEIGHT,
@@ -16,6 +17,7 @@ interface FocalAdhesionStageProps {
   selectedComponentId: ComponentId | null;
   draggingComponentId: ComponentId | null;
   showLayerHints: boolean;
+  explodedView: boolean;
   shakingSlotId: ComponentId | null;
   recentlyPlacedId: ComponentId | null;
   onAttemptPlace: (componentId: ComponentId, targetSlotId: ComponentId) => void;
@@ -32,12 +34,7 @@ const AMBIENT_BUBBLES = [
   { cx: 845, cy: 310, r: 18, delay: "0.4s", opacity: 0.1 },
 ];
 
-const MEMBRANE_LIPIDS = Array.from({ length: 34 }, (_, idx) => {
-  const x = 16 + idx * 28;
-  // Leave a subtle gap where α/β integrin span the bilayer (around x = 392..490)
-  const isTransmembraneGap = x > 382 && x < 496;
-  return { x, isTransmembraneGap };
-});
+const MEMBRANE_LIPID_XS = Array.from({ length: 34 }, (_, idx) => 16 + idx * 28);
 
 export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
   placedIds,
@@ -45,12 +42,14 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
   selectedComponentId,
   draggingComponentId,
   showLayerHints,
+  explodedView,
   shakingSlotId,
   recentlyPlacedId,
   onAttemptPlace,
   onClickSlotWithoutPart,
   onInspectPlaced,
 }) => {
+  const activeGeometry = explodedView ? SLOT_GEOMETRY : DOCKED_GEOMETRY;
   const [hoveredSlotId, setHoveredSlotId] = React.useState<ComponentId | null>(
     null
   );
@@ -209,42 +208,45 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
             fill="#07223B"
             opacity="0.85"
           />
-          {MEMBRANE_LIPIDS.map((lipid, i) => {
-            if (lipid.isTransmembraneGap) return null;
+          {MEMBRANE_LIPID_XS.map((x, i) => {
+            const isTransmembraneGap = explodedView
+              ? x > 386 && x < 502
+              : x > 414 && x < 472;
+            if (isTransmembraneGap) return null;
             return (
               <g key={i}>
                 {/* Hydrophobic tails */}
                 <line
-                  x1={lipid.x - 3}
+                  x1={x - 3}
                   y1="378"
-                  x2={lipid.x - 3}
+                  x2={x - 3}
                   y2="398"
                   stroke="#38BDF8"
                   strokeWidth="2.2"
                   opacity="0.45"
                 />
                 <line
-                  x1={lipid.x + 3}
+                  x1={x + 3}
                   y1="378"
-                  x2={lipid.x + 3}
+                  x2={x + 3}
                   y2="398"
                   stroke="#38BDF8"
                   strokeWidth="2.2"
                   opacity="0.45"
                 />
                 <line
-                  x1={lipid.x - 3}
+                  x1={x - 3}
                   y1="406"
-                  x2={lipid.x - 3}
+                  x2={x - 3}
                   y2="426"
                   stroke="#38BDF8"
                   strokeWidth="2.2"
                   opacity="0.45"
                 />
                 <line
-                  x1={lipid.x + 3}
+                  x1={x + 3}
                   y1="406"
-                  x2={lipid.x + 3}
+                  x2={x + 3}
                   y2="426"
                   stroke="#38BDF8"
                   strokeWidth="2.2"
@@ -252,19 +254,19 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                 />
                 {/* Hydrophilic heads */}
                 <circle
-                  cx={lipid.x}
+                  cx={x}
                   cy="370"
                   r="9.5"
                   fill="url(#lipid-head)"
                 />
                 <circle
-                  cx={lipid.x}
+                  cx={x}
                   cy="434"
                   r="9.5"
                   fill="url(#lipid-head)"
                 />
-                <circle cx={lipid.x - 2.5} cy="367.5" r="2.6" fill="#E0F2FE" opacity="0.7" />
-                <circle cx={lipid.x - 2.5} cy="431.5" r="2.6" fill="#E0F2FE" opacity="0.7" />
+                <circle cx={x - 2.5} cy="367.5" r="2.6" fill="#E0F2FE" opacity="0.7" />
+                <circle cx={x - 2.5} cy="431.5" r="2.6" fill="#E0F2FE" opacity="0.7" />
               </g>
             );
           })}
@@ -372,7 +374,7 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
               <rect
                 x="230"
                 y="174"
-                width="368"
+                width={explodedView ? 368 : 280}
                 height="136"
                 rx="14"
                 fill="#FBBF24"
@@ -383,9 +385,9 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
               />
               {/* Non-canonical mechanosensitive callout zone for p130Cas (Slide 4) */}
               <rect
-                x="610"
+                x={explodedView ? 610 : 494}
                 y="164"
-                width="130"
+                width={explodedView ? 130 : 124}
                 height="138"
                 rx="14"
                 fill="#C4B5FD"
@@ -395,7 +397,7 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                 strokeOpacity="0.45"
               />
               <text
-                x="675"
+                x={explodedView ? 675 : 556}
                 y="293"
                 textAnchor="middle"
                 fill="#DDD6FE"
@@ -486,14 +488,16 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
           )}
 
           {/* Subtle dashed tether linking p130Cas slot to Force Transduction complex */}
-          <path
-            d="M 570,235 Q 594,218 616,234"
-            fill="none"
-            stroke="#DDD6FE"
-            strokeWidth="2.5"
-            strokeDasharray="6 6"
-            opacity={placedSet.has("p130cas") ? "0.85" : "0.55"}
-          />
+          {explodedView && (
+            <path
+              d="M 570,235 Q 594,218 616,234"
+              fill="none"
+              stroke="#DDD6FE"
+              strokeWidth="2.5"
+              strokeDasharray="6 6"
+              opacity={placedSet.has("p130cas") ? "0.85" : "0.55"}
+            />
+          )}
 
           {/* 9. Placed Protein Components (rendered behind unplaced slots so slots never hide) */}
           {(
@@ -510,7 +514,7 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
             ] as ComponentId[]
           ).map((compId) => {
             if (!placedSet.has(compId)) return null;
-            const slot = SLOT_GEOMETRY[compId];
+            const slot = activeGeometry[compId];
             const comp = COMPONENT_BY_ID[compId];
             const qp = quizProgress[compId];
             const isQuizzed = qp.roleSolved && qp.mcqSolved;
@@ -519,7 +523,11 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
             return (
               <g
                 key={compId}
-                transform={`translate(${slot.cx}, ${slot.cy})`}
+                style={{
+                  transform: `translate(${slot.cx}px, ${slot.cy}px)`,
+                  transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  cursor: "pointer",
+                }}
                 onDragOver={(e) => {
                   if (activeCandidateId) e.preventDefault();
                 }}
@@ -544,17 +552,29 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                 tabIndex={0}
                 role="button"
                 aria-label={`${comp.name} placed — click to open quiz`}
-                className={`placed-protein ${
-                  isJustPlaced ? "placed-protein-pop" : ""
-                }`}
-                style={{ cursor: "pointer" }}
+                className="placed-protein"
               >
-                <g filter="url(#soft-glow)">
-                  <ProteinArt id={compId} idPrefix="stage" />
+                <g className={isJustPlaced ? "placed-protein-pop" : ""}>
+                  <g
+                    filter="url(#soft-glow)"
+                    style={{
+                      transform: slot.scaleY
+                        ? `scale(1.04, ${slot.scaleY})`
+                        : "scale(1)",
+                      transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+                    }}
+                  >
+                    <ProteinArt id={compId} idPrefix="stage" />
+                  </g>
                 </g>
 
                 {/* Crisp pill label + completion checkmark */}
-                <g transform={`translate(${slot.labelDx}, ${slot.labelDy})`}>
+                <g
+                  style={{
+                    transform: `translate(${slot.labelDx}px, ${slot.labelDy}px)`,
+                    transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  }}
+                >
                   <rect
                     x="-50"
                     y="-14"
@@ -608,7 +628,7 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
           {/* 10. Large Unlabeled Dotted Target Drop Zones (always unobstructed on top) */}
           {(Object.keys(SLOT_GEOMETRY) as ComponentId[]).map((slotId) => {
             if (placedSet.has(slotId)) return null;
-            const slot = SLOT_GEOMETRY[slotId];
+            const slot = activeGeometry[slotId];
             const isHovered = hoveredSlotId === slotId;
             const isShaking = shakingSlotId === slotId;
             const canClickPlace = Boolean(selectedComponentId);
@@ -616,7 +636,6 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
             return (
               <g
                 key={slotId}
-                transform={`translate(${slot.cx}, ${slot.cy})`}
                 className={`drop-slot ${
                   activeCandidateId ? "drop-slot-ready" : ""
                 } ${isHovered ? "drop-slot-hovered" : ""} ${
@@ -640,7 +659,11 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                 tabIndex={canClickPlace ? 0 : -1}
                 role="button"
                 aria-label="Target slot"
-                style={{ cursor: "pointer" }}
+                style={{
+                  transform: `translate(${slot.cx}px, ${slot.cy}px)`,
+                  transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  cursor: "pointer",
+                }}
               >
                 {/* Invisible generous hit area so dropping feels super forgiving */}
                 <rect

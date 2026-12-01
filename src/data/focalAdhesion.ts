@@ -71,6 +71,8 @@ export interface SlotGeometry {
   /** Label badge offset relative to (cx, cy) */
   labelDx: number;
   labelDy: number;
+  /** Optional vertical stretch when docked into biological contact */
+  scaleY?: number;
   /** Accent color used for glow, badge, and tray card */
   accentColor: string;
 }
@@ -159,6 +161,77 @@ export const SLOT_GEOMETRY: Record<ComponentId, SlotGeometry> = {
     labelDx: 102,
     labelDy: 0,
     accentColor: "#A3E635",
+  },
+};
+
+/**
+ * Tightly docked biological positions matching Slide 4's physical contacts
+ * when "Exploded View" is toggled OFF.
+ */
+export const DOCKED_GEOMETRY: Record<ComponentId, SlotGeometry> = {
+  "alpha-integrin": {
+    ...SLOT_GEOMETRY["alpha-integrin"],
+    cx: 432,
+    cy: 424,
+    labelDx: -98,
+    labelDy: 36,
+  },
+  "beta-integrin": {
+    ...SLOT_GEOMETRY["beta-integrin"],
+    cx: 454,
+    cy: 422,
+    labelDx: 98,
+    labelDy: 36,
+  },
+  paxillin: {
+    ...SLOT_GEOMETRY.paxillin,
+    cx: 398,
+    cy: 344,
+    labelDx: -100,
+    labelDy: -16,
+  },
+  fak: {
+    ...SLOT_GEOMETRY.fak,
+    cx: 492,
+    cy: 344,
+    labelDx: 100,
+    labelDy: -16,
+  },
+  talin: {
+    ...SLOT_GEOMETRY.talin,
+    cx: 452,
+    cy: 232,
+    scaleY: 1.24,
+    labelDx: -98,
+    labelDy: -12,
+  },
+  vinculin: {
+    ...SLOT_GEOMETRY.vinculin,
+    cx: 472,
+    cy: 224,
+    labelDx: 78,
+    labelDy: -52,
+  },
+  p130cas: {
+    ...SLOT_GEOMETRY.p130cas,
+    cx: 536,
+    cy: 248,
+    labelDx: 96,
+    labelDy: -4,
+  },
+  zyxin: {
+    ...SLOT_GEOMETRY.zyxin,
+    cx: 418,
+    cy: 118,
+    labelDx: -102,
+    labelDy: -8,
+  },
+  vasp: {
+    ...SLOT_GEOMETRY.vasp,
+    cx: 484,
+    cy: 118,
+    labelDx: 102,
+    labelDy: -8,
   },
 };
 
