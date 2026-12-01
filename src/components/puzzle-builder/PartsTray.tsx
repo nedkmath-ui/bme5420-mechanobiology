@@ -108,6 +108,10 @@ export const PartsTray: React.FC<PartsTrayProps> = ({
                     </span>
                   ) : comp.recommendedStart ? (
                     <span className="part-status-pill pill-start">Start</span>
+                  ) : comp.mechanosensitive ? (
+                    <span className="part-status-pill pill-mechano">
+                      Mechanosensitive
+                    </span>
                   ) : null}
                 </div>
                 <p className="part-clue">{comp.traySummary}</p>

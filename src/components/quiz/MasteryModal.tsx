@@ -104,7 +104,14 @@ export const MasteryModal: React.FC<MasteryModalProps> = ({
             return (
               <div key={comp.id} className="mastery-row">
                 <div className="mastery-row-main">
-                  <strong>{comp.name}</strong>
+                  <div className="modal-kicker-row">
+                    <strong>{comp.name}</strong>
+                    {comp.mechanosensitive && (
+                      <span className="part-status-pill pill-mechano">
+                        Mechanosensitive
+                      </span>
+                    )}
+                  </div>
                   <p>{comp.roleSummary}</p>
                 </div>
                 <div className="mastery-row-actions">

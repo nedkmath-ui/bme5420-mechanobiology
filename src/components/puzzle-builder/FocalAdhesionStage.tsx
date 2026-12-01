@@ -372,7 +372,7 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
               <rect
                 x="230"
                 y="174"
-                width="520"
+                width="368"
                 height="136"
                 rx="14"
                 fill="#FBBF24"
@@ -381,6 +381,29 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                 strokeDasharray="6 6"
                 strokeOpacity="0.35"
               />
+              {/* Non-canonical mechanosensitive callout zone for p130Cas (Slide 4) */}
+              <rect
+                x="610"
+                y="164"
+                width="130"
+                height="138"
+                rx="14"
+                fill="#C4B5FD"
+                opacity="0.07"
+                stroke="#C4B5FD"
+                strokeDasharray="5 5"
+                strokeOpacity="0.45"
+              />
+              <text
+                x="675"
+                y="293"
+                textAnchor="middle"
+                fill="#DDD6FE"
+                fontSize="10.5"
+                fontWeight="700"
+              >
+                non-canonical layer
+              </text>
               <rect
                 x="230"
                 y="322"
@@ -464,12 +487,12 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
 
           {/* Subtle dashed tether linking p130Cas slot to Force Transduction complex */}
           <path
-            d="M 570,235 Q 588,220 604,234"
+            d="M 570,235 Q 594,218 616,234"
             fill="none"
             stroke="#DDD6FE"
             strokeWidth="2.5"
             strokeDasharray="6 6"
-            opacity={placedSet.has("p130cas") ? "0.85" : "0.45"}
+            opacity={placedSet.has("p130cas") ? "0.85" : "0.55"}
           />
 
           {/* 9. Placed Protein Components (rendered behind unplaced slots so slots never hide) */}
@@ -564,6 +587,18 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                         strokeLinejoin="round"
                       />
                     </g>
+                  )}
+                  {comp.mechanosensitive && (
+                    <text
+                      x="0"
+                      y="26"
+                      textAnchor="middle"
+                      fill="#DDD6FE"
+                      fontSize="10.5"
+                      fontWeight="700"
+                    >
+                      mechanosensitive
+                    </text>
                   )}
                 </g>
               </g>

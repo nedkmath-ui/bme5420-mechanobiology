@@ -35,6 +35,7 @@ export interface ComponentContent {
   placementHint: string;
   roleSummary: string;
   recommendedStart: boolean;
+  mechanosensitive?: boolean;
 }
 
 export interface QuizOption {
@@ -133,11 +134,11 @@ export const SLOT_GEOMETRY: Record<ComponentId, SlotGeometry> = {
     accentColor: "#2DD4BF",
   },
   p130cas: {
-    cx: 656,
+    cx: 668,
     cy: 234,
     hitW: 104,
     hitH: 88,
-    labelDx: 10,
+    labelDx: 0,
     labelDy: -60,
     accentColor: "#C4B5FD",
   },

@@ -87,7 +87,8 @@
       "traySummary": "[PLACEHOLDER: Short clue for p130Cas]",
       "placementHint": "[PLACEHOLDER: Positional hint if p130Cas is placed in the wrong spot]",
       "roleSummary": "[PLACEHOLDER: Key takeaway for p130Cas]",
-      "recommendedStart": false
+      "recommendedStart": false,
+      "mechanosensitive": true
     },
     {
       "id": "zyxin",

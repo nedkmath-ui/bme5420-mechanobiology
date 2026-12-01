@@ -145,7 +145,14 @@ export const QuizModal: React.FC<QuizModalProps> = ({
               </svg>
             </div>
             <div>
-              <span className="modal-kicker">QUICK CHECK</span>
+              <div className="modal-kicker-row">
+                <span className="modal-kicker">QUICK CHECK</span>
+                {comp.mechanosensitive && (
+                  <span className="part-status-pill pill-mechano">
+                    Mechanosensitive Adaptor
+                  </span>
+                )}
+              </div>
               <h2 id="quiz-modal-title" className="modal-title">
                 {comp.name}
               </h2>

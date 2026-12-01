@@ -184,7 +184,7 @@ export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
 
     case "p130cas":
       return (
-        <g>
+        <g className="mechano-spring">
           <defs>
             <linearGradient id={g("main")} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#DDD6FE" />
@@ -194,24 +194,25 @@ export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
           </defs>
           {/* Stretched mechanosensitive accordion/adaptor ribbon */}
           <rect
-            x="-32"
+            x="-34"
             y="-20"
-            width="64"
+            width="68"
             height="40"
             rx="18"
             fill={`url(#${g("main")})`}
           />
-          {/* Accordion substrate-domain pleats + phosphorylation dots */}
+          {/* Accordion substrate-domain pleats + phosphorylation sites */}
           <path
-            d="M -20,-10 L -10,10 L 0,-10 L 10,10 L 20,-10"
+            d="M -22,-10 L -11,10 L 0,-10 L 11,10 L 22,-10"
             fill="none"
             stroke="#FDE68A"
             strokeWidth="4.5"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="-10" cy="10" r="3.5" fill="#FEF08A" />
-          <circle cx="10" cy="10" r="3.5" fill="#FEF08A" />
+          <circle cx="-11" cy="10" r="3.8" fill="#FEF08A" />
+          <circle cx="0" cy="-10" r="3.8" fill="#FEF08A" />
+          <circle cx="11" cy="10" r="3.8" fill="#FEF08A" />
         </g>
       );
 
