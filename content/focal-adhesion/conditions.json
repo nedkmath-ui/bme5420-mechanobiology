@@ -1,0 +1,5 @@
+{
+  "_note": "Placeholder schema for post-assembly condition sliders (e.g., substrate stiffness, cytoskeletal tension).",
+  "module": "focal-adhesion",
+  "conditions": []
+}

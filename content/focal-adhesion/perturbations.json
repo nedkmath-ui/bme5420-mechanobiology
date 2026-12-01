@@ -1,0 +1,5 @@
+{
+  "_note": "Placeholder schema for Lab Bench perturbations (e.g., inhibitors, knockdowns, mutations).",
+  "module": "focal-adhesion",
+  "perturbations": []
+}

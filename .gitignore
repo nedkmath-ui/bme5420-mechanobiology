@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Vercel local config
+.vercel
+
+# macOS / external drive metadata
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editor / logs
+*.log
+.vscode/
+.idea/
