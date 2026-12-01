@@ -1,5 +1,186 @@
 {
-  "_note": "Placeholder schema for embedded component, condition-prediction, and Lab Bench quizzes.",
+  "_instructions": "Replace each [PLACEHOLDER: ...] string inside quotes with your quiz text. Keep componentId, option ids, correctOptionId, and correctRole ('structural' | 'signaling' | 'both') valid.",
   "module": "focal-adhesion",
-  "quizzes": []
+  "quizzes": [
+    {
+      "componentId": "alpha-integrin",
+      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about α-integrin]",
+      "roleQuestion": {
+        "prompt": "[PLACEHOLDER: Ask if α-integrin is Structural, Signaling, or Both (test key: structural)]",
+        "correctRole": "structural",
+        "explanation": "[PLACEHOLDER: Explain why α-integrin has this role]"
+      },
+      "functionQuestion": {
+        "prompt": "[PLACEHOLDER: Multiple-choice question about α-integrin's function]",
+        "options": [
+          { "id": "a", "text": "[PLACEHOLDER: Correct answer]" },
+          { "id": "b", "text": "[PLACEHOLDER: Wrong option 1]" },
+          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
+          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+      }
+    },
+    {
+      "componentId": "beta-integrin",
+      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about β-integrin]",
+      "roleQuestion": {
+        "prompt": "[PLACEHOLDER: Ask if β-integrin is Structural, Signaling, or Both (test key: both)]",
+        "correctRole": "both",
+        "explanation": "[PLACEHOLDER: Explain why β-integrin has this role]"
+      },
+      "functionQuestion": {
+        "prompt": "[PLACEHOLDER: Multiple-choice question about β-integrin's function]",
+        "options": [
+          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
+          { "id": "b", "text": "[PLACEHOLDER: Correct answer]" },
+          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
+          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+        ],
+        "correctOptionId": "b",
+        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+      }
+    },
+    {
+      "componentId": "paxillin",
+      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about Paxillin]",
+      "roleQuestion": {
+        "prompt": "[PLACEHOLDER: Ask if Paxillin is Structural, Signaling, or Both (test key: both)]",
+        "correctRole": "both",
+        "explanation": "[PLACEHOLDER: Explain why Paxillin has this role]"
+      },
+      "functionQuestion": {
+        "prompt": "[PLACEHOLDER: Multiple-choice question about Paxillin's function]",
+        "options": [
+          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
+          { "id": "b", "text": "[PLACEHOLDER: Wrong option 2]" },
+          { "id": "c", "text": "[PLACEHOLDER: Correct answer]" },
+          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+        ],
+        "correctOptionId": "c",
+        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+      }
+    },
+    {
+      "componentId": "fak",
+      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about FAK]",
+      "roleQuestion": {
+        "prompt": "[PLACEHOLDER: Ask if FAK is Structural, Signaling, or Both (test key: signaling)]",
+        "correctRole": "signaling",
+        "explanation": "[PLACEHOLDER: Explain why FAK has this role]"
+      },
+      "functionQuestion": {
+        "prompt": "[PLACEHOLDER: Multiple-choice question about FAK's function]",
+        "options": [
+          { "id": "a", "text": "[PLACEHOLDER: Correct answer]" },
+          { "id": "b", "text": "[PLACEHOLDER: Wrong option 1]" },
+          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
+          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+      }
+    },
+    {
+      "componentId": "talin",
+      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about Talin]",
+      "roleQuestion": {
+        "prompt": "[PLACEHOLDER: Ask if Talin is Structural, Signaling, or Both (test key: structural)]",
+        "correctRole": "structural",
+        "explanation": "[PLACEHOLDER: Explain why Talin has this role]"
+      },
+      "functionQuestion": {
+        "prompt": "[PLACEHOLDER: Multiple-choice question about Talin's function]",
+        "options": [
+          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
+          { "id": "b", "text": "[PLACEHOLDER: Wrong option 2]" },
+          { "id": "c", "text": "[PLACEHOLDER: Wrong option 3]" },
+          { "id": "d", "text": "[PLACEHOLDER: Correct answer]" }
+        ],
+        "correctOptionId": "d",
+        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+      }
+    },
+    {
+      "componentId": "vinculin",
+      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about Vinculin]",
+      "roleQuestion": {
+        "prompt": "[PLACEHOLDER: Ask if Vinculin is Structural, Signaling, or Both (test key: structural)]",
+        "correctRole": "structural",
+        "explanation": "[PLACEHOLDER: Explain why Vinculin has this role]"
+      },
+      "functionQuestion": {
+        "prompt": "[PLACEHOLDER: Multiple-choice question about Vinculin's function]",
+        "options": [
+          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
+          { "id": "b", "text": "[PLACEHOLDER: Correct answer]" },
+          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
+          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+        ],
+        "correctOptionId": "b",
+        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+      }
+    },
+    {
+      "componentId": "p130cas",
+      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about p130Cas]",
+      "roleQuestion": {
+        "prompt": "[PLACEHOLDER: Ask if p130Cas is Structural, Signaling, or Both (test key: signaling)]",
+        "correctRole": "signaling",
+        "explanation": "[PLACEHOLDER: Explain why p130Cas has this role]"
+      },
+      "functionQuestion": {
+        "prompt": "[PLACEHOLDER: Multiple-choice question about p130Cas's function]",
+        "options": [
+          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
+          { "id": "b", "text": "[PLACEHOLDER: Wrong option 2]" },
+          { "id": "c", "text": "[PLACEHOLDER: Correct answer]" },
+          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+        ],
+        "correctOptionId": "c",
+        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+      }
+    },
+    {
+      "componentId": "zyxin",
+      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about Zyxin]",
+      "roleQuestion": {
+        "prompt": "[PLACEHOLDER: Ask if Zyxin is Structural, Signaling, or Both (test key: both)]",
+        "correctRole": "both",
+        "explanation": "[PLACEHOLDER: Explain why Zyxin has this role]"
+      },
+      "functionQuestion": {
+        "prompt": "[PLACEHOLDER: Multiple-choice question about Zyxin's function]",
+        "options": [
+          { "id": "a", "text": "[PLACEHOLDER: Correct answer]" },
+          { "id": "b", "text": "[PLACEHOLDER: Wrong option 1]" },
+          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
+          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+      }
+    },
+    {
+      "componentId": "vasp",
+      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about VASP]",
+      "roleQuestion": {
+        "prompt": "[PLACEHOLDER: Ask if VASP is Structural, Signaling, or Both (test key: structural)]",
+        "correctRole": "structural",
+        "explanation": "[PLACEHOLDER: Explain why VASP has this role]"
+      },
+      "functionQuestion": {
+        "prompt": "[PLACEHOLDER: Multiple-choice question about VASP's function]",
+        "options": [
+          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
+          { "id": "b", "text": "[PLACEHOLDER: Correct answer]" },
+          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
+          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+        ],
+        "correctOptionId": "b",
+        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+      }
+    }
+  ]
 }

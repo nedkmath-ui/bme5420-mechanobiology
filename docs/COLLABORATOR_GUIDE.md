@@ -1,27 +1,34 @@
 # Collaborator Guide (Editing Content Without Coding)
 
-Welcome! This project keeps **teaching content** separate from **application code** so you can update descriptions, quiz questions, condition scenarios, and Lab Bench perturbations right from GitHub in your web browser.
+Welcome! **Focal Factory** keeps all teaching text and quiz questions separate from the visual/UI code so you can type and update course content directly on GitHub in your browser.
 
 ---
 
 ## Where to Edit Content
 
-All teaching materials for the Focal Adhesion prototype live inside:
+All text for the **Focal Adhesion Puzzle Builder & Mini-Quizzes** lives in two files:
 
-```text
-content/focal-adhesion/
-├── components.json     # Puzzle pieces (descriptions, roles, hints)
-├── quizzes.json        # Embedded component & prediction quiz questions
-├── conditions.json     # Slider parameters (e.g., stiffness, tension) & expected effects
-└── perturbations.json  # Lab Bench perturbations (drugs, mutations, knockdowns)
-```
+1. **`content/focal-adhesion/components.json`**
+   - Layer labels & summaries (`Integrin Signaling Layer`, `Force Transduction Layer`, `Actin Regulatory Layer`)
+   - For each of the 9 proteins (`alpha-integrin`, `beta-integrin`, `paxillin`, `fak`, `talin`, `vinculin`, `p130cas`, `zyxin`, `vasp`):
+     - `traySummary` — short clue shown on the Parts Tray card
+     - `placementHint` — hint the Robot gives if a student drops the piece in the wrong spot
+     - `roleSummary` — main takeaway shown in the final summary / review view
+
+2. **`content/focal-adhesion/quizzes.json`**
+   - For each of the 9 proteins:
+     - `robotPrompt` — line the Robot speaks when popping up the quiz
+     - `roleQuestion.prompt`, `correctRole` (`"structural"`, `"signaling"`, or `"both"`), and `explanation`
+     - `functionQuestion.prompt`, `options` (`a`, `b`, `c`, `d`), `correctOptionId`, and `explanation`
+
+*(Note: `conditions.json` and `perturbations.json` are reserved placeholders for future Condition Sliders and Lab Bench modes.)*
 
 ---
 
-## How to Propose an Edit on GitHub
+## How to Edit Safely on GitHub
 
-1. Open the file you want to edit in the GitHub repository.
-2. Click the **Edit (pencil) icon** in the top-right corner of the file view.
-3. Update the text inside quotation marks (`"..."`), keeping commas and brackets intact.
-4. Scroll down, enter a short note describing what you changed, and select **Create a new branch for this commit and start a pull request**.
-5. Vercel will automatically generate a **Preview Link** on your Pull Request so the teaching team can test your changes live before merging them into the main course site.
+1. Open `content/focal-adhesion/components.json` or `quizzes.json` on GitHub.
+2. Click the **Edit (pencil) icon** in the top-right corner.
+3. Replace `[PLACEHOLDER: ...]` text inside `"..."` quotes—keep the quotes, commas, and `id` / `correctRole` / `correctOptionId` fields intact.
+4. Choose **Create a new branch for this commit and start a pull request**.
+5. Vercel automatically posts a live **Preview Link** on your Pull Request so you and your co-authors can test the updated quizzes in your browser before merging to `main`.

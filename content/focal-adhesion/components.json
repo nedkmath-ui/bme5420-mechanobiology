@@ -1,5 +1,113 @@
 {
-  "_note": "Placeholder schema for Focal Adhesion puzzle pieces. Replace or expand entries when building the prototype.",
+  "_instructions": "Replace each [PLACEHOLDER: ...] string inside quotes with your BME 5420 text. Keep ids, layers, and structure unchanged.",
   "module": "focal-adhesion",
-  "components": []
+  "layers": [
+    {
+      "id": "integrin-signaling",
+      "label": "Integrin Signaling Layer",
+      "description": "[PLACEHOLDER: Brief summary of the Integrin Signaling Layer]"
+    },
+    {
+      "id": "force-transduction",
+      "label": "Force Transduction Layer",
+      "description": "[PLACEHOLDER: Brief summary of the Force Transduction Layer]"
+    },
+    {
+      "id": "actin-regulatory",
+      "label": "Actin Regulatory Layer",
+      "description": "[PLACEHOLDER: Brief summary of the Actin Regulatory Layer]"
+    }
+  ],
+  "components": [
+    {
+      "id": "alpha-integrin",
+      "name": "α-integrin",
+      "shortLabel": "α integrin",
+      "layer": "integrin-signaling",
+      "traySummary": "[PLACEHOLDER: Short clue for α-integrin]",
+      "placementHint": "[PLACEHOLDER: Positional hint if α-integrin is placed in the wrong spot]",
+      "roleSummary": "[PLACEHOLDER: Key takeaway for α-integrin]",
+      "recommendedStart": true
+    },
+    {
+      "id": "beta-integrin",
+      "name": "β-integrin",
+      "shortLabel": "β integrin",
+      "layer": "integrin-signaling",
+      "traySummary": "[PLACEHOLDER: Short clue for β-integrin]",
+      "placementHint": "[PLACEHOLDER: Positional hint if β-integrin is placed in the wrong spot]",
+      "roleSummary": "[PLACEHOLDER: Key takeaway for β-integrin]",
+      "recommendedStart": true
+    },
+    {
+      "id": "paxillin",
+      "name": "Paxillin",
+      "shortLabel": "Paxillin",
+      "layer": "integrin-signaling",
+      "traySummary": "[PLACEHOLDER: Short clue for Paxillin]",
+      "placementHint": "[PLACEHOLDER: Positional hint if Paxillin is placed in the wrong spot]",
+      "roleSummary": "[PLACEHOLDER: Key takeaway for Paxillin]",
+      "recommendedStart": false
+    },
+    {
+      "id": "fak",
+      "name": "FAK",
+      "shortLabel": "FAK",
+      "layer": "integrin-signaling",
+      "traySummary": "[PLACEHOLDER: Short clue for FAK]",
+      "placementHint": "[PLACEHOLDER: Positional hint if FAK is placed in the wrong spot]",
+      "roleSummary": "[PLACEHOLDER: Key takeaway for FAK]",
+      "recommendedStart": false
+    },
+    {
+      "id": "talin",
+      "name": "Talin",
+      "shortLabel": "Talin",
+      "layer": "force-transduction",
+      "traySummary": "[PLACEHOLDER: Short clue for Talin]",
+      "placementHint": "[PLACEHOLDER: Positional hint if Talin is placed in the wrong spot]",
+      "roleSummary": "[PLACEHOLDER: Key takeaway for Talin]",
+      "recommendedStart": false
+    },
+    {
+      "id": "vinculin",
+      "name": "Vinculin",
+      "shortLabel": "Vinculin",
+      "layer": "force-transduction",
+      "traySummary": "[PLACEHOLDER: Short clue for Vinculin]",
+      "placementHint": "[PLACEHOLDER: Positional hint if Vinculin is placed in the wrong spot]",
+      "roleSummary": "[PLACEHOLDER: Key takeaway for Vinculin]",
+      "recommendedStart": false
+    },
+    {
+      "id": "p130cas",
+      "name": "p130Cas",
+      "shortLabel": "p130Cas",
+      "layer": "force-transduction",
+      "traySummary": "[PLACEHOLDER: Short clue for p130Cas]",
+      "placementHint": "[PLACEHOLDER: Positional hint if p130Cas is placed in the wrong spot]",
+      "roleSummary": "[PLACEHOLDER: Key takeaway for p130Cas]",
+      "recommendedStart": false
+    },
+    {
+      "id": "zyxin",
+      "name": "Zyxin",
+      "shortLabel": "Zyxin",
+      "layer": "actin-regulatory",
+      "traySummary": "[PLACEHOLDER: Short clue for Zyxin]",
+      "placementHint": "[PLACEHOLDER: Positional hint if Zyxin is placed in the wrong spot]",
+      "roleSummary": "[PLACEHOLDER: Key takeaway for Zyxin]",
+      "recommendedStart": false
+    },
+    {
+      "id": "vasp",
+      "name": "VASP",
+      "shortLabel": "VASP",
+      "layer": "actin-regulatory",
+      "traySummary": "[PLACEHOLDER: Short clue for VASP]",
+      "placementHint": "[PLACEHOLDER: Positional hint if VASP is placed in the wrong spot]",
+      "roleSummary": "[PLACEHOLDER: Key takeaway for VASP]",
+      "recommendedStart": false
+    }
+  ]
 }

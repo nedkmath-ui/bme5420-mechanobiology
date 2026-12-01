@@ -1,22 +1,30 @@
-# BME 5420: Mechanobiology Interactive Web App
+# Focal Factory — BME 5420 Mechanobiology
 
-An open-access, interactive teaching web app for **BME 5420 (Mechanobiology)**—starting with a **Focal Adhesion Puzzle Builder**, **Condition Sliders**, **Lab Bench Perturbations**, and **Micro-to-Macro Animations**.
+An open-access, interactive **2D cartoon focal adhesion puzzle builder and quiz web app** built for **BME 5420 (Mechanobiology)** by Jillian Philippo and Nathaniel Matthew.
 
-> **Status:** Foundational directory setup (placeholder structure; interactive app code not yet added).
+- **Live App:** https://bme5420-mechanobiology.vercel.app
+- **Editable Teaching Content:** [`content/focal-adhesion/`](content/focal-adhesion/) (see [`docs/COLLABORATOR_GUIDE.md`](docs/COLLABORATOR_GUIDE.md))
+
+---
+
+## Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+To create a production build locally:
+
+```bash
+npm run build
+```
 
 ---
 
 ## Project Structure
 
-- **`content/`** — Human-readable teaching content (focal adhesion components, embedded quiz questions, condition slider rules, and Lab Bench perturbations). Designed so collaborators can edit text and quizzes directly on GitHub without touching app code.
-- **`docs/`** — Guides for collaborators and an overview of how the modules fit together.
-- **`public/assets/`** — Static images, diagrams, or icons served directly by the web app.
-- **`src/`** — Application code (interactive puzzle builder, Lab Bench, micro-to-macro animations, quiz UI, and ephemeral browser session progress tracking).
-
----
-
-## Next Steps
-
-1. Review and refine the placeholder structure in `content/` and `docs/`.
-2. Initialize Git, push to a public GitHub repository, and connect it to Vercel for automatic public hosting and Pull Request preview links.
-3. Build the interactive Focal Adhesion prototype in `src/`.
+- `content/focal-adhesion/` — Human-editable JSON files for the 9 focal adhesion proteins (`components.json`) and embedded quizzes (`quizzes.json`), plus reserved placeholders (`conditions.json`, `perturbations.json`) for future Condition Sliders and Lab Bench modes.
+- `src/components/` — Interactive Focal Adhesion stage (Kurzgesagt/BioRender flat geometric style), Parts Tray, Robot Helper mascot, Pop-up Quiz modal, and Mastery Summary.
+- `src/state/` — Ephemeral browser session tracking (cookies + `sessionStorage`) for placement state and first-try quiz accuracy.
+- `src/styles/` — Playful workshop UI theme and animations.
