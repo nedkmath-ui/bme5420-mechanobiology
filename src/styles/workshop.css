@@ -193,10 +193,12 @@ body,
   overflow: visible;
 }
 
-.robot-corner {
+.robot-corner-slot {
   grid-column: 2;
   grid-row: 2;
   flex-shrink: 0;
+  position: relative;
+  z-index: 30;
 }
 
 /* Workshop Frame around the Kurzgesagt Biology Stage */
@@ -508,6 +510,56 @@ body,
   align-items: center;
   gap: 10px;
   padding: 8px 11px;
+  transform-origin: bottom right;
+  transform: scale(1) translate(0, 0);
+  will-change: transform;
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.robot-corner-spotlight {
+  cursor: pointer;
+  transform: scale(1.34) translate(-10px, -10px);
+  box-shadow:
+    inset 0 0 0 2px var(--brass-bright),
+    0 0 0 3px #facc15,
+    0 18px 40px rgba(0, 0, 0, 0.58),
+    0 0 34px rgba(250, 204, 21, 0.42);
+}
+
+@keyframes robotWelcomeWave {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(-42deg);
+  }
+}
+
+.robot-arm-wave {
+  animation: robotWelcomeWave 780ms ease-in-out infinite;
+}
+
+/* Soft Non-Blocking Dimming Halo for Initial Launch Welcome */
+.robot-welcome-halo {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at calc(100% - 220px) calc(100% - 92px),
+    rgba(250, 204, 21, 0.14) 0%,
+    rgba(8, 20, 32, 0.4) 34%,
+    rgba(8, 20, 32, 0.64) 100%
+  );
+  opacity: 0;
+  transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.robot-welcome-halo.is-active {
+  opacity: 1;
 }
 
 .robot-bubble {
@@ -897,12 +949,288 @@ body,
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   }
 
-  .robot-corner {
+  .robot-corner-slot {
     grid-column: 1;
     grid-row: 3;
   }
 
+  .robot-corner {
+    transform-origin: bottom center;
+  }
+
+  .robot-corner-spotlight {
+    transform: scale(1.04) translateY(-6px);
+  }
+
+  .robot-welcome-halo {
+    background: radial-gradient(
+      circle at 50% calc(100% - 80px),
+      rgba(250, 204, 21, 0.14) 0%,
+      rgba(8, 20, 32, 0.44) 40%,
+      rgba(8, 20, 32, 0.66) 100%
+    );
+  }
+
   .mastery-stats-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================================
+   Corrugated Shutter Factory Door & Illuminated FOCAL FACTORY Marquee
+   ============================================================================ */
+.factory-door-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.factory-door-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  background: repeating-linear-gradient(
+    180deg,
+    #334155 0px,
+    #41526b 4px,
+    #253244 16px,
+    #16202e 27px,
+    #0c131d 30px
+  );
+  box-shadow:
+    inset 24px 0 28px -12px rgba(0, 0, 0, 0.78),
+    inset -24px 0 28px -12px rgba(0, 0, 0, 0.78),
+    inset 0 26px 32px -12px rgba(0, 0, 0, 0.8);
+}
+
+.factory-door-panel.is-closed {
+  transform: translateY(0%);
+}
+
+.factory-door-panel.is-closing {
+  animation: factoryDoorDropSettle 480ms cubic-bezier(0.32, 0, 0.72, 1) forwards;
+}
+
+.factory-door-panel.is-opening {
+  animation: factoryDoorLiftUp 640ms cubic-bezier(0.55, 0.04, 0.22, 1) forwards;
+}
+
+@keyframes factoryDoorDropSettle {
+  0% {
+    transform: translateY(-104%);
+  }
+  80% {
+    transform: translateY(0%);
+  }
+  90% {
+    transform: translateY(-1.8%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes factoryDoorLiftUp {
+  0% {
+    transform: translateY(0%);
+  }
+  14% {
+    transform: translateY(1.2%);
+  }
+  100% {
+    transform: translateY(-104%);
+  }
+}
+
+.factory-door-track-left,
+.factory-door-track-right {
+  position: absolute;
+  top: 0;
+  bottom: 34px;
+  width: 24px;
+  background: linear-gradient(
+    90deg,
+    #451a03 0%,
+    #92400e 40%,
+    #78350f 75%,
+    #28190e 100%
+  );
+  pointer-events: none;
+}
+
+.factory-door-track-left {
+  left: 0;
+  border-right: 2.5px solid #0f172a;
+  box-shadow: 3px 0 12px rgba(0, 0, 0, 0.5);
+}
+
+.factory-door-track-right {
+  right: 0;
+  border-left: 2.5px solid #0f172a;
+  box-shadow: -3px 0 12px rgba(0, 0, 0, 0.5);
+}
+
+.factory-door-bumper {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  border-top: 3.5px solid #0f172a;
+  background: repeating-linear-gradient(
+    -45deg,
+    #facc15 0px,
+    #facc15 18px,
+    #1e140c 18px,
+    #1e140c 36px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.factory-door-handle {
+  width: 96px;
+  height: 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fde047 0%, #b45309 100%);
+  border: 2.5px solid #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.factory-sign-cluster {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(560px, 86vw);
+  padding: 0 16px;
+  margin-bottom: 18px;
+}
+
+.factory-sign-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.65));
+}
+
+@keyframes factoryGearSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes factoryGearSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.factory-gear-outer {
+  transform-origin: 182px 72px;
+  animation: factoryGearSpinCW 2.4s linear infinite;
+}
+
+.factory-gear-inner {
+  transform-origin: 182px 72px;
+  animation: factoryGearSpinCCW 1.8s linear infinite;
+}
+
+@keyframes factoryMarqueeLedPulse {
+  0%,
+  100% {
+    fill: #0e3a52;
+    filter: none;
+  }
+  35%,
+  55% {
+    fill: #38bdf8;
+    filter: drop-shadow(0 0 5px #38bdf8);
+  }
+}
+
+.factory-marquee-led {
+  animation: factoryMarqueeLedPulse 1.4s ease-in-out infinite;
+}
+
+.factory-door-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 2.5px solid #38bdf8;
+  color: #e0f2fe;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.34),
+    0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes factoryStatusDotPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.factory-door-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: factoryStatusDotPulse 900ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .factory-door-panel.is-closing {
+    animation: none;
+    transform: translateY(0%);
+  }
+
+  .factory-door-panel.is-opening {
+    animation: factoryDoorFadeOut 200ms ease forwards;
+  }
+
+  @keyframes factoryDoorFadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  .factory-gear-outer,
+  .factory-gear-inner,
+  .factory-marquee-led,
+  .factory-door-status-dot,
+  .robot-arm-wave {
+    animation: none;
   }
 }

@@ -6,6 +6,7 @@ interface RobotMascotProps {
   mood?: RobotMood;
   size?: number;
   className?: string;
+  waving?: boolean;
 }
 
 /**
@@ -16,6 +17,7 @@ export const RobotMascot: React.FC<RobotMascotProps> = ({
   mood = "idle",
   size = 96,
   className = "",
+  waving = false,
 }) => {
   const uid = React.useId().replace(/:/g, "");
 
@@ -76,10 +78,12 @@ export const RobotMascot: React.FC<RobotMascotProps> = ({
         <circle cx="22" cy="104" r="8" fill="#F8FAFC" />
       </g>
       <g
+        className={waving ? "robot-arm-wave" : undefined}
         style={{
           transformOrigin: "94px 88px",
-          transform:
-            mood === "celebrate" || mood === "happy"
+          transform: waving
+            ? undefined
+            : mood === "celebrate" || mood === "happy"
               ? "rotate(-28deg)"
               : mood === "oops"
                 ? "rotate(-14deg)"

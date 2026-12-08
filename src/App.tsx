@@ -17,6 +17,11 @@ import { FocalAdhesionStage } from "./components/puzzle-builder/FocalAdhesionSta
 import { PartsTray } from "./components/puzzle-builder/PartsTray";
 import { RobotCorner } from "./components/puzzle-builder/RobotCorner";
 import { RobotMood } from "./components/animations/RobotMascot";
+import {
+  FactoryDoorMode,
+  FactoryDoorOverlay,
+  FactoryDoorPhase,
+} from "./components/animations/FactoryDoorOverlay";
 import { QuizModal } from "./components/quiz/QuizModal";
 import { MasteryModal } from "./components/quiz/MasteryModal";
 
@@ -47,8 +52,74 @@ export const App: React.FC = () => {
     "I need help building a focal adhesion! Move the components into their correct locations on the FA."
   );
 
+  // Factory door intro & reset transition state (Option 1: starts closed on initial launch)
+  const [doorPhase, setDoorPhase] = React.useState<FactoryDoorPhase>("closed");
+  const [doorMode, setDoorMode] = React.useState<FactoryDoorMode>("launch");
+  const [robotWelcomeSpotlight, setRobotWelcomeSpotlight] =
+    React.useState<boolean>(false);
+
+  // Track whether the user launched into a completely fresh session (for welcome spotlight)
+  const startedFreshOnLaunchRef = React.useRef<boolean>(
+    progress.placedIds.length === 0 &&
+      Object.values(progress.quizProgress).every(
+        (qp) => !qp.roleSolved && !qp.mcqSolved && qp.roleAttempts === 0 && qp.mcqAttempts === 0
+      )
+  );
+  const doorTimersRef = React.useRef<number[]>([]);
+
+  const clearDoorTimers = React.useCallback(() => {
+    doorTimersRef.current.forEach((id) => window.clearTimeout(id));
+    doorTimersRef.current = [];
+  }, []);
+
+  const scheduleDoorTimer = React.useCallback((fn: () => void, ms: number) => {
+    const id = window.setTimeout(fn, ms);
+    doorTimersRef.current.push(id);
+  }, []);
+
+  const dismissWelcomeSpotlight = React.useCallback(() => {
+    setRobotWelcomeSpotlight(false);
+  }, []);
+
   // Prevents drag-end cleanup from clobbering feedback just set by a drop handler
   const handledDropInDragRef = React.useRef<boolean>(false);
+
+  // Initial launch choreography: door starts closed with gear spinning, then lifts smoothly
+  React.useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const holdMs = prefersReducedMotion ? 350 : 1650;
+    const liftMs = prefersReducedMotion ? 220 : 640;
+
+    scheduleDoorTimer(() => {
+      setDoorPhase("opening");
+    }, holdMs);
+
+    scheduleDoorTimer(() => {
+      setDoorPhase("open");
+      if (startedFreshOnLaunchRef.current) {
+        setRobotWelcomeSpotlight(true);
+      }
+    }, holdMs + liftMs);
+
+    return () => {
+      clearDoorTimers();
+    };
+  }, [clearDoorTimers, scheduleDoorTimer]);
+
+  // Allow Escape key to dismiss the initial welcome spotlight smoothly
+  React.useEffect(() => {
+    if (!robotWelcomeSpotlight) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setRobotWelcomeSpotlight(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [robotWelcomeSpotlight]);
 
   React.useEffect(() => {
     saveSessionProgress(progress);
@@ -97,6 +168,7 @@ export const App: React.FC = () => {
   );
 
   const handleSelectComponent = (id: ComponentId) => {
+    dismissWelcomeSpotlight();
     const next = selectedComponentId === id ? null : id;
     setSelectedComponentId(next);
     if (next) {
@@ -116,6 +188,7 @@ export const App: React.FC = () => {
   };
 
   const handleDragStartComponent = (id: ComponentId) => {
+    dismissWelcomeSpotlight();
     handledDropInDragRef.current = false;
     setDraggingComponentId(id);
     setSelectedComponentId(null);
@@ -138,6 +211,7 @@ export const App: React.FC = () => {
   };
 
   const handleClickSlotWithoutPart = () => {
+    dismissWelcomeSpotlight();
     setRobotMood("asking");
     setRobotHintLabel("PICK A PART");
     setRobotMessage(
@@ -149,6 +223,7 @@ export const App: React.FC = () => {
     componentId: ComponentId,
     targetSlotId: ComponentId
   ) => {
+    dismissWelcomeSpotlight();
     handledDropInDragRef.current = true;
     setDraggingComponentId(null);
     setSelectedComponentId(null);
@@ -198,6 +273,7 @@ export const App: React.FC = () => {
   };
 
   const handleInspectPlaced = (id: ComponentId) => {
+    dismissWelcomeSpotlight();
     const comp = COMPONENT_BY_ID[id];
     const qp = progress.quizProgress[id];
     const done = qp.roleSolved && qp.mcqSolved;
@@ -304,11 +380,12 @@ export const App: React.FC = () => {
     return isCorrect;
   };
 
-  const handleReset = () => {
+  const performResetBehindDoor = React.useCallback(() => {
     const fresh = clearSessionProgress();
     setProgress(fresh);
     setSelectedComponentId(null);
     setDraggingComponentId(null);
+    setShakingSlotId(null);
     setActiveQuizId(null);
     setShowSummary(false);
     setRecentlyPlacedId(null);
@@ -317,6 +394,38 @@ export const App: React.FC = () => {
     setRobotMessage(
       "Ready to start fresh! Grab α-integrin or β-integrin (or any piece) to begin."
     );
+  }, []);
+
+  const handleReset = () => {
+    if (doorPhase !== "open") return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const closeMs = prefersReducedMotion ? 160 : 500;
+    const spinHoldMs = prefersReducedMotion ? 260 : 1200;
+    const liftMs = prefersReducedMotion ? 220 : 640;
+
+    clearDoorTimers();
+    dismissWelcomeSpotlight();
+    setDoorMode("reset");
+    setDoorPhase("closing");
+
+    // Perform all resetting invisibly behind the closed factory door
+    scheduleDoorTimer(() => {
+      setDoorPhase("closed");
+      performResetBehindDoor();
+    }, closeMs);
+
+    // Lift the door back up; robot remains at normal size after a reset
+    scheduleDoorTimer(() => {
+      setDoorPhase("opening");
+    }, closeMs + spinHoldMs);
+
+    scheduleDoorTimer(() => {
+      setDoorPhase("open");
+    }, closeMs + spinHoldMs + liftMs);
   };
 
   const progressPct = Math.round(
@@ -358,7 +467,10 @@ export const App: React.FC = () => {
             className={`workshop-btn ${
               explodedView ? "btn-toggle-on" : "btn-subtle"
             }`}
-            onClick={() => setExplodedView((v) => !v)}
+            onClick={() => {
+              dismissWelcomeSpotlight();
+              setExplodedView((v) => !v);
+            }}
           >
             {explodedView ? "Exploded View: ON" : "Exploded View: OFF"}
           </button>
@@ -368,7 +480,10 @@ export const App: React.FC = () => {
             className={`workshop-btn ${
               showLayerHints ? "btn-toggle-on" : "btn-subtle"
             }`}
-            onClick={() => setShowLayerHints((v) => !v)}
+            onClick={() => {
+              dismissWelcomeSpotlight();
+              setShowLayerHints((v) => !v);
+            }}
           >
             {showLayerHints ? "Layer Hints: ON" : "Layer Hints: OFF"}
           </button>
@@ -378,7 +493,10 @@ export const App: React.FC = () => {
             className={`workshop-btn ${
               metrics.isComplete ? "btn-primary" : "btn-subtle"
             }`}
-            onClick={() => setShowSummary(true)}
+            onClick={() => {
+              dismissWelcomeSpotlight();
+              setShowSummary(true);
+            }}
           >
             {metrics.isComplete ? "Results ★" : "Your Score"}
           </button>
@@ -386,6 +504,7 @@ export const App: React.FC = () => {
           <button
             type="button"
             className="workshop-btn btn-danger"
+            disabled={doorPhase !== "open"}
             onClick={handleReset}
           >
             Reset
@@ -426,8 +545,21 @@ export const App: React.FC = () => {
           mood={robotMood}
           hintLabel={robotHintLabel || undefined}
           message={robotMessage}
+          isWelcomeSpotlight={robotWelcomeSpotlight}
+          onDismissSpotlight={dismissWelcomeSpotlight}
         />
       </main>
+
+      {/* Non-blocking soft dimming halo during initial fresh-launch welcome */}
+      <div
+        className={`robot-welcome-halo ${
+          robotWelcomeSpotlight ? "is-active" : ""
+        }`}
+        aria-hidden="true"
+      />
+
+      {/* Corrugated Shutter Factory Door with Illuminated FOCAL FACTORY Marquee */}
+      <FactoryDoorOverlay phase={doorPhase} mode={doorMode} />
 
       {/* Centered Robot Quiz Pop-Up */}
       {activeQuizId && (
