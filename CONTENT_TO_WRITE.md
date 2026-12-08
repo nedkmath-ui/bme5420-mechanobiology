@@ -7,7 +7,6 @@ Write your text directly beneath each subheading below (replacing the italic gui
 ## General Robot Greeting (Optional)
 
 ### Opening Robot Speech Bubble (Bottom-Right Corner)
-*Currently set to match Slide 2. Edit if you want a different opening prompt when the page loads.*
 
 I need help building a focal adhesion! Move the components into their correct locations on the FA.
 
@@ -19,10 +18,10 @@ I need help building a focal adhesion! Move the components into their correct lo
 This layer has two corresponding components that work together to span the membrane. This area is active with growth factors and signaling proteins.
 
 ### Force Transduction Layer — Summary
-*Short 1–2 sentence description shown when hovering the Force Transduction Layer bracket.*
+This layer links the membrane-side attachment to the cytoskeleton, transmitting the cell's pull across the membrane to the matrix. Under tension, it can reinforce itself to sustain more force.
 
 ### Actin Regulatory Layer — Summary
-*Short 1–2 sentence description shown when hovering the Actin Regulatory Layer bracket.*
+This layer faces the cytoskeleton and organizes the actin filaments where they meet the focal adhesion, shaping and maintaining the connection over time.
 
 ---
 
