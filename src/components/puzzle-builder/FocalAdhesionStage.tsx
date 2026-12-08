@@ -487,11 +487,11 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
             </g>
           )}
 
-          {/* Subtle dashed tethers linking FAK ↔ Src ↔ p130Cas signaling complex */}
+          {/* Subtle dashed tethers in Exploded View */}
           {explodedView && (
             <g>
               <path
-                d="M 570,235 Q 594,218 618,234"
+                d="M 570,235 Q 598,218 628,234"
                 fill="none"
                 stroke="#DDD6FE"
                 strokeWidth="2.5"
@@ -499,20 +499,12 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
                 opacity={placedSet.has("p130cas") ? "0.85" : "0.55"}
               />
               <path
-                d="M 598,338 L 635,338"
+                d="M 590,338 L 638,338"
                 fill="none"
                 stroke="#6EE7B7"
                 strokeWidth="2.5"
                 strokeDasharray="5 5"
                 opacity={placedSet.has("src") && placedSet.has("fak") ? "0.9" : "0.5"}
-              />
-              <path
-                d="M 668,309 L 668,269"
-                fill="none"
-                stroke="#6EE7B7"
-                strokeWidth="2.5"
-                strokeDasharray="5 5"
-                opacity={placedSet.has("src") && placedSet.has("p130cas") ? "0.9" : "0.5"}
               />
             </g>
           )}
@@ -522,10 +514,10 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
             [
               "alpha-integrin",
               "beta-integrin",
-              "talin",
               "paxillin",
               "fak",
               "src",
+              "talin",
               "vinculin",
               "p130cas",
               "zyxin",

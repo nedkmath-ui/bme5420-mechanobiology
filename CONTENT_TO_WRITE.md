@@ -165,13 +165,13 @@ Let's check how Src interacts with the focal adhesion signaling complex!
 - **Explanation (shown after answering correctly):** Src is a non-receptor tyrosine kinase that binds activated FAK and phosphorylates focal adhesion adaptors like p130Cas and Paxillin to drive downstream signaling.
 
 ### Src — Question 2 (Function Multiple Choice)
-- **Question Prompt:** How is c-Src recruited and activated at focal adhesions to propagate downstream signaling?
-- **Option A:** Its SH2 domain binds autophosphorylated FAK (Tyr397), releasing autoinhibition so FAK–Src can phosphorylate p130Cas and Paxillin
-- **Option B:** It spans the plasma membrane to bind extracellular fibronectin directly
-- **Option C:** It mechanically clamps F-actin directly to the β-integrin cytoplasmic tail
-- **Option D:** It polymerizes actin monomers at the barbed end of stress fibers
-- **Correct Option (`a` / `b` / `c` / `d`):** a
-- **Explanation (shown after answering correctly):** FAK autophosphorylation at Tyr397 creates a high-affinity docking site for Src's SH2 domain, relieving Src autoinhibition so the FAK–Src complex can phosphorylate substrates including p130Cas and Paxillin.
+- **Question Prompt:** Src is shown to be most abundant at focal adhesions under the most tension. A classmate says, "That must mean Src is a structural component that helps carry the load." Which follow-up result would best show that Src does something different?
+- **Option A:** Src accumulates at the same adhesions as vinculin
+- **Option B:** Src docks at adhesions after FAK phosphorylates itself
+- **Option C:** p130Cas stretches whether or not Src is active, but is only phosphorylated when it is
+- **Option D:** Src accumulates at ahesions as tension rises and leaves as tension falls
+- **Correct Option (`a` / `b` / `c` / `d`):** c
+- **Explanation (shown after answering correctly):** While tension exposes the sites, it's Src that turns that exposure into a biochemical signal. C separates what the force does (stretching) from what Src does (phosphorylation).
 
 ---
 
