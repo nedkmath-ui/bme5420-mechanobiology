@@ -42,6 +42,8 @@ export interface ComponentContent {
 export interface QuizOption {
   id: OptionId;
   text: string;
+  /** Optional targeted explanation shown if the student selects this wrong choice */
+  feedback?: string;
 }
 
 export interface ComponentQuiz {
@@ -51,6 +53,8 @@ export interface ComponentQuiz {
     prompt: string;
     correctRole: ProteinRole;
     explanation: string;
+    /** Optional targeted hint shown per wrong role selection */
+    wrongRoleFeedback?: Partial<Record<ProteinRole, string>>;
   };
   functionQuestion: {
     prompt: string;

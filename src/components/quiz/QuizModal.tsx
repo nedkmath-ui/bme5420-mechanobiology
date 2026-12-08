@@ -5,6 +5,7 @@ import {
   OptionId,
   ProteinRole,
   QUIZ_BY_ID,
+  QuizOption,
   SLOT_GEOMETRY,
 } from "../../data/focalAdhesion";
 import { ComponentQuizProgress } from "../../state/sessionStore";
@@ -30,6 +31,30 @@ const ROLE_OPTIONS: { id: ProteinRole; label: string }[] = [
   { id: "both", label: "Both" },
 ];
 
+const DISPLAY_LETTERS = ["A", "B", "C", "D"] as const;
+
+function shuffleOptions(
+  options: QuizOption[],
+  previousOrder?: OptionId[]
+): QuizOption[] {
+  const copy = [...options];
+  if (copy.length <= 1) return copy;
+
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    if (
+      !previousOrder ||
+      copy.some((opt, idx) => opt.id !== previousOrder[idx])
+    ) {
+      break;
+    }
+  }
+  return copy;
+}
+
 export const QuizModal: React.FC<QuizModalProps> = ({
   componentId,
   progress,
@@ -46,6 +71,9 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   const quiz = QUIZ_BY_ID[componentId];
   const slot = SLOT_GEOMETRY[componentId];
 
+  const [shuffledOptions, setShuffledOptions] = React.useState<QuizOption[]>(
+    () => shuffleOptions(quiz.functionQuestion.options)
+  );
   const [wrongRoles, setWrongRoles] = React.useState<ProteinRole[]>([]);
   const [wrongOptions, setWrongOptions] = React.useState<OptionId[]>([]);
   const [roleFeedback, setRoleFeedback] = React.useState<{
@@ -65,19 +93,63 @@ export const QuizModal: React.FC<QuizModalProps> = ({
       : null
   );
 
+  const prevComponentIdRef = React.useRef<ComponentId>(componentId);
+  const prevRoleSolvedRef = React.useRef<boolean>(progress.roleSolved);
+  const prevMcqSolvedRef = React.useRef<boolean>(progress.mcqSolved);
+
   React.useEffect(() => {
-    setWrongRoles([]);
-    setWrongOptions([]);
-    setRoleFeedback(
-      progress.roleSolved
-        ? { correct: true, text: quiz.roleQuestion.explanation }
-        : null
-    );
-    setMcqFeedback(
-      progress.mcqSolved
-        ? { correct: true, text: quiz.functionQuestion.explanation }
-        : null
-    );
+    const componentChanged = prevComponentIdRef.current !== componentId;
+
+    if (componentChanged) {
+      prevComponentIdRef.current = componentId;
+      prevRoleSolvedRef.current = progress.roleSolved;
+      prevMcqSolvedRef.current = progress.mcqSolved;
+
+      setShuffledOptions(shuffleOptions(quiz.functionQuestion.options));
+      setWrongRoles([]);
+      setWrongOptions([]);
+      setRoleFeedback(
+        progress.roleSolved
+          ? { correct: true, text: quiz.roleQuestion.explanation }
+          : null
+      );
+      setMcqFeedback(
+        progress.mcqSolved
+          ? { correct: true, text: quiz.functionQuestion.explanation }
+          : null
+      );
+      return;
+    }
+
+    // Handle Retry Missed resets independently without wiping the sibling question's feedback
+    if (prevRoleSolvedRef.current && !progress.roleSolved) {
+      setWrongRoles([]);
+      setRoleFeedback(null);
+    } else if (!prevRoleSolvedRef.current && progress.roleSolved) {
+      setRoleFeedback({
+        correct: true,
+        text: quiz.roleQuestion.explanation,
+      });
+    }
+
+    if (prevMcqSolvedRef.current && !progress.mcqSolved) {
+      setWrongOptions([]);
+      setMcqFeedback(null);
+      setShuffledOptions((prev) =>
+        shuffleOptions(
+          quiz.functionQuestion.options,
+          prev.map((o) => o.id)
+        )
+      );
+    } else if (!prevMcqSolvedRef.current && progress.mcqSolved) {
+      setMcqFeedback({
+        correct: true,
+        text: quiz.functionQuestion.explanation,
+      });
+    }
+
+    prevRoleSolvedRef.current = progress.roleSolved;
+    prevMcqSolvedRef.current = progress.mcqSolved;
   }, [componentId, progress.roleSolved, progress.mcqSolved, quiz]);
 
   React.useEffect(() => {
@@ -116,9 +188,12 @@ export const QuizModal: React.FC<QuizModalProps> = ({
       setWrongRoles((prev) =>
         prev.includes(chosen) ? prev : [...prev, chosen]
       );
+      const targetedHint = quiz.roleQuestion.wrongRoleFeedback?.[chosen];
       setRoleFeedback({
         correct: false,
-        text: `Not quite! Think about whether ${comp.name} mainly provides physical support, sends signals, or does both, and try again.`,
+        text:
+          targetedHint ??
+          `Think about whether ${comp.name} is primarily load-bearing (Structural), non-load-bearing (Signaling), or load-bearing with a dynamic role (Both), and try again.`,
       });
     }
   };
@@ -135,9 +210,14 @@ export const QuizModal: React.FC<QuizModalProps> = ({
       setWrongOptions((prev) =>
         prev.includes(chosen) ? prev : [...prev, chosen]
       );
+      const chosenOpt = quiz.functionQuestion.options.find(
+        (opt) => opt.id === chosen
+      );
       setMcqFeedback({
         correct: false,
-        text: `Not quite — give another choice a try!`,
+        text:
+          chosenOpt?.feedback ??
+          `Not quite — think about ${comp.name}'s layer and mechanism, and try another choice!`,
       });
     }
   };
@@ -206,6 +286,13 @@ export const QuizModal: React.FC<QuizModalProps> = ({
               )}
             </div>
             <p className="quiz-question-text">{quiz.roleQuestion.prompt}</p>
+            <p className="quiz-role-guide">
+              <strong>Hint:</strong> Every FA protein physically interacts and
+              responds to signals—here, <strong>Structural</strong> means
+              primarily load-bearing, <strong>Signaling</strong> means
+              non-load-bearing, and <strong>Both</strong> means load-bearing
+              with a dynamic regulatory or remodeling role.
+            </p>
             <div className="role-btn-row">
               {ROLE_OPTIONS.map((opt) => {
                 const isSolvedChoice =
@@ -225,7 +312,17 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                           : "choice-neutral"
                     }`}
                   >
-                    {opt.label}
+                    <span>{opt.label}</span>
+                    {isSolvedChoice && (
+                      <span className="choice-status-mark" aria-hidden="true">
+                        ✓
+                      </span>
+                    )}
+                    {isWrongTried && (
+                      <span className="choice-status-mark" aria-hidden="true">
+                        ✕
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -256,11 +353,13 @@ export const QuizModal: React.FC<QuizModalProps> = ({
             </div>
             <p className="quiz-question-text">{quiz.functionQuestion.prompt}</p>
             <div className="mcq-options">
-              {quiz.functionQuestion.options.map((opt) => {
+              {shuffledOptions.map((opt, idx) => {
                 const isSolvedChoice =
                   progress.mcqSolved &&
                   quiz.functionQuestion.correctOptionId === opt.id;
                 const isWrongTried = wrongOptions.includes(opt.id);
+                const displayLetter =
+                  DISPLAY_LETTERS[idx] ?? opt.id.toUpperCase();
                 return (
                   <button
                     key={opt.id}
@@ -275,8 +374,24 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                           : ""
                     }`}
                   >
-                    <span className="mcq-letter">{opt.id.toUpperCase()}</span>
+                    <span className="mcq-letter">{displayLetter}</span>
                     <span className="mcq-text">{opt.text}</span>
+                    {isSolvedChoice && (
+                      <span
+                        className="choice-status-mark mcq-status-mark"
+                        aria-hidden="true"
+                      >
+                        ✓
+                      </span>
+                    )}
+                    {isWrongTried && (
+                      <span
+                        className="choice-status-mark mcq-status-mark"
+                        aria-hidden="true"
+                      >
+                        ✕
+                      </span>
+                    )}
                   </button>
                 );
               })}

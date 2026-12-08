@@ -24,9 +24,9 @@
       "name": "α-integrin",
       "shortLabel": "α integrin",
       "layer": "integrin-signaling",
-      "traySummary": "Transmembrane integrin subunit that determines ECM ligand specificity.",
+      "traySummary": "Transmembrane integrin subunit that pairs with β-integrin to anchor to the ECM.",
       "placementHint": "α-integrin spans the membrane on the left side of the integrin pair to bind fibronectin.",
-      "roleSummary": "Integrin proteins are the start of the connection in a focal adhesion. The α-integrin binds with the β-integrin to connect the cell inside and outside. α-integrin is responsible for binding with specific proteins inside and outside the cell.",
+      "roleSummary": "α-integrin pairs with β-integrin across the plasma membrane to initiate focal adhesion anchorage, and its extracellular head domain determines specificity for particular ECM ligands such as fibronectin.",
       "recommendedStart": true
     },
     {
@@ -34,9 +34,9 @@
       "name": "β-integrin",
       "shortLabel": "β integrin",
       "layer": "integrin-signaling",
-      "traySummary": "Transmembrane integrin subunit whose intracellular tail recruits Talin.",
+      "traySummary": "Transmembrane integrin subunit whose intracellular tail links to force-transduction machinery.",
       "placementHint": "β-integrin spans the membrane on the right side of the integrin pair, directly beneath Talin.",
-      "roleSummary": "β-integrin connects to the α integrin subunit to create the full integrin. β-integrin's intracellular tail recruits proteins such as Talin.",
+      "roleSummary": "β-integrin pairs with α-integrin to form the transmembrane adhesion receptor, and its cytoplasmic tail binds Talin to activate the integrin and anchor the intracellular load path.",
       "recommendedStart": true
     },
     {
@@ -44,9 +44,9 @@
       "name": "Paxillin",
       "shortLabel": "Paxillin",
       "layer": "integrin-signaling",
-      "traySummary": "Signaling scaffold near the integrins that recruits adaptor proteins.",
+      "traySummary": "Membrane-proximal signaling scaffold near the integrin cytoplasmic tail.",
       "placementHint": "Paxillin sits in the Integrin Signaling Layer along β-integrin's curved cytoplasmic tail, bridging β-integrin and FAK.",
-      "roleSummary": "Paxillin is seated near the integrins so that it can actively read incoming forces and help the cell respond accordingly.",
+      "roleSummary": "Paxillin is a multidomain signaling scaffold phosphorylated by FAK–Src near the integrins, recruiting adaptors and regulatory proteins to coordinate focal adhesion assembly and turnover.",
       "recommendedStart": false
     },
     {
@@ -54,9 +54,9 @@
       "name": "FAK",
       "shortLabel": "FAK",
       "layer": "integrin-signaling",
-      "traySummary": "Focal adhesion kinase; autophosphorylates to recruit Src.",
+      "traySummary": "Cytoplasmic tyrosine kinase positioned next to Paxillin in the signaling layer.",
       "placementHint": "FAK docks in the Integrin Signaling Layer between Paxillin and Src, to the right of β-integrin.",
-      "roleSummary": "Focal adhesion kinase is near the integrins within a FA so it can do its job. It plays a significant role in regulating cell adhesion, migration, and survival.",
+      "roleSummary": "Focal Adhesion Kinase (FAK) autophosphorylates at Tyr397 upon integrin clustering and acts as both a tyrosine kinase and a scaffolding hub that recruits Src to drive downstream signaling.",
       "recommendedStart": false
     },
     {
@@ -64,9 +64,9 @@
       "name": "Src",
       "shortLabel": "Src",
       "layer": "integrin-signaling",
-      "traySummary": "Tyrosine kinase recruited by autophosphorylated FAK to phosphorylate downstream FA substrates.",
+      "traySummary": "Non-receptor tyrosine kinase that complexes with activated FAK.",
       "placementHint": "Src docks directly onto FAK in the Integrin Signaling Layer, positioned to phosphorylate p130Cas and Paxillin.",
-      "roleSummary": "Src (c-Src) binds FAK's autophosphorylated Tyr397 via its SH2 domain to form the active FAK–Src signaling complex, phosphorylating substrates such as p130Cas and Paxillin.",
+      "roleSummary": "Src (c-Src) binds FAK's autophosphorylated Tyr397 via its SH2 domain to form the active FAK–Src signaling complex, converting mechanical cues into biochemical phosphorylation of substrates such as p130Cas and Paxillin.",
       "recommendedStart": false
     },
     {
@@ -74,9 +74,9 @@
       "name": "Talin",
       "shortLabel": "Talin",
       "layer": "force-transduction",
-      "traySummary": "Long protein involved in intracellular binding.",
-      "placementHint": "Connection between integrin and actin.",
-      "roleSummary": "Talin is an intracellular protein that binds the β-integrin tail and connects integrins to actin, helping activate and stabilize focal adhesions. Talin plays a role in mechanotransduction by recruiting signaling proteins; this interaction is essential for integrin activation, signaling, and cell movement.",
+      "traySummary": "Elongated mechanosensitive linker spanning from β-integrin toward F-actin.",
+      "placementHint": "Talin spans the Force Transduction Layer directly above β-integrin, connecting the membrane to F-actin.",
+      "roleSummary": "Talin bridges the β-integrin cytoplasmic tail to F-actin, carrying mechanical load while dynamically activating integrins and unfolding its helical rod bundles under tension to expose cryptic Vinculin-binding sites.",
       "recommendedStart": false
     },
     {
@@ -84,9 +84,9 @@
       "name": "Vinculin",
       "shortLabel": "Vinculin",
       "layer": "force-transduction",
-      "traySummary": "Protein that aids in binding.",
-      "placementHint": "Just barely within the force transduction layer.",
-      "roleSummary": "Vinculin's main role is to reinforce bonds between Talin and F-actin.",
+      "traySummary": "Tension-recruited reinforcement linker adjacent to Talin and F-actin.",
+      "placementHint": "Vinculin sits in the Force Transduction Layer beside Talin's rod, ready to reinforce the link to F-actin under tension.",
+      "roleSummary": "Vinculin binds force-exposed cryptic sites on unfolded Talin and engages F-actin simultaneously, adding a parallel mechanical bridge that reinforces the focal adhesion under load.",
       "recommendedStart": false
     },
     {
@@ -94,9 +94,9 @@
       "name": "p130Cas",
       "shortLabel": "p130Cas",
       "layer": "force-transduction",
-      "traySummary": "An adaptor protein that converts mechanical stretching at focal adhesions into intracellular signaling.",
-      "placementHint": "p130Cas is a signaling protein associated with focal adhesions.",
-      "roleSummary": "p130Cas is a mechanosensitive signaling adaptor that can be stretched by mechanical forces, exposing sites for phosphorylation by Src-family kinases.",
+      "traySummary": "Mechanosensitive signaling adaptor positioned near the FAK–Src complex.",
+      "placementHint": "p130Cas sits in the right side of the Force Transduction Layer, above Src so it can be phosphorylated when stretched.",
+      "roleSummary": "p130Cas is a mechanosensitive signaling adaptor whose accordion-like substrate domain unfolds under mechanical stretch, exposing buried tyrosine residues for phosphorylation by Src-family kinases.",
       "recommendedStart": false,
       "mechanosensitive": true
     },
@@ -105,9 +105,9 @@
       "name": "Zyxin",
       "shortLabel": "Zyxin",
       "layer": "actin-regulatory",
-      "traySummary": "A focal adhesion-associated protein that helps organize actin filaments and regulate cytoskeletal remodeling.",
-      "placementHint": "Zyxin helps connect focal adhesion signaling to actin organization.",
-      "roleSummary": "Zyxin is a focal adhesion-associated signaling and scaffolding protein that helps regulate actin filament assembly and repair. Mechanical forces can recruit zyxin to stressed regions of the cytoskeleton, where it helps coordinate actin remodeling.",
+      "traySummary": "Strain-responsive actin-regulatory protein localized along stress fibers.",
+      "placementHint": "Zyxin sits in the Actin Regulatory Layer along the left side of the F-actin bundle, where it coordinates stress-fiber repair.",
+      "roleSummary": "Zyxin is a mechanosensitive scaffolding and signaling protein recruited to strained actin filaments, where it recruits partners such as VASP and α-actinin to repair and remodel the cytoskeleton.",
       "recommendedStart": false
     },
     {
@@ -115,9 +115,9 @@
       "name": "VASP",
       "shortLabel": "VASP",
       "layer": "actin-regulatory",
-      "traySummary": "An actin-regulatory protein that promotes actin filament elongation and helps organize the cytoskeleton.",
-      "placementHint": "VASP works with actin filaments to promote their growth.",
-      "roleSummary": "VASP (vasodilator-stimulated phosphoprotein) is an actin-regulatory protein that promotes actin filament elongation by supporting actin assembly and limiting filament capping.",
+      "traySummary": "Actin-regulatory protein positioned near Zyxin at F-actin filament ends.",
+      "placementHint": "VASP sits in the Actin Regulatory Layer right beside F-actin and Zyxin to guide filament growth.",
+      "roleSummary": "VASP (vasodilator-stimulated phosphoprotein) binds growing F-actin barbed ends to deliver actin monomers and antagonize capping proteins, supporting cytoskeletal remodeling and adhesion stability.",
       "recommendedStart": false
     }
   ]

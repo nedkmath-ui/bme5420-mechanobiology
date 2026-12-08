@@ -1,205 +1,395 @@
 {
-  "_instructions": "BME 5420 focal adhesion quiz copy. Keep componentId, option ids, correctOptionId, and correctRole ('structural' | 'signaling' | 'both') valid.",
+  "_instructions": "BME 5420 focal adhesion quiz copy. Keep componentId, option ids, correctOptionId, and correctRole ('structural' | 'signaling' | 'both') valid. Avoid hardcoding option letters in explanations because MCQ choices are shuffled on display.",
   "module": "focal-adhesion",
   "quizzes": [
     {
       "componentId": "alpha-integrin",
-      "robotPrompt": "Let's quiz you on some α-integrin info.",
+      "robotPrompt": "α-integrin is anchored in the membrane! Let's test how it initiates matrix contact.",
       "roleQuestion": {
         "prompt": "Is α-integrin primarily Structural, Signaling, or Both?",
         "correctRole": "structural",
-        "explanation": "The two integrin proteins are largely responsible for the FA structure."
+        "explanation": "α-integrin carries mechanical load across the plasma membrane by anchoring the adhesion to the extracellular matrix, without acting as a catalytic signaling enzyme or dynamic remodeler.",
+        "wrongRoleFeedback": {
+          "signaling": "Although α-integrin sits in the Integrin Signaling Layer, it bears physical load to the ECM and lacks intrinsic kinase or enzymatic signaling activity.",
+          "both": "α-integrin is load-bearing across the membrane, but it does not carry out a dynamic enzymatic or force-unfolding signaling role on its own."
+        }
       },
       "functionQuestion": {
-        "prompt": "A cell is interacting with the extracellular matrix (ECM) through integrin receptors. A mutation alters the extracellular portion of the alpha (α) integrin subunit but leaves the beta (β) subunit's cytoplasmic tail intact. Which function would most likely be affected?",
+        "prompt": "A mutation alters the extracellular ligand-binding head of the α-integrin subunit while leaving heterodimer pairing and the β-integrin cytoplasmic tail intact. Which function is directly disrupted?",
         "options": [
-          { "id": "a", "text": "Binding specificity for extracellular matrix ligands" },
-          { "id": "b", "text": "Direct binding to intracellular actin filaments" },
-          { "id": "c", "text": "Recruitment of talin to the integrin cytoplasmic tail" },
-          { "id": "d", "text": "Activation of downstream RhoA/ROCK signaling" }
+          {
+            "id": "a",
+            "text": "Recognition and binding specificity for particular extracellular matrix (ECM) ligands"
+          },
+          {
+            "id": "b",
+            "text": "Direct physical cross-linking of intracellular F-actin filaments at the membrane",
+            "feedback": "Neither integrin subunit binds F-actin directly—intracellular linker proteins like Talin and Vinculin bridge that mechanical gap."
+          },
+          {
+            "id": "c",
+            "text": "Direct recruitment of Talin's head domain to the integrin cytoplasmic tail",
+            "feedback": "Talin binds the cytoplasmic tail of the β-integrin subunit, which remains intact in this mutation."
+          },
+          {
+            "id": "d",
+            "text": "Intrinsic tyrosine kinase activity that phosphorylates Paxillin and p130Cas",
+            "feedback": "Integrins have no intrinsic kinase activity; cytoplasmic kinases such as FAK and Src handle tyrosine phosphorylation."
+          }
         ],
         "correctOptionId": "a",
-        "explanation": "The α integrin subunit helps determine which extracellular matrix proteins the integrin can recognize and bind to. It contributes to the receptor’s ligand-binding specificity."
+        "explanation": "The α-integrin subunit's extracellular head domain is the primary determinant of which ECM ligands (such as fibronectin, collagen, or laminin) the α/β heterodimer recognizes and binds."
       }
     },
     {
       "componentId": "beta-integrin",
-      "robotPrompt": "Let's quiz you on some β-integrin info.",
+      "robotPrompt": "β-integrin is locked in next to α-integrin! Let's check its intracellular handoff.",
       "roleQuestion": {
         "prompt": "Is β-integrin primarily Structural, Signaling, or Both?",
         "correctRole": "structural",
-        "explanation": "β-integrin pairs with α-integrin to span the plasma membrane and anchor the focal adhesion's physical intracellular linkage."
+        "explanation": "β-integrin pairs with α-integrin as a load-bearing transmembrane anchor that physically couples the extracellular matrix to intracellular force-transduction linkers.",
+        "wrongRoleFeedback": {
+          "signaling": "β-integrin sits in the Integrin Signaling Layer and recruits partners nearby, but it carries transmembrane mechanical load and lacks intrinsic enzymatic activity.",
+          "both": "β-integrin is directly load-bearing across the membrane, but its primary job is static transmembrane anchorage rather than enzymatic signaling or dynamic remodeling."
+        }
       },
       "functionQuestion": {
-        "prompt": "What is the main protein that β-integrin connects directly to within the cell?",
+        "prompt": "A researcher truncates the cytoplasmic tail of β-integrin while leaving its extracellular matrix-binding domain intact. Which immediate step of focal adhesion assembly is directly lost?",
         "options": [
-          { "id": "a", "text": "p130Cas" },
-          { "id": "b", "text": "RhoA" },
-          { "id": "c", "text": "Talin" },
-          { "id": "d", "text": "Microtubule" }
+          {
+            "id": "a",
+            "text": "Direct docking of Src's SH2 domain onto β-integrin to phosphorylate p130Cas",
+            "feedback": "Src does not dock directly onto β-integrin; its SH2 domain binds autophosphorylated FAK (at Tyr397)."
+          },
+          {
+            "id": "b",
+            "text": "Processive elongation of F-actin barbed ends right at the plasma membrane",
+            "feedback": "Actin filament elongation is driven by actin-regulatory proteins like VASP at the top of the focal adhesion, not by β-integrin."
+          },
+          {
+            "id": "c",
+            "text": "Direct recruitment of Talin to activate the integrin and initiate the mechanical link to F-actin"
+          },
+          {
+            "id": "d",
+            "text": "Force-dependent recruitment of Zyxin directly onto the integrin transmembrane helix",
+            "feedback": "Zyxin localizes to mechanically strained actin filaments in the Actin Regulatory Layer rather than binding integrin transmembrane helices."
+          }
         ],
         "correctOptionId": "c",
-        "explanation": "The β-integrin is the protein mainly responsible for the physical connection within the cell in an integrin unit."
+        "explanation": "Talin's FERM head domain binds directly to the cytoplasmic tail of β-integrin, shifting the integrin into its high-affinity active state and establishing the primary physical bridge toward F-actin."
       }
     },
     {
       "componentId": "paxillin",
-      "robotPrompt": "Let's quiz you on some Paxillin info.",
+      "robotPrompt": "Paxillin is docked near the integrins! Let's see how it coordinates local signaling.",
       "roleQuestion": {
         "prompt": "Is Paxillin primarily Structural, Signaling, or Both?",
         "correctRole": "signaling",
-        "explanation": "Paxillin sits near the integrins as a signaling adaptor phosphorylated by FAK–Src to coordinate downstream cellular responses."
+        "explanation": "Paxillin does not carry the primary mechanical load between integrins and F-actin; instead, it serves as a phosphorylation-regulated signaling scaffold that coordinates downstream pathways.",
+        "wrongRoleFeedback": {
+          "structural": "Paxillin is a signaling scaffold, not a load-bearing mechanical bridge—Talin and Vinculin carry force from integrins to F-actin.",
+          "both": "Even though Paxillin is called a scaffold, it organizes biochemical signaling complexes rather than bearing primary cytoskeletal load."
+        }
       },
       "functionQuestion": {
-        "prompt": "What is the main role of Paxillin?",
+        "prompt": "After integrin clustering, FAK and Src phosphorylate Paxillin at multiple tyrosine sites near the membrane. What is Paxillin's primary functional role in this complex?",
         "options": [
-          { "id": "a", "text": "Directly spans the plasma membrane to bind extracellular fibronectin." },
-          { "id": "b", "text": "Reinforces integrins so they can form and develop in early stages." },
-          { "id": "c", "text": "Actively polymerizes actin monomers along stress fibers." },
-          { "id": "d", "text": "Acts as a scaffold for signaling proteins and growth factors." }
+          {
+            "id": "a",
+            "text": "Catalyzing tyrosine phosphorylation of nearby mechanosensors such as p130Cas",
+            "feedback": "Paxillin has no kinase domain—it is a substrate phosphorylated by FAK and Src rather than a kinase itself."
+          },
+          {
+            "id": "b",
+            "text": "Acting as a multidomain signaling scaffold that recruits adaptors and regulators to coordinate adhesion dynamics"
+          },
+          {
+            "id": "c",
+            "text": "Carrying the primary mechanical load directly between β-integrin and contractile F-actin bundles",
+            "feedback": "That physical force-bearing bridge is formed by Talin and reinforced by Vinculin in the Force Transduction Layer."
+          },
+          {
+            "id": "d",
+            "text": "Delivering actin monomers to barbed ends to elongate stress fibers at the adhesion tip",
+            "feedback": "Promoting barbed-end actin polymerization is VASP's job in the Actin Regulatory Layer, not Paxillin's."
+          }
         ],
-        "correctOptionId": "d",
-        "explanation": "Paxillin acts as a multidomain scaffold near the integrin cytoplasmic tail to recruit and coordinate signaling proteins and growth factor pathways."
+        "correctOptionId": "b",
+        "explanation": "Paxillin contains multiple protein-interaction motifs (LD motifs and LIM domains) and phosphotyrosine sites that recruit adaptors, kinases, and Rho-family regulators downstream of integrins and growth factor receptors to control adhesion assembly and turnover."
       }
     },
     {
       "componentId": "fak",
-      "robotPrompt": "Let's quiz you on some FAK info.",
+      "robotPrompt": "FAK is in position! Let's check how it launches the adhesion signaling cascade.",
       "roleQuestion": {
         "prompt": "Is FAK primarily Structural, Signaling, or Both?",
         "correctRole": "signaling",
-        "explanation": "FAK (Focal Adhesion Kinase) is a cytoplasmic tyrosine kinase that initiates downstream phosphorylation cascades at focal adhesions."
+        "explanation": "FAK (Focal Adhesion Kinase) is a non-load-bearing cytoplasmic tyrosine kinase and signaling hub that initiates phosphorylation cascades at focal adhesions.",
+        "wrongRoleFeedback": {
+          "structural": "FAK organizes signaling partners near the membrane, but it does not form a load-bearing mechanical bridge between integrins and actin.",
+          "both": "FAK's scaffolding role recruits signaling kinases rather than bearing mechanical tension across the cytoskeleton, so it is classified as Signaling."
+        }
       },
       "functionQuestion": {
-        "prompt": "What are the two main jobs of FAK?",
+        "prompt": "Integrin clustering brings Focal Adhesion Kinase (FAK) molecules together, triggering autophosphorylation at Tyr397. Why is this event a pivotal step in focal adhesion signaling?",
         "options": [
-          { "id": "a", "text": "1) signaling kinase, 2) scaffolding hub" },
-          { "id": "b", "text": "1) signaling kinase, 2) unfolds Talin" },
-          { "id": "c", "text": "1) ECM receptor, 2) actin filament polymerizer" },
-          { "id": "d", "text": "1) signaling kinase, 2) reinforces integrin" }
+          {
+            "id": "a",
+            "text": "It creates a high-affinity SH2 docking site that recruits Src, forming an active kinase–scaffolding complex"
+          },
+          {
+            "id": "b",
+            "text": "It directly unfolds Talin's helical rod domain so Vinculin can bind without actomyosin tension",
+            "feedback": "Talin's rod domain unfolds in response to physical pulling force across the adhesion, not phosphorylation by FAK."
+          },
+          {
+            "id": "c",
+            "text": "It physically cross-links neighboring β-integrin tails to transmit traction force to fibronectin",
+            "feedback": "FAK is an intracellular kinase and signaling hub—it does not physically cross-link integrins to carry traction force."
+          },
+          {
+            "id": "d",
+            "text": "It caps the barbed ends of F-actin filaments to halt stress-fiber growth during maturation",
+            "feedback": "FAK operates in the Integrin Signaling Layer near the membrane and does not cap F-actin barbed ends."
+          }
         ],
         "correctOptionId": "a",
-        "explanation": "FAK acts as both a signaling kinase—autophosphorylating to start a phosphorylation cascade—and a scaffolding hub that recruits Src and other signaling partners."
+        "explanation": "FAK performs two coupled signaling jobs: autophosphorylating at Tyr397 as a tyrosine kinase and acting as a scaffolding hub that recruits Src (via Src's SH2 domain) to phosphorylate downstream substrates such as Paxillin and p130Cas."
       }
     },
     {
       "componentId": "src",
-      "robotPrompt": "Let's check how Src interacts with the focal adhesion signaling complex!",
+      "robotPrompt": "Src is docked on FAK! Let's test how to separate enzymatic signaling from load-bearing.",
       "roleQuestion": {
         "prompt": "Is Src primarily Structural, Signaling, or Both?",
         "correctRole": "signaling",
-        "explanation": "Src is a non-receptor tyrosine kinase that binds activated FAK and phosphorylates focal adhesion adaptors like p130Cas and Paxillin to drive downstream signaling."
+        "explanation": "Src is a non-receptor tyrosine kinase recruited by activated FAK to phosphorylate focal adhesion adaptors and amplify biochemical signaling rather than carry mechanical load.",
+        "wrongRoleFeedback": {
+          "structural": "Src is a catalytic tyrosine kinase—it transfers phosphate groups to substrates rather than acting as a load-bearing bridge.",
+          "both": "Even though Src accumulates at high-tension adhesions, it does not bear cytoskeletal load; its role there is catalytic phosphorylation."
+        }
       },
       "functionQuestion": {
-        "prompt": "Src is shown to be most abundant at focal adhesions under the most tension. A classmate says, \"That must mean Src is a structural component that helps carry the load.\" Which follow-up result would best show that Src does something different?",
+        "prompt": "Src is most abundant at focal adhesions experiencing high mechanical tension. A classmate argues, \"That must mean Src is a structural protein helping carry the load.\" Which experimental result best refutes that claim?",
         "options": [
-          { "id": "a", "text": "Src accumulates at the same adhesions as vinculin" },
-          { "id": "b", "text": "Src docks at adhesions after FAK phosphorylates itself" },
-          { "id": "c", "text": "p130Cas stretches whether or not Src is active, but is only phosphorylated when it is" },
-          { "id": "d", "text": "Src accumulates at adhesions as tension rises and leaves as tension falls" }
+          {
+            "id": "a",
+            "text": "Src accumulates at the same mature focal adhesions as Vinculin",
+            "feedback": "Co-accumulating with a load-bearing protein like Vinculin only shows correlation—it does not distinguish load-bearing from enzymatic signaling."
+          },
+          {
+            "id": "b",
+            "text": "Src localizes to the same Integrin Signaling Layer as FAK and Paxillin",
+            "feedback": "Sharing a nanoscale layer tells you where Src sits, not whether its function is mechanical reinforcement versus catalytic phosphorylation."
+          },
+          {
+            "id": "c",
+            "text": "p130Cas stretches under tension whether or not Src is active, but is only phosphorylated when Src kinase activity is intact"
+          },
+          {
+            "id": "d",
+            "text": "Src enters adhesions as tension rises and dissociates as tension falls",
+            "feedback": "Tension-dependent recruitment occurs for both structural reinforcers (like Vinculin) and signaling enzymes, so it cannot tell them apart."
+          }
         ],
         "correctOptionId": "c",
-        "explanation": "While tension exposes the sites, it's Src that turns that exposure into a biochemical signal. C separates what the force does (stretching) from what Src does (phosphorylation)."
+        "explanation": "Mechanical tension physically stretches p130Cas, whereas Src converts that mechanical unfolding into a biochemical signal via phosphorylation. Showing that stretching occurs without Src—while phosphorylation requires Src kinase activity—separates physical force transmission from Src's catalytic signaling role."
       }
     },
     {
       "componentId": "talin",
-      "robotPrompt": "Let's quiz you on Talin.",
+      "robotPrompt": "Talin now bridges the membrane toward actin! Let's see how it responds to pulling force.",
       "roleQuestion": {
         "prompt": "Is Talin primarily Structural, Signaling, or Both?",
-        "correctRole": "structural",
-        "explanation": "Talin forms the primary physical bridge between the β-integrin cytoplasmic tail and F-actin to transmit mechanical force."
+        "correctRole": "both",
+        "explanation": "Talin is directly load-bearing—forming the primary physical tether between β-integrin and F-actin—while also playing a dynamic mechanosensitive role by activating integrins and unfolding its rod bundles under tension to trigger reinforcement.",
+        "wrongRoleFeedback": {
+          "structural": "Talin definitely carries mechanical load between β-integrin and F-actin, but it isn't just a passive strut—it also dynamically activates integrins and unfolds under tension to trigger reinforcement.",
+          "signaling": "Talin has dynamic mechanosensitive behavior, yet it is also the primary load-bearing physical tether transmitting force from β-integrin to F-actin."
+        }
       },
       "functionQuestion": {
-        "prompt": "What happens as force is applied to Talin?",
+        "prompt": "As actomyosin contractility pulls on F-actin connected to an engaged focal adhesion, tension increases across Talin. What happens to Talin's rod domain under this rising load?",
         "options": [
-          { "id": "a", "text": "With a force a conformation change happens to prevent binding." },
-          { "id": "b", "text": "As force increases, sites on Talin are exposed through domain unfolding." },
-          { "id": "c", "text": "As force decreases, sites on Talin are exposed through domain unfolding." },
-          { "id": "d", "text": "Talin is phosphorylated to bind with integrins with increasing force." }
+          {
+            "id": "a",
+            "text": "Its folded helical bundles lock tighter under pull, blocking additional linker proteins from attaching",
+            "feedback": "Under tension, Talin's helical bundles open up rather than locking shut—enabling adhesion reinforcement instead of blocking it."
+          },
+          {
+            "id": "b",
+            "text": "Its folded rod bundles unfold sequentially, exposing cryptic binding sites that recruit Vinculin to reinforce the link"
+          },
+          {
+            "id": "c",
+            "text": "Its actin-binding domain detaches from F-actin so FAK and Src can directly carry the mechanical tension",
+            "feedback": "FAK and Src are signaling kinases, not load-bearing linkers; Talin stays engaged and unfolds to strengthen—not drop—the connection."
+          },
+          {
+            "id": "d",
+            "text": "Its FERM head domain phosphorylates β-integrin to release the cell from the extracellular matrix",
+            "feedback": "Talin has no kinase activity, and its head domain activates and stabilizes β-integrin binding rather than phosphorylating it."
+          }
         ],
         "correctOptionId": "b",
-        "explanation": "Domain unfolding is when mechanical force causes a protein’s folded structural region (domain) to stretch or unfold, exposing previously hidden binding sites or functional regions."
+        "explanation": "Talin's rod consists of folded α-helical bundles that behave like molecular springs. Increasing mechanical tension unfolds these domains, exposing cryptic Vinculin-binding sites (VBS) so Vinculin can dock and strengthen the integrin–actin clutch."
       }
     },
     {
       "componentId": "vinculin",
-      "robotPrompt": "Let's quiz you on some Vinculin info.",
+      "robotPrompt": "Vinculin is ready to reinforce the clutch! Let's check how it strengthens the adhesion.",
       "roleQuestion": {
         "prompt": "Is Vinculin primarily Structural, Signaling, or Both?",
         "correctRole": "structural",
-        "explanation": "Vinculin reinforces the bond between Talin and F-actin."
+        "explanation": "Vinculin is a load-bearing mechanical reinforcer that adds a parallel physical bridge between unfolded Talin and F-actin to stabilize the focal adhesion under tension.",
+        "wrongRoleFeedback": {
+          "signaling": "Vinculin has no enzymatic kinase activity—its core role is physically reinforcing the load-bearing clutch between Talin and F-actin.",
+          "both": "While Vinculin is recruited in response to tension, its functional output at the focal adhesion is load-bearing structural reinforcement rather than biochemical signaling or filament remodeling."
+        }
       },
       "functionQuestion": {
-        "prompt": "What are Vinculin binding sites?",
+        "prompt": "Vinculin is sparse at low-tension adhesions but rapidly accumulates once actomyosin pulling stretches Talin. How does Vinculin strengthen the focal adhesion after docking?",
         "options": [
-          { "id": "a", "text": "Areas on Vinculin where signaling proteins bond with Vinculin." },
-          { "id": "b", "text": "Spots on F-actin that allow a bond to the FA to be made." },
-          { "id": "c", "text": "Regions on Talin exposed by a mechanical-force-induced conformational change and binding." },
-          { "id": "d", "text": "Mechanically induced site on Vinculin." }
+          {
+            "id": "a",
+            "text": "It phosphorylates Talin and p130Cas to amplify downstream biochemical signaling cascades",
+            "feedback": "Vinculin is not a kinase—tyrosine phosphorylation of substrates like p130Cas is performed by the FAK–Src complex."
+          },
+          {
+            "id": "b",
+            "text": "It caps F-actin barbed ends in the Actin Regulatory Layer to stop filament elongation under load",
+            "feedback": "Vinculin reinforces the Talin–actin mechanical clutch rather than acting as a barbed-end capping protein."
+          },
+          {
+            "id": "c",
+            "text": "It severs stressed F-actin filaments into short fragments to relieve excess mechanical load",
+            "feedback": "Vinculin stabilizes and reinforces loaded actin connections rather than severing filaments."
+          },
+          {
+            "id": "d",
+            "text": "It binds force-exposed cryptic sites on Talin's unfolded rod while also engaging F-actin, adding a parallel mechanical bridge"
+          }
         ],
-        "correctOptionId": "c",
-        "explanation": "Vinculin binding sites are cryptic helices inside Talin's rod domain that unfold under mechanical tension so Vinculin can bind and reinforce the Talin–F-actin link."
+        "correctOptionId": "d",
+        "explanation": "Mechanical unfolding of Talin exposes cryptic Vinculin-binding sites (VBS) along Talin's rod. Vinculin docks onto these exposed helices with its head domain and binds F-actin with its tail, creating a reinforced parallel load path that stabilizes the adhesion under tension."
       }
     },
     {
       "componentId": "p130cas",
-      "robotPrompt": "Let's quiz you on some p130Cas info.",
+      "robotPrompt": "p130Cas is in the Force Transduction Layer! Let's check how it turns stretch into a signal.",
       "roleQuestion": {
         "prompt": "Is p130Cas primarily Structural, Signaling, or Both?",
         "correctRole": "signaling",
-        "explanation": "p130Cas primarily functions as a signaling adaptor, translating mechanical forces into biochemical signals inside the cell."
+        "explanation": "p130Cas is a mechanosensitive signaling adaptor rather than a primary load-bearing bridge—it uses physical extension to trigger tyrosine phosphorylation and downstream signaling.",
+        "wrongRoleFeedback": {
+          "structural": "Although p130Cas sits in the Force Transduction Layer and stretches physically, it does not carry the main mechanical load between integrins and F-actin.",
+          "both": "p130Cas experiences stretch purely as a sensor switch to launch biochemical phosphorylation rather than bearing structural load across the cytoskeleton."
+        }
       },
       "functionQuestion": {
-        "prompt": "What happens when mechanical forces stretch p130Cas?",
+        "prompt": "Cells express a mutant p130Cas whose central substrate domain cannot unfold under tension, while Talin and Vinculin behave normally. What is the most direct consequence when the cell pulls on a stiff matrix?",
         "options": [
-          { "id": "a", "text": "It directly forms new integrin receptors in the cell membrane." },
-          { "id": "b", "text": "Its substrate domain unfolds, exposing sites for phosphorylation by Src-family kinases." },
-          { "id": "c", "text": "It breaks down actin filaments to release tension in the cell." },
-          { "id": "d", "text": "It binds extracellular fibronectin to strengthen cell attachment." }
+          {
+            "id": "a",
+            "text": "FAK cannot autophosphorylate at Tyr397 because p130Cas serves as the upstream kinase for FAK",
+            "feedback": "FAK autophosphorylates upon integrin clustering; p130Cas is a downstream adaptor substrate, not a kinase."
+          },
+          {
+            "id": "b",
+            "text": "Src cannot access p130Cas's buried tyrosine sites, blunting phosphorylation and downstream adaptor recruitment (such as Crk)"
+          },
+          {
+            "id": "c",
+            "text": "Vinculin cannot dock onto Talin because p130Cas is required to unfold Talin's helical rod",
+            "feedback": "Talin unfolds directly from actomyosin tension transmitted across the integrin–actin bridge—independent of p130Cas."
+          },
+          {
+            "id": "d",
+            "text": "F-actin stress fibers fail to elongate because p130Cas directly polymerizes actin monomers",
+            "feedback": "Actin filament elongation is promoted by VASP in the Actin Regulatory Layer, whereas p130Cas converts stretch into phosphotyrosine signaling."
+          }
         ],
         "correctOptionId": "b",
-        "explanation": "Mechanical stretching can unfold p130Cas's substrate domain, exposing tyrosine residues that Src-family kinases phosphorylate. This helps recruit signaling proteins such as Crk and activate downstream pathways."
+        "explanation": "p130Cas functions as an accordion-like mechanosensor: physical stretch extends its central substrate domain, exposing previously buried tyrosine residues for phosphorylation by Src-family kinases, which then recruit downstream adaptors like Crk."
       }
     },
     {
       "componentId": "zyxin",
-      "robotPrompt": "Let's quiz you on some Zyxin info.",
+      "robotPrompt": "Zyxin is perched by the actin stress fiber! Let's check how it responds to filament strain.",
       "roleQuestion": {
         "prompt": "Is Zyxin primarily Structural, Signaling, or Both?",
         "correctRole": "both",
-        "explanation": "Zyxin acts as a scaffolding protein that organizes actin-associated proteins and also helps coordinate signaling involved in cytoskeletal remodeling."
+        "explanation": "Zyxin both engages mechanically stressed actin filaments to scaffold local structural repair and dynamically transduces mechanical stress signals to coordinate cytoskeletal remodeling.",
+        "wrongRoleFeedback": {
+          "structural": "Zyxin helps stabilize strained actin architecture, but it also plays a dynamic mechanosensitive signaling role that orchestrates remodeling responses.",
+          "signaling": "Zyxin does transduce mechanical stress signals, yet it also directly localizes to strained actin stress fibers to scaffold physical filament repair."
+        }
       },
       "functionQuestion": {
-        "prompt": "What is one important role of zyxin in focal adhesions?",
+        "prompt": "During cyclic stretch or localized stress-fiber strain, Zyxin rapidly accumulates along stressed regions of actin filaments near focal adhesions. What is Zyxin's primary role once recruited there?",
         "options": [
-          { "id": "a", "text": "It binds extracellular fibronectin to initiate integrin activation." },
-          { "id": "b", "text": "It connects integrin directly to the cell membrane's ion channels." },
-          { "id": "c", "text": "It recruits actin-regulatory proteins to help organize and repair stressed actin filaments." },
-          { "id": "d", "text": "It phosphorylates FAK to initiate focal adhesion assembly." }
+          {
+            "id": "a",
+            "text": "Unfolding Talin's helical rod bundles to expose cryptic Vinculin-binding sites",
+            "feedback": "Mechanical pulling force across Talin—not Zyxin—unfolds Talin's rod in the Force Transduction Layer."
+          },
+          {
+            "id": "b",
+            "text": "Catalyzing tyrosine phosphorylation of Paxillin and activating FAK near the membrane",
+            "feedback": "Zyxin has no kinase domain; phosphorylation of Paxillin and FAK activation occur in the Integrin Signaling Layer via FAK–Src."
+          },
+          {
+            "id": "c",
+            "text": "Recruiting actin-regulatory partners (such as VASP and α-actinin) to repair and reinforce strained actin filaments"
+          },
+          {
+            "id": "d",
+            "text": "Severing strained stress fibers into short fragments so the focal adhesion rapidly disassembles",
+            "feedback": "Zyxin promotes stabilization and repair of strained actin fibers rather than severing them for disassembly."
+          }
         ],
         "correctOptionId": "c",
-        "explanation": "Zyxin recruits actin-regulatory proteins, including Ena/VASP family proteins, to sites of mechanical stress. This supports actin filament assembly and cytoskeletal repair."
+        "explanation": "Zyxin senses mechanically strained actin filaments via its LIM domains and recruits repair and remodeling partners—including Ena/VASP proteins and α-actinin—to reinforce stressed fibers and maintain cytoskeletal integrity."
       }
     },
     {
       "componentId": "vasp",
-      "robotPrompt": "Let's quiz you on some VASP info.",
+      "robotPrompt": "VASP is up in the Actin Regulatory Layer! Let's check how it shapes F-actin.",
       "roleQuestion": {
         "prompt": "Is VASP primarily Structural, Signaling, or Both?",
         "correctRole": "both",
-        "explanation": "VASP is primarily an actin-regulatory protein, but it also participates in signaling complexes that coordinate cytoskeletal organization and remodeling."
+        "explanation": "VASP physically engages load-bearing actin filament tips to build and sustain stress-fiber architecture while dynamically responding to Zyxin recruitment and kinase signaling to remodel actin growth.",
+        "wrongRoleFeedback": {
+          "structural": "VASP physically supports actin filament architecture under load, and it also operates dynamically within phosphoregulated signaling complexes to tune remodeling.",
+          "signaling": "VASP is regulated by signaling complexes, but it also directly binds and elongates the load-bearing F-actin cytoskeleton at focal adhesion tips."
+        }
       },
       "functionQuestion": {
-        "prompt": "What is the primary function of VASP at focal adhesions?",
+        "prompt": "VASP localizes to the Actin Regulatory Layer at focal adhesion tips, often recruited by Zyxin. How does VASP directly regulate F-actin architecture at these sites?",
         "options": [
-          { "id": "a", "text": "It promotes actin filament elongation by facilitating actin assembly and opposing filament capping." },
-          { "id": "b", "text": "It binds extracellular fibronectin to activate integrin receptors." },
-          { "id": "c", "text": "It phosphorylates focal adhesion kinase to initiate downstream signaling." },
-          { "id": "d", "text": "It connects the integrin β subunit directly to the extracellular matrix." }
+          {
+            "id": "a",
+            "text": "It links β-integrin cytoplasmic tails directly to Talin so tension can activate integrins",
+            "feedback": "Talin binds β-integrin directly without VASP; VASP acts up in the Actin Regulatory Layer rather than at the membrane."
+          },
+          {
+            "id": "b",
+            "text": "It severs existing actin filaments into shorter fragments to speed up adhesion turnover",
+            "feedback": "Rather than severing filaments, VASP helps build and lengthen F-actin at growing barbed ends."
+          },
+          {
+            "id": "c",
+            "text": "It phosphorylates myosin light chain to directly generate contractile pulling force",
+            "feedback": "VASP is a phosphoprotein substrate, not a kinase—myosin contractility is regulated by pathways such as ROCK and MLCK."
+          },
+          {
+            "id": "d",
+            "text": "It promotes actin filament elongation by delivering monomers to barbed ends and antagonizing capping proteins"
+          }
         ],
-        "correctOptionId": "a",
-        "explanation": "VASP promotes actin filament elongation by helping add actin monomers to growing filaments and opposing capping proteins that stop filament growth. This supports cytoskeletal remodeling and focal adhesion stability."
+        "correctOptionId": "d",
+        "explanation": "VASP (vasodilator-stimulated phosphoprotein) binds the barbed ends of F-actin, recruiting profilin–actin monomers to accelerate elongation while competing against capping proteins that would otherwise arrest filament growth."
       }
     }
   ]

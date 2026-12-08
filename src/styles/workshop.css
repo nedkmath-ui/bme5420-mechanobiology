@@ -1004,6 +1004,21 @@ body,
   line-height: 1.4;
 }
 
+.quiz-role-guide {
+  margin: -2px 0 0;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  font-size: 0.77rem;
+  line-height: 1.38;
+  color: #475569;
+}
+
+.quiz-role-guide strong {
+  color: #1e293b;
+}
+
 .role-btn-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1011,7 +1026,27 @@ body,
 }
 
 .role-choice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   text-align: center;
+}
+
+.choice-status-mark {
+  font-weight: 900;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.mcq-text {
+  flex: 1;
+}
+
+.mcq-status-mark {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-top: 2px;
 }
 
 .choice-neutral {

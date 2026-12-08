@@ -64,6 +64,9 @@ export const App: React.FC = () => {
     null
   );
   const [retryQueue, setRetryQueue] = React.useState<ComponentId[]>([]);
+  const [pendingRetryIds, setPendingRetryIds] = React.useState<ComponentId[]>(
+    []
+  );
   const [showSummary, setShowSummary] = React.useState<boolean>(false);
   const [resetArmed, setResetArmed] = React.useState<boolean>(false);
   const resetArmTimerRef = React.useRef<number | null>(null);
@@ -532,6 +535,7 @@ export const App: React.FC = () => {
   ): boolean => {
     const quiz = QUIZ_BY_ID[componentId];
     const isCorrect = quiz.roleQuestion.correctRole === chosen;
+    const isPendingRetry = pendingRetryIds.includes(componentId);
 
     setProgress((prev) => {
       const curr = prev.quizProgress[componentId];
@@ -542,7 +546,8 @@ export const App: React.FC = () => {
       const wasMissedInitially =
         firstTry === false || curr.mcqCorrectFirstTry === false;
       const nextRechecked =
-        curr.rechecked || (wasMissedInitially && nextRoleSolved && curr.mcqSolved);
+        curr.rechecked ||
+        (isPendingRetry && wasMissedInitially && nextRoleSolved && curr.mcqSolved);
       return {
         ...prev,
         quizProgress: {
@@ -559,6 +564,10 @@ export const App: React.FC = () => {
       };
     });
 
+    if (isPendingRetry && isCorrect && progress.quizProgress[componentId].mcqSolved) {
+      setPendingRetryIds((prev) => prev.filter((id) => id !== componentId));
+    }
+
     setRobotMood(isCorrect ? "happy" : "oops");
     return isCorrect;
   };
@@ -569,6 +578,7 @@ export const App: React.FC = () => {
   ): boolean => {
     const quiz = QUIZ_BY_ID[componentId];
     const isCorrect = quiz.functionQuestion.correctOptionId === chosen;
+    const isPendingRetry = pendingRetryIds.includes(componentId);
 
     setProgress((prev) => {
       const curr = prev.quizProgress[componentId];
@@ -579,7 +589,8 @@ export const App: React.FC = () => {
       const wasMissedInitially =
         curr.roleCorrectFirstTry === false || firstTry === false;
       const nextRechecked =
-        curr.rechecked || (wasMissedInitially && curr.roleSolved && nextMcqSolved);
+        curr.rechecked ||
+        (isPendingRetry && wasMissedInitially && curr.roleSolved && nextMcqSolved);
       return {
         ...prev,
         quizProgress: {
@@ -596,6 +607,10 @@ export const App: React.FC = () => {
       };
     });
 
+    if (isPendingRetry && isCorrect && progress.quizProgress[componentId].roleSolved) {
+      setPendingRetryIds((prev) => prev.filter((id) => id !== componentId));
+    }
+
     setRobotMood(isCorrect ? "celebrate" : "oops");
     return isCorrect;
   };
@@ -603,6 +618,7 @@ export const App: React.FC = () => {
   const handleStartRetryMissed = () => {
     if (missedComponentIds.length === 0) return;
     setShowSummary(false);
+    setPendingRetryIds(missedComponentIds);
     setProgress((prev) => {
       const nextQuiz = { ...prev.quizProgress };
       for (const id of missedComponentIds) {
@@ -653,6 +669,7 @@ export const App: React.FC = () => {
     setShakingSlotId(null);
     setActiveQuizId(null);
     setRetryQueue([]);
+    setPendingRetryIds([]);
     setShowSummary(false);
     clearTensionTimers();
     setTensionPhase("off");

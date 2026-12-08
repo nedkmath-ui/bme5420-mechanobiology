@@ -142,6 +142,7 @@ export const MasteryModal: React.FC<MasteryModalProps> = ({
           {/* Per-Protein Recap with Role Badges */}
           <div className="mastery-list">
             {COMPONENTS.map((comp) => {
+              const isPlaced = progress.placedIds.includes(comp.id);
               const qp = progress.quizProgress[comp.id];
               const solved = qp.roleSolved && qp.mcqSolved;
               const firstTryBoth =
@@ -189,9 +190,15 @@ export const MasteryModal: React.FC<MasteryModalProps> = ({
                     <button
                       type="button"
                       className="workshop-btn btn-subtle btn-compact"
+                      disabled={!isPlaced}
+                      title={
+                        isPlaced
+                          ? `Review ${comp.name} quiz`
+                          : `Place ${comp.name} on the diagram first`
+                      }
                       onClick={() => onReviewComponent(comp.id)}
                     >
-                      Review
+                      {isPlaced ? "Review" : "Place First"}
                     </button>
                   </div>
                 </div>
