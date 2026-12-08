@@ -24,8 +24,8 @@
       "name": "α-integrin",
       "shortLabel": "α integrin",
       "layer": "integrin-signaling",
-      "traySummary": "One of two main focal adhesion proteins.",
-      "placementHint": "α-integrin is a transmembrane protein that connects to fibronectin.",
+      "traySummary": "Transmembrane integrin subunit that determines ECM ligand specificity.",
+      "placementHint": "α-integrin spans the membrane on the left side of the integrin pair to bind fibronectin.",
       "roleSummary": "Integrin proteins are the start of the connection in a focal adhesion. The α-integrin binds with the β-integrin to connect the cell inside and outside. α-integrin is responsible for binding with specific proteins inside and outside the cell.",
       "recommendedStart": true
     },
@@ -34,8 +34,8 @@
       "name": "β-integrin",
       "shortLabel": "β integrin",
       "layer": "integrin-signaling",
-      "traySummary": "One of two main focal adhesion proteins.",
-      "placementHint": "β-integrin is a transmembrane protein that connects to fibronectin.",
+      "traySummary": "Transmembrane integrin subunit whose intracellular tail recruits Talin.",
+      "placementHint": "β-integrin spans the membrane on the right side of the integrin pair, directly beneath Talin.",
       "roleSummary": "β-integrin connects to the α integrin subunit to create the full integrin. β-integrin's intracellular tail recruits proteins such as Talin.",
       "recommendedStart": true
     },
@@ -44,8 +44,8 @@
       "name": "Paxillin",
       "shortLabel": "Paxillin",
       "layer": "integrin-signaling",
-      "traySummary": "Very chemically active.",
-      "placementHint": "One of the first proteins in the signaling process.",
+      "traySummary": "Signaling scaffold near the integrins that recruits adaptor proteins.",
+      "placementHint": "Paxillin sits in the Integrin Signaling Layer along β-integrin's curved cytoplasmic tail, bridging β-integrin and FAK.",
       "roleSummary": "Paxillin is seated near the integrins so that it can actively read incoming forces and help the cell respond accordingly.",
       "recommendedStart": false
     },
@@ -54,8 +54,8 @@
       "name": "FAK",
       "shortLabel": "FAK",
       "layer": "integrin-signaling",
-      "traySummary": "Very chemically active.",
-      "placementHint": "One of the first proteins in the signaling cascade.",
+      "traySummary": "Focal adhesion kinase; autophosphorylates to recruit Src.",
+      "placementHint": "FAK docks in the Integrin Signaling Layer between Paxillin and Src, to the right of β-integrin.",
       "roleSummary": "Focal adhesion kinase is near the integrins within a FA so it can do its job. It plays a significant role in regulating cell adhesion, migration, and survival.",
       "recommendedStart": false
     },

@@ -12,6 +12,7 @@ interface PartsTrayProps {
   quizProgress: Record<ComponentId, ComponentQuizProgress>;
   selectedComponentId: ComponentId | null;
   showLayerHints: boolean;
+  isCompactViewport?: boolean;
   onSelectComponent: (id: ComponentId) => void;
   onDragStartComponent: (id: ComponentId) => void;
   onDragEndComponent: () => void;
@@ -23,6 +24,7 @@ export const PartsTray: React.FC<PartsTrayProps> = ({
   quizProgress,
   selectedComponentId,
   showLayerHints,
+  isCompactViewport = false,
   onSelectComponent,
   onDragStartComponent,
   onDragEndComponent,
@@ -40,13 +42,18 @@ export const PartsTray: React.FC<PartsTrayProps> = ({
     <aside className="workshop-panel parts-tray" aria-label="Protein Parts">
       <div className="panel-plaque">
         <span className="panel-plaque-title">PARTS</span>
+        <span className="panel-plaque-swipe-hint" aria-hidden="true">
+          tap a chip · swipe →
+        </span>
         <span className="panel-plaque-count">
           {COMPONENTS.length - placedIds.length} left
         </span>
       </div>
 
       <p className="tray-instructions">
-        Drag a part onto the diagram, or click a part and then its spot.
+        {isCompactViewport
+          ? "Tap a part below, then tap its dotted spot on the diagram."
+          : "Drag a part onto the diagram, or click a part and then its spot."}
       </p>
 
       <div className="parts-list">
@@ -61,7 +68,7 @@ export const PartsTray: React.FC<PartsTrayProps> = ({
             <button
               key={comp.id}
               type="button"
-              draggable={!isPlaced}
+              draggable={!isPlaced && !isCompactViewport}
               onDragStart={(e) => {
                 if (isPlaced) {
                   e.preventDefault();

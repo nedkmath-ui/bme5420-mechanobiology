@@ -7,6 +7,7 @@ export interface ComponentQuizProgress {
   mcqAttempts: number;
   mcqSolved: boolean;
   mcqCorrectFirstTry: boolean | null;
+  rechecked?: boolean;
 }
 
 export interface SessionProgress {
@@ -29,6 +30,7 @@ function createEmptyQuizRecord(): Record<ComponentId, ComponentQuizProgress> {
       mcqAttempts: 0,
       mcqSolved: false,
       mcqCorrectFirstTry: null,
+      rechecked: false,
     },
   ]);
   return Object.fromEntries(entries) as Record<
@@ -99,6 +101,7 @@ export function loadSessionProgress(): SessionProgress {
               typeof saved.mcqCorrectFirstTry === "boolean"
                 ? saved.mcqCorrectFirstTry
                 : null,
+            rechecked: Boolean(saved.rechecked),
           };
         }
       }

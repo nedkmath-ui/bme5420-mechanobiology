@@ -33,7 +33,7 @@
       "functionQuestion": {
         "prompt": "What is the main protein that β-integrin connects directly to within the cell?",
         "options": [
-          { "id": "a", "text": "p130" },
+          { "id": "a", "text": "p130Cas" },
           { "id": "b", "text": "RhoA" },
           { "id": "c", "text": "Talin" },
           { "id": "d", "text": "Microtubule" }
@@ -56,7 +56,7 @@
           { "id": "a", "text": "Directly spans the plasma membrane to bind extracellular fibronectin." },
           { "id": "b", "text": "Reinforces integrins so they can form and develop in early stages." },
           { "id": "c", "text": "Actively polymerizes actin monomers along stress fibers." },
-          { "id": "d", "text": "Act as a scaffold for signaling proteins and growth factors." }
+          { "id": "d", "text": "Acts as a scaffold for signaling proteins and growth factors." }
         ],
         "correctOptionId": "d",
         "explanation": "Paxillin acts as a multidomain scaffold near the integrin cytoplasmic tail to recruit and coordinate signaling proteins and growth factor pathways."
@@ -79,7 +79,7 @@
           { "id": "d", "text": "1) signaling kinase, 2) reinforces integrin" }
         ],
         "correctOptionId": "a",
-        "explanation": "FAK is the start of a long phosphorylation cascade."
+        "explanation": "FAK acts as both a signaling kinase—autophosphorylating to start a phosphorylation cascade—and a scaffolding hub that recruits Src and other signaling partners."
       }
     },
     {

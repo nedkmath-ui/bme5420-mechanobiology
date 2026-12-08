@@ -159,6 +159,13 @@ body,
   color: #4c0519;
 }
 
+.btn-danger-armed {
+  background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+  color: #ffffff;
+  border-color: #881337;
+  box-shadow: 0 3px 0 #881337, 0 0 0 3px rgba(251, 113, 133, 0.45);
+}
+
 .btn-compact {
   padding: 4px 10px;
   font-size: 0.78rem;
@@ -235,6 +242,14 @@ body,
   display: block;
 }
 
+.btn-desktop-word {
+  display: inline;
+}
+
+.panel-plaque-swipe-hint {
+  display: none;
+}
+
 .layer-tooltip {
   position: absolute;
   right: 16px;
@@ -249,7 +264,72 @@ body,
   flex-direction: column;
   gap: 4px;
   font-size: 0.82rem;
-  z-index: 5;
+  z-index: 6;
+}
+
+.layer-tooltip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.layer-tooltip-close {
+  appearance: none;
+  border: 1.5px solid var(--brass-border);
+  background: #fef3c7;
+  color: #451a03;
+  font-weight: 900;
+  font-size: 0.7rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mobile-placing-banner {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 16px);
+  padding: 5px 10px 5px 12px;
+  border-radius: 999px;
+  background: rgba(254, 249, 195, 0.96);
+  border: 2px solid #ca8a04;
+  color: #451a03;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+.mobile-placing-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-placing-cancel {
+  appearance: none;
+  border: none;
+  background: #78350f;
+  color: #fef9c3;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 /* Subtle Kurzgesagt ambient bokeh & lively snap animations */
@@ -302,6 +382,10 @@ body,
 .drop-slot-shake rect {
   stroke: #fb7185;
   fill: rgba(251, 113, 133, 0.22);
+}
+
+.drop-slot-shake-inner {
+  animation: slotShake 380ms ease;
 }
 
 @keyframes robotBounce {
@@ -484,6 +568,30 @@ body,
   border: 1.5px solid #0284c7;
 }
 
+.pill-rechecked {
+  background: #ccfbf1;
+  color: #115e59;
+  border: 1.5px solid #14b8a6;
+}
+
+.pill-role-structural {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1.5px solid #d97706;
+}
+
+.pill-role-signaling {
+  background: #e0f2fe;
+  color: #075985;
+  border: 1.5px solid #0284c7;
+}
+
+.pill-role-both {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1.5px solid #9333ea;
+}
+
 .modal-kicker-row {
   display: flex;
   align-items: center;
@@ -502,6 +610,162 @@ body,
 
 .placed-protein:hover .mechano-spring {
   animation: mechanoStretch 900ms ease-in-out infinite;
+}
+
+/* Choreographed Physical Tension Animations (zero dashed halos, zero perpetual flashing) */
+.talin-part-morph {
+  transition:
+    transform 1050ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    x 1050ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    y 1050ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    width 1050ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    height 1050ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.talin-sockets-reveal {
+  transition:
+    opacity 680ms ease 260ms,
+    transform 760ms cubic-bezier(0.25, 0.8, 0.25, 1) 220ms;
+}
+
+/* Brief one-shot golden phosphorylation spark when Src contacts Vinculin or p130Cas */
+@keyframes kinaseSparkBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.12) rotate(24deg);
+    filter: drop-shadow(0 0 8px #fde047);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5) rotate(50deg);
+  }
+}
+
+.kinase-spark-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kinaseSparkBurst 920ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+}
+
+/* Calm one-shot pop-in for golden P tags (no perpetual blinking in steady state) */
+@keyframes phosphoTagPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.phospho-tag-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: phosphoTagPop 460ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+}
+
+/* Floating Apply Tension split pill with animated curved replay arrow */
+.tension-toggle-pill {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 2.5px solid #78350f;
+  background: rgba(255, 251, 235, 0.95);
+  color: #451a03;
+  box-shadow: 0 3px 0 #78350f, 0 6px 16px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  transition: transform 120ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.tension-toggle-pill:hover {
+  transform: translateY(-1px);
+}
+
+.tension-toggle-pill.is-active {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  border-color: #451a03;
+  box-shadow:
+    0 3px 0 #451a03,
+    0 6px 18px rgba(0, 0, 0, 0.44);
+}
+
+.tension-main-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 900;
+  padding: 6px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tension-replay-btn {
+  appearance: none;
+  border: none;
+  border-left: 0px solid transparent;
+  background: rgba(69, 26, 3, 0.14);
+  color: #451a03;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 0;
+  padding: 0;
+  opacity: 0;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: none;
+  transform: rotate(-110deg) scale(0.6);
+  transition:
+    max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease,
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 140ms ease;
+}
+
+.tension-toggle-pill.has-replay .tension-replay-btn {
+  max-width: 38px;
+  padding: 6px 10px 6px 9px;
+  border-left: 2px solid rgba(69, 26, 3, 0.28);
+  opacity: 1;
+  pointer-events: auto;
+  transform: rotate(0deg) scale(1);
+}
+
+.tension-replay-btn:hover {
+  background: rgba(69, 26, 3, 0.24);
+}
+
+.tension-pill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #94a3b8;
+  border: 1.5px solid #451a03;
+}
+
+.tension-toggle-pill.is-active .tension-pill-dot {
+  background: #16a34a;
+  box-shadow: 0 0 6px #4ade80;
 }
 
 /* Bottom-Right Robot Helper Corner */
@@ -916,63 +1180,389 @@ body,
   .workshop-shell {
     height: auto;
     min-height: 100vh;
-    overflow: visible;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 8px 10px 12px;
+    gap: 8px;
+  }
+
+  .workshop-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    padding: 7px 9px;
+    border-radius: 14px;
+  }
+
+  .progress-cluster {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .progress-track {
+    max-width: none;
+    height: 13px;
+  }
+
+  .header-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .header-actions .workshop-btn {
+    padding: 6px 6px;
+    font-size: 0.78rem;
+    text-align: center;
+    white-space: nowrap;
   }
 
   .workshop-grid {
     min-height: auto;
     overflow: visible;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
+    gap: 8px;
+    padding-bottom: 6px;
   }
 
+  /* Row 1: Diagram front and center */
   .stage-column {
     grid-column: 1;
     grid-row: 1;
     overflow: visible;
   }
 
+  .stage-bezel {
+    padding: 5px;
+    border-width: 3px;
+    border-radius: 16px;
+  }
+
+  .stage-viewport {
+    border-radius: 11px;
+    border-width: 2.5px;
+    touch-action: manipulation;
+  }
+
   .stage-svg {
     height: auto;
     max-height: none;
+    touch-action: manipulation;
   }
 
-  .parts-tray {
-    grid-column: 1;
-    grid-row: 2;
-    height: auto;
-    overflow: visible;
-  }
-
-  .parts-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  }
-
+  /* Row 2: Compact Robot Hint Bar directly below diagram (always visible!) */
   .robot-corner-slot {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 2;
   }
 
   .robot-corner {
-    transform-origin: bottom center;
+    padding: 6px 9px;
+    gap: 8px;
+    border-radius: 14px;
+    transform-origin: center center;
+  }
+
+  .robot-corner .robot-avatar-wrap svg {
+    width: 52px;
+    height: 52px;
+  }
+
+  .robot-bubble {
+    padding: 6px 9px;
+    border-radius: 11px;
+  }
+
+  .robot-message {
+    font-size: 0.79rem;
+    line-height: 1.3;
   }
 
   .robot-corner-spotlight {
-    transform: scale(1.04) translateY(-6px);
+    transform: scale(1.025);
   }
 
   .robot-welcome-halo {
     background: radial-gradient(
-      circle at 50% calc(100% - 80px),
+      circle at 50% 56%,
       rgba(250, 204, 21, 0.14) 0%,
-      rgba(8, 20, 32, 0.44) 40%,
-      rgba(8, 20, 32, 0.66) 100%
+      rgba(8, 20, 32, 0.42) 38%,
+      rgba(8, 20, 32, 0.68) 100%
     );
+  }
+
+  /* Row 3: Parts Tray directly under Robot */
+  .parts-tray {
+    grid-column: 1;
+    grid-row: 3;
+    height: auto;
+    overflow: visible;
+    padding: 8px 10px;
+    border-radius: 15px;
+  }
+
+  .parts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    overflow-y: visible;
+  }
+
+  .layer-tooltip {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: none;
+    font-size: 0.77rem;
+    padding: 8px 10px;
+    z-index: 8;
+  }
+
+  .tension-toggle-pill {
+    left: auto;
+    right: 7px;
+    bottom: 6px;
+    border-width: 2px;
+    box-shadow: 0 2px 0 #78350f, 0 4px 10px rgba(0, 0, 0, 0.38);
+  }
+
+  .tension-main-btn {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+  }
+
+  .tension-toggle-pill.has-replay .tension-replay-btn {
+    padding: 4px 8px;
   }
 
   .mastery-stats-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .btn-desktop-word {
+    display: none;
+  }
+
+  .workshop-shell {
+    padding: 6px 8px 10px;
+    gap: 6px;
+  }
+
+  .workshop-header {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .progress-pill {
+    font-size: 0.73rem;
+    padding: 3px 9px;
+  }
+
+  .saved-indicator {
+    display: none;
+  }
+
+  .header-actions .workshop-btn {
+    font-size: 0.72rem;
+    padding: 5px 4px;
+    border-radius: 10px;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--brass-border);
+  }
+
+  /* Ultra-compact icon+name horizontal chip rail for phones */
+  .parts-tray {
+    padding: 7px 8px 8px;
+  }
+
+  .parts-tray .panel-plaque {
+    padding: 4px 9px;
+    font-size: 0.76rem;
+    border-radius: 9px;
+  }
+
+  .panel-plaque-swipe-hint {
+    display: inline;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #78350f;
+    letter-spacing: 0.01em;
+    opacity: 0.9;
+  }
+
+  .tray-instructions {
+    display: none;
+  }
+
+  .parts-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    gap: 7px;
+    padding: 7px 2px 5px;
+    scrollbar-width: thin;
+  }
+
+  .part-card {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 118px;
+    scroll-snap-align: start;
+    padding: 5px 9px 5px 6px;
+    gap: 7px;
+    border-radius: 12px;
+    border-width: 2px;
+    box-shadow: 0 2px 0 #78350f;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .part-thumb {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .part-thumb-svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .part-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .part-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .part-name {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* Clue is surfaced inside the Robot bar on tap to maximize stage height */
+  .part-clue {
+    display: none;
+  }
+
+  .part-status-pill {
+    font-size: 0.58rem;
+    padding: 1px 5px;
+  }
+
+  .robot-corner .robot-avatar-wrap svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .robot-tag {
+    font-size: 0.62rem;
+    margin-bottom: 2px;
+  }
+
+  .robot-message {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 8px;
+  }
+
+  .workshop-modal {
+    padding: 13px;
+    border-radius: 18px;
+    border-width: 3px;
+    outline-width: 2px;
+    max-height: 92dvh;
+    gap: 11px;
+  }
+
+  .modal-protein-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+
+  .modal-protein-svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .modal-title {
+    font-size: 1.15rem;
+  }
+
+  .modal-robot-banner {
+    padding: 8px 10px;
+    gap: 9px;
+  }
+
+  .modal-robot-banner svg {
+    width: 54px;
+    height: 54px;
+  }
+
+  .modal-robot-speech {
+    padding: 7px 10px;
+  }
+
+  .modal-robot-speech p {
+    font-size: 0.82rem;
+  }
+
+  .quiz-card {
+    padding: 10px 11px;
+    border-radius: 13px;
+    gap: 8px;
+  }
+
+  .quiz-question-text {
+    font-size: 0.88rem;
+  }
+
+  .role-btn-row {
+    gap: 6px;
+  }
+
+  .role-choice-btn {
+    padding: 8px 5px;
+    font-size: 0.78rem;
+  }
+
+  .mcq-choice-btn {
+    padding: 9px 10px;
+    font-size: 0.82rem;
+    min-height: 44px;
+  }
+
+  .mastery-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .mastery-row-actions {
+    justify-content: space-between;
+  }
+
+  .factory-door-track-left,
+  .factory-door-track-right {
+    width: 12px;
   }
 }
 
@@ -1230,7 +1820,150 @@ body,
   .factory-gear-inner,
   .factory-marquee-led,
   .factory-door-status-dot,
-  .robot-arm-wave {
+  .robot-arm-wave,
+  .kinase-spark-burst,
+  .phospho-tag-pop {
     animation: none;
+  }
+}
+
+/* ============================================================================
+   Print-Only 1-Page Study Sheet (Grouped by Focal Adhesion Layer)
+   ============================================================================ */
+.print-study-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0.45in;
+  }
+
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .workshop-shell {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  .workshop-header,
+  .workshop-grid,
+  .robot-welcome-halo,
+  .factory-door-overlay,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .print-study-sheet {
+    display: block !important;
+    font-family: "Avenir Next", "Nunito", "Segoe UI", system-ui, sans-serif;
+    color: #0f172a;
+  }
+
+  .print-sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .print-sheet-header h1 {
+    margin: 0;
+    font-size: 15pt;
+    font-weight: 900;
+  }
+
+  .print-sheet-subtitle {
+    margin: 2px 0 0;
+    font-size: 8.5pt;
+    color: #475569;
+  }
+
+  .print-sheet-score {
+    text-align: right;
+    font-size: 8.5pt;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .print-layer-section {
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+
+  .print-layer-head {
+    background: #f1f5f9;
+    border-left: 4px solid #0f172a;
+    padding: 5px 8px;
+    margin-bottom: 5px;
+  }
+
+  .print-layer-head h2 {
+    margin: 0;
+    font-size: 10.5pt;
+    font-weight: 900;
+  }
+
+  .print-layer-head p {
+    margin: 1px 0 0;
+    font-size: 8pt;
+    color: #334155;
+  }
+
+  .print-protein-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .print-protein-row {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 8px;
+    break-inside: avoid;
+  }
+
+  .print-protein-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9pt;
+    margin-bottom: 2px;
+  }
+
+  .print-badge {
+    font-size: 7.5pt;
+    font-weight: 700;
+    border: 1px solid #64748b;
+    border-radius: 999px;
+    padding: 0 6px;
+  }
+
+  .print-status {
+    margin-left: auto;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  .print-protein-summary {
+    margin: 0;
+    font-size: 8pt;
+    line-height: 1.3;
+    color: #1e293b;
   }
 }

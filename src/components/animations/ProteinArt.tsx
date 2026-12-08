@@ -1,18 +1,39 @@
 import React from "react";
-import { ComponentId } from "../../data/focalAdhesion";
+import { ComponentId, TensionPhase } from "../../data/focalAdhesion";
 
 interface ProteinArtProps {
   id: ComponentId;
   /** Unique prefix so SVG gradient IDs never collide between Tray & Stage */
   idPrefix: string;
+  /** Current phase of the choreographed Tension animation */
+  tensionPhase?: TensionPhase;
+  /** True when Src is placed on the stage (enables phosphorylation on targets) */
+  srcPlaced?: boolean;
 }
 
 /**
  * Clean flat-geometric (Kurzgesagt / BioRender) vector artwork for each of
- * the 9 focal adhesion components, preserving Slide 4's distinctive silhouettes.
+ * the 10 focal adhesion components, preserving Slide 4's distinctive silhouettes.
  */
-export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
+export const ProteinArt: React.FC<ProteinArtProps> = ({
+  id,
+  idPrefix,
+  tensionPhase = "off",
+  srcPlaced = false,
+}) => {
   const g = (suffix: string) => `${idPrefix}-${id}-${suffix}`;
+  const isUnfolded =
+    tensionPhase === "unfold" ||
+    tensionPhase === "dock" ||
+    tensionPhase === "phosphorylate" ||
+    tensionPhase === "steady";
+  const isVinculinDocked =
+    tensionPhase === "dock" ||
+    tensionPhase === "phosphorylate" ||
+    tensionPhase === "steady";
+  const isCasPhosphorylated =
+    srcPlaced &&
+    (tensionPhase === "phosphorylate" || tensionPhase === "steady");
 
   switch (id) {
     case "alpha-integrin":
@@ -25,14 +46,14 @@ export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
               <stop offset="100%" stopColor="#0284C7" />
             </linearGradient>
           </defs>
-          {/* Cytoplasmic tail + transmembrane stalk + globular ECM head */}
+          {/* Short cytoplasmic stub + transmembrane stalk + globular ECM head (~0.96x integrin span) */}
           <path
-            d="M -6,-72 C -14,-56 -16,-34 -13,-10 L -14,34 C -24,48 -28,68 -16,80 C -4,90 12,82 10,64 C 8,48 6,34 6,12 L 8,-26 C 10,-48 12,-62 6,-72 Z"
+            d="M -6,-68 C -11,-54 -13,-34 -12,-10 L -14,34 C -24,48 -28,68 -16,80 C -4,90 12,82 10,64 C 8,48 6,34 6,12 L 8,-26 C 9,-46 10,-58 6,-68 C 3,-72 -3,-72 -6,-68 Z"
             fill={`url(#${g("main")})`}
           />
           {/* Subtle inner flat geometric highlight */}
           <path
-            d="M -6,-62 C -10,-40 -9,4 -8,34 C -15,48 -17,64 -10,72"
+            d="M -5,-58 C -9,-38 -9,4 -8,34 C -15,48 -17,64 -10,72"
             fill="none"
             stroke="#E0F2FE"
             strokeWidth="3.5"
@@ -53,18 +74,27 @@ export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
               <stop offset="100%" stopColor="#A21CAF" />
             </linearGradient>
           </defs>
-          {/* Long cytoplasmic NPxY tail reaching to Talin + transmembrane + head */}
+          {/* Extended curved cytoplasmic NPxY docking shelf (recruiting Talin + Paxillin) + transmembrane + head (1.0x reference span ~162px) */}
           <path
-            d="M -8,-78 C -14,-64 -10,-38 -8,-12 L -7,28 C -10,48 -12,68 -2,80 C 12,90 28,78 24,58 C 20,44 13,34 13,10 L 14,-28 C 16,-50 18,-68 6,-78 Z"
+            d="M -8,-80 C -14,-66 -10,-38 -8,-12 L -7,28 C -10,48 -12,68 -2,80 C 12,90 28,78 24,58 C 20,44 13,34 13,10 L 14,-28 C 14,-44 16,-56 26,-62 C 34,-66 42,-66 46,-70 C 50,-75 46,-82 38,-82 C 26,-81 18,-78 10,-80 C 4,-84 -4,-84 -8,-80 Z"
             fill={`url(#${g("main")})`}
           />
           <path
-            d="M 4,-66 C 8,-36 7,4 8,36 C 14,50 16,64 10,72"
+            d="M 4,-68 C 8,-36 7,4 8,36 C 14,50 16,64 10,72"
             fill="none"
             stroke="#FAE8FF"
             strokeWidth="3.5"
             strokeLinecap="round"
             opacity="0.55"
+          />
+          {/* Subtle highlight along the extended NPxY cytoplasmic docking shelf */}
+          <path
+            d="M 10,-74 C 20,-75 30,-75 39,-74"
+            fill="none"
+            stroke="#FAE8FF"
+            strokeWidth="3"
+            strokeLinecap="round"
+            opacity="0.6"
           />
           <circle cx="8" cy="64" r="7" fill="#F5D0FE" opacity="0.45" />
         </g>
@@ -80,13 +110,15 @@ export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
               <stop offset="100%" stopColor="#E11D48" />
             </linearGradient>
           </defs>
-          {/* Multi-lobed scaffold cluster (~0.38x integrin span) */}
-          <circle cx="-18" cy="3" r="13" fill={`url(#${g("main")})`} />
-          <circle cx="1" cy="-6" r="15" fill={`url(#${g("main")})`} />
-          <circle cx="19" cy="3" r="13" fill={`url(#${g("main")})`} />
-          <ellipse cx="0" cy="6" rx="26" ry="10" fill={`url(#${g("main")})`} />
-          <circle cx="-14" cy="-1" r="4.5" fill="#FFE4E6" opacity="0.55" />
-          <circle cx="3" cy="-10" r="5" fill="#FFE4E6" opacity="0.55" />
+          {/* Gentle curved multi-domain LD/LIM scaffold ribbon (~0.38x integrin span = ~62px wide) */}
+          <ellipse cx="0" cy="4" rx="28" ry="8.5" fill={`url(#${g("main")})`} />
+          <circle cx="-21" cy="3" r="10.5" fill={`url(#${g("main")})`} />
+          <circle cx="-7" cy="-3" r="12.5" fill={`url(#${g("main")})`} />
+          <circle cx="9" cy="-4" r="12" fill={`url(#${g("main")})`} />
+          <circle cx="22" cy="1" r="10" fill={`url(#${g("main")})`} />
+          <circle cx="-18" cy="0" r="3.5" fill="#FFE4E6" opacity="0.55" />
+          <circle cx="-6" cy="-7" r="4.2" fill="#FFE4E6" opacity="0.55" />
+          <circle cx="10" cy="-7" r="4" fill="#FFE4E6" opacity="0.52" />
         </g>
       );
 
@@ -134,8 +166,18 @@ export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
           <circle cx="-11" cy="2" r="10.5" fill={`url(#${g("main")})`} />
           <circle cx="0" cy="-9" r="10" fill={`url(#${g("main")})`} />
           <circle cx="10" cy="4" r="12.5" fill={`url(#${g("main")})`} />
-          {/* Catalytic active-site glow facing p130Cas/Paxillin */}
-          <circle cx="11" cy="1" r="4.5" fill="#FEF08A" opacity="0.85" />
+          {/* Catalytic active-site glow facing p130Cas/Vinculin */}
+          <circle
+            cx="11"
+            cy="1"
+            r={
+              tensionPhase === "dock" || tensionPhase === "phosphorylate"
+                ? 6
+                : 4.5
+            }
+            fill="#FEF08A"
+            opacity="0.92"
+          />
           <circle cx="-11" cy="-1" r="3.5" fill="#ECFDF5" opacity="0.6" />
         </g>
       );
@@ -146,48 +188,92 @@ export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
           <defs>
             <linearGradient id={g("main")} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FDE68A" />
-              <stop offset="45%" stopColor="#FBBF24" />
+              <stop offset="48%" stopColor="#FBBF24" />
               <stop offset="100%" stopColor="#D97706" />
             </linearGradient>
+            <linearGradient id={g("core")} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#F59E0B" />
+              <stop offset="50%" stopColor="#D97706" />
+              <stop offset="100%" stopColor="#B45309" />
+            </linearGradient>
           </defs>
-          {/* Segmented golden mechanosensitive rod (~1.25x integrin = ~200px) */}
+
+          {/* Soft organic polypeptide stalk revealed smoothly between bundles as Talin stretches */}
           <path
-            d="M 2,-100 C -18,-98 -20,-70 -8,-52 C 4,-36 -16,-16 -8,10 C -1,32 -16,54 -6,80 C 0,96 14,102 20,86 C 24,68 12,48 18,24 C 25,0 10,-18 18,-42 C 26,-64 18,-100 2,-100 Z"
-            fill={`url(#${g("main")})`}
+            d={
+              isUnfolded
+                ? "M -7,-94 C -10,-48 -10,48 -7,94 C -2,102 6,102 7,94 C 6,56 7,26 6,2 C 7,-24 6,-56 7,-94 C 5,-102 -3,-102 -7,-94 Z"
+                : "M -7,-62 C -10,-28 -10,28 -7,62 C -2,68 6,68 7,62 C 8,28 8,-28 7,-62 C 5,-68 -3,-68 -7,-62 Z"
+            }
+            fill={`url(#${g("core")})`}
+            className="talin-part-morph"
           />
-          {/* Segmented rod bundle highlights */}
-          <ellipse
-            cx="4"
-            cy="-72"
-            rx="11"
-            ry="17"
-            fill="#FEF3C7"
-            opacity="0.45"
-          />
-          <ellipse
-            cx="5"
-            cy="-22"
-            rx="10"
-            ry="17"
-            fill="#FEF3C7"
-            opacity="0.38"
-          />
-          <ellipse
-            cx="5"
-            cy="30"
-            rx="10"
-            ry="18"
-            fill="#FEF3C7"
-            opacity="0.38"
-          />
-          <ellipse
-            cx="6"
-            cy="76"
-            rx="9"
-            ry="13"
-            fill="#FEF3C7"
-            opacity="0.45"
-          />
+
+          {/* Subtle warm curved binding-pocket sheen nested organically between the stretched bundles */}
+          <g
+            className="talin-sockets-reveal"
+            style={{
+              opacity: isUnfolded ? 0.92 : 0,
+              transform: isUnfolded ? "scale(1)" : "scale(0.55)",
+              transformOrigin: "8px -18px",
+            }}
+          >
+            <path
+              d="M 8,-56 C 2,-49 2,-37 8,-30"
+              fill="none"
+              stroke="#FEF3C7"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 8,-9 C 2,-2 2,10 8,17"
+              fill="none"
+              stroke="#FEF3C7"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+            />
+          </g>
+
+          {/* 4 Soft Organic Rounded Golden Bundles (Kurzgesagt style): compact at rest, uncoiling apart under tension */}
+          <g
+            className="talin-part-morph"
+            style={{
+              transform: isUnfolded ? "translateY(-22px)" : "translateY(0px)",
+            }}
+          >
+            <ellipse cx="1" cy="-58" rx="16" ry="23" fill={`url(#${g("main")})`} />
+            <ellipse cx="2" cy="-62" rx="8.5" ry="13" fill="#FEF3C7" opacity="0.46" />
+          </g>
+
+          <g
+            className="talin-part-morph"
+            style={{
+              transform: isUnfolded ? "translateY(-3px)" : "translateY(0px)",
+            }}
+          >
+            <ellipse cx="3" cy="-20" rx="15.5" ry="22" fill={`url(#${g("main")})`} />
+            <ellipse cx="4" cy="-23" rx="8" ry="12" fill="#FEF3C7" opacity="0.38" />
+          </g>
+
+          <g
+            className="talin-part-morph"
+            style={{
+              transform: isUnfolded ? "translateY(19px)" : "translateY(0px)",
+            }}
+          >
+            <ellipse cx="2" cy="18" rx="15.5" ry="22" fill={`url(#${g("main")})`} />
+            <ellipse cx="3" cy="15" rx="8" ry="12" fill="#FEF3C7" opacity="0.38" />
+          </g>
+
+          <g
+            className="talin-part-morph"
+            style={{
+              transform: isUnfolded ? "translateY(30px)" : "translateY(0px)",
+            }}
+          >
+            <ellipse cx="4" cy="54" rx="16" ry="23" fill={`url(#${g("main")})`} />
+            <ellipse cx="5" cy="52" rx="8" ry="12" fill="#FEF3C7" opacity="0.45" />
+          </g>
         </g>
       );
 
@@ -201,15 +287,40 @@ export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
               <stop offset="100%" stopColor="#0F766E" />
             </linearGradient>
           </defs>
-          {/* Extended molecular clamp bridging Talin and F-actin (~0.75x integrin = ~120px) */}
+          {/* Authentic soft bubbly Kurzgesagt teal globular clamp (nestles naturally into Talin's unfolded contour) */}
           <circle cx="-2" cy="-42" r="18" fill={`url(#${g("main")})`} />
-          <circle cx="12" cy="-14" r="18" fill={`url(#${g("main")})`} />
-          <circle cx="10" cy="16" r="17" fill={`url(#${g("main")})`} />
-          <circle cx="-2" cy="43" r="17" fill={`url(#${g("main")})`} />
-          <circle cx="-13" cy="14" r="11" fill={`url(#${g("main")})`} />
+          <circle cx="11" cy="-14" r="17.5" fill={`url(#${g("main")})`} />
+          <circle cx="-9" cy="-20" r="12" fill={`url(#${g("main")})`} />
+          <circle cx="10" cy="15" r="17" fill={`url(#${g("main")})`} />
+          <circle cx="-10" cy="19" r="12" fill={`url(#${g("main")})`} />
+          <circle cx="-1" cy="43" r="16.5" fill={`url(#${g("main")})`} />
+          {/* Soft Kurzgesagt specular highlights */}
           <circle cx="-4" cy="-46" r="5.5" fill="#CCFBF1" opacity="0.6" />
-          <circle cx="14" cy="-16" r="5" fill="#CCFBF1" opacity="0.45" />
-          <circle cx="-3" cy="40" r="5" fill="#CCFBF1" opacity="0.45" />
+          <circle cx="13" cy="-17" r="5" fill="#CCFBF1" opacity="0.45" />
+          <circle cx="-2" cy="40" r="4.8" fill="#CCFBF1" opacity="0.45" />
+          {/* Calm P tag if Src phosphorylated Vinculin during docking */}
+          {srcPlaced && isVinculinDocked && (
+            <g transform="translate(22, 6)" className="phospho-tag-pop">
+              <circle
+                cx="0"
+                cy="0"
+                r="8.5"
+                fill="#FACC15"
+                stroke="#78350F"
+                strokeWidth="1.8"
+              />
+              <text
+                x="0"
+                y="3.5"
+                textAnchor="middle"
+                fill="#451A03"
+                fontSize="10"
+                fontWeight="900"
+              >
+                P
+              </text>
+            </g>
+          )}
         </g>
       );
 
@@ -222,28 +333,106 @@ export const ProteinArt: React.FC<ProteinArtProps> = ({ id, idPrefix }) => {
               <stop offset="55%" stopColor="#A78BFA" />
               <stop offset="100%" stopColor="#6D28D9" />
             </linearGradient>
+            <linearGradient id={g("ribbon")} x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#8B5CF6" />
+              <stop offset="50%" stopColor="#C4B5FD" />
+              <stop offset="100%" stopColor="#8B5CF6" />
+            </linearGradient>
           </defs>
-          {/* Stretched mechanosensitive accordion/adaptor ribbon */}
-          <rect
-            x="-36"
-            y="-18"
-            width="72"
-            height="36"
-            rx="16"
-            fill={`url(#${g("main")})`}
-          />
-          {/* Accordion substrate-domain pleats + Src phosphorylation sites */}
+          {/* Central flexible substrate domain (coiled/tucked at rest, unspools cleanly between the 2 globular ends under tension) */}
           <path
-            d="M -24,-9 L -12,9 L 0,-9 L 12,9 L 24,-9"
+            d={
+              isUnfolded
+                ? "M -30,0 C -18,-6 -8,6 0,0 C 8,-6 18,6 30,0"
+                : "M -14,0 C -8,-10 -2,10 0,0 C 2,-10 8,10 14,0"
+            }
             fill="none"
-            stroke="#FDE68A"
-            strokeWidth="4"
+            stroke={`url(#${g("ribbon")})`}
+            strokeWidth={isUnfolded ? "10" : "12"}
             strokeLinecap="round"
-            strokeLinejoin="round"
+            className="talin-part-morph"
           />
-          <circle cx="-12" cy="9" r="3.5" fill="#FEF08A" />
-          <circle cx="0" cy="-9" r="3.5" fill="#FEF08A" />
-          <circle cx="12" cy="9" r="3.5" fill="#FEF08A" />
+          {/* Left N-terminal SH3 globular domain (pulls outward when stretched) */}
+          <g
+            className="talin-part-morph"
+            style={{
+              transform: isUnfolded ? "translateX(-15px)" : "translateX(0px)",
+            }}
+          >
+            <circle cx="-17" cy="0" r="14.5" fill={`url(#${g("main")})`} />
+            <circle cx="-19" cy="-4" r="4.5" fill="#EDE9FE" opacity="0.58" />
+          </g>
+          {/* Right C-terminal CCH / Src-binding globular domain (pulls outward when stretched) */}
+          <g
+            className="talin-part-morph"
+            style={{
+              transform: isUnfolded ? "translateX(15px)" : "translateX(0px)",
+            }}
+          >
+            <circle cx="17" cy="0" r="14.5" fill={`url(#${g("main")})`} />
+            <circle cx="15" cy="-4" r="4.5" fill="#EDE9FE" opacity="0.58" />
+          </g>
+          {/* Exposed tyrosine sites along the unspooled substrate domain */}
+          {isCasPhosphorylated ? (
+            <g className="phospho-tag-pop">
+              {[
+                { cx: -14, cy: -1 },
+                { cx: 0, cy: 1 },
+                { cx: 14, cy: -1 },
+              ].map((pt, idx) => (
+                <g key={idx} transform={`translate(${pt.cx}, ${pt.cy})`}>
+                  <circle
+                    cx="0"
+                    cy="0"
+                    r="7.2"
+                    fill="#FACC15"
+                    stroke="#78350F"
+                    strokeWidth="1.6"
+                  />
+                  <text
+                    x="0"
+                    y="3.1"
+                    textAnchor="middle"
+                    fill="#451A03"
+                    fontSize="9"
+                    fontWeight="900"
+                  >
+                    P
+                  </text>
+                </g>
+              ))}
+            </g>
+          ) : isUnfolded ? (
+            <g>
+              <circle
+                cx="-14"
+                cy="-1"
+                r="3.8"
+                fill="#2E1065"
+                stroke="#EDE9FE"
+                strokeWidth="1.6"
+              />
+              <circle
+                cx="0"
+                cy="1"
+                r="3.8"
+                fill="#2E1065"
+                stroke="#EDE9FE"
+                strokeWidth="1.6"
+              />
+              <circle
+                cx="14"
+                cy="-1"
+                r="3.8"
+                fill="#2E1065"
+                stroke="#EDE9FE"
+                strokeWidth="1.6"
+              />
+            </g>
+          ) : (
+            /* Compact folded center cluster at rest */
+            <circle cx="0" cy="0" r="11" fill={`url(#${g("main")})`} opacity="0.95" />
+          )}
         </g>
       );
 

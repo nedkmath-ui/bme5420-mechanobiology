@@ -16,6 +16,8 @@ interface QuizModalProps {
   progress: ComponentQuizProgress;
   allComplete: boolean;
   showLayerHints: boolean;
+  retryRemainingCount?: number;
+  onNextRetry?: () => void;
   onAnswerRole: (componentId: ComponentId, chosen: ProteinRole) => boolean;
   onAnswerMcq: (componentId: ComponentId, chosen: OptionId) => boolean;
   onClose: () => void;
@@ -33,6 +35,8 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   progress,
   allComplete,
   showLayerHints,
+  retryRemainingCount = 0,
+  onNextRetry,
   onAnswerRole,
   onAnswerMcq,
   onClose,
@@ -75,6 +79,16 @@ export const QuizModal: React.FC<QuizModalProps> = ({
         : null
     );
   }, [componentId, progress.roleSolved, progress.mcqSolved, quiz]);
+
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
 
   const bothSolved = progress.roleSolved && progress.mcqSolved;
 
@@ -134,6 +148,9 @@ export const QuizModal: React.FC<QuizModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="quiz-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
       <div className="workshop-modal quiz-modal">
         <div className="modal-plaque">
@@ -198,7 +215,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                   <button
                     key={opt.id}
                     type="button"
-                    disabled={progress.roleSolved}
+                    disabled={progress.roleSolved || isWrongTried}
                     onClick={() => handleRolePick(opt.id)}
                     className={`workshop-btn role-choice-btn ${
                       isSolvedChoice
@@ -248,7 +265,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                   <button
                     key={opt.id}
                     type="button"
-                    disabled={progress.mcqSolved}
+                    disabled={progress.mcqSolved || isWrongTried}
                     onClick={() => handleMcqPick(opt.id)}
                     className={`mcq-choice-btn ${
                       isSolvedChoice
@@ -286,7 +303,15 @@ export const QuizModal: React.FC<QuizModalProps> = ({
               : "Answer both questions above to finish this piece."}
           </span>
           <div className="modal-footer-actions">
-            {bothSolved && allComplete ? (
+            {bothSolved && retryRemainingCount > 0 && onNextRetry ? (
+              <button
+                type="button"
+                className="workshop-btn btn-primary"
+                onClick={onNextRetry}
+              >
+                Next Missed ({retryRemainingCount}) →
+              </button>
+            ) : bothSolved && allComplete ? (
               <button
                 type="button"
                 className="workshop-btn btn-primary"

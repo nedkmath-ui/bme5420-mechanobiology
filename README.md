@@ -24,7 +24,7 @@ npm run build
 
 ## Project Structure
 
-- `content/focal-adhesion/` — Human-editable JSON files for the 9 focal adhesion proteins (`components.json`) and embedded quizzes (`quizzes.json`), plus reserved placeholders (`conditions.json`, `perturbations.json`) for future Condition Sliders and Lab Bench modes.
+- `content/focal-adhesion/` — Human-editable JSON files for the 10 focal adhesion proteins (`components.json`) and embedded quizzes (`quizzes.json`), plus reserved placeholders (`conditions.json`, `perturbations.json`) for future Condition Sliders and Lab Bench modes.
 - `src/components/` — Interactive Focal Adhesion stage (Kurzgesagt/BioRender flat geometric style), Parts Tray, Robot Helper mascot, Pop-up Quiz modal, and Mastery Summary.
 - `src/state/` — Ephemeral browser session tracking (cookies + `sessionStorage`) for placement state and first-try quiz accuracy.
 - `src/styles/` — Playful workshop UI theme and animations.
