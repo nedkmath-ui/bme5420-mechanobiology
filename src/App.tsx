@@ -44,7 +44,7 @@ export const App: React.FC = () => {
   const [robotMood, setRobotMood] = React.useState<RobotMood>("idle");
   const [robotHintLabel, setRobotHintLabel] = React.useState<string>("");
   const [robotMessage, setRobotMessage] = React.useState<string>(
-    "Help! I need assistance building an integrin! Drag or click a piece to get started."
+    "I need help building a focal adhesion! Move the components into their correct locations on the FA."
   );
 
   // Prevents drag-end cleanup from clobbering feedback just set by a drop handler
@@ -83,7 +83,7 @@ export const App: React.FC = () => {
         setRobotMood("idle");
         setRobotHintLabel("");
         setRobotMessage(
-          "Help! I need assistance building an integrin! Drag or click a piece to get started."
+          "I need help building a focal adhesion! Move the components into their correct locations on the FA."
         );
       } else {
         setRobotMood("idle");

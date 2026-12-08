@@ -1,85 +1,85 @@
 {
-  "_instructions": "Replace each [PLACEHOLDER: ...] string inside quotes with your quiz text. Keep componentId, option ids, correctOptionId, and correctRole ('structural' | 'signaling' | 'both') valid.",
+  "_instructions": "BME 5420 focal adhesion quiz copy. Keep componentId, option ids, correctOptionId, and correctRole ('structural' | 'signaling' | 'both') valid.",
   "module": "focal-adhesion",
   "quizzes": [
     {
       "componentId": "alpha-integrin",
-      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about α-integrin]",
+      "robotPrompt": "Let's quiz you on some α-integrin info.",
       "roleQuestion": {
-        "prompt": "[PLACEHOLDER: Ask if α-integrin is Structural, Signaling, or Both (test key: structural)]",
+        "prompt": "Is α-integrin primarily Structural, Signaling, or Both?",
         "correctRole": "structural",
-        "explanation": "[PLACEHOLDER: Explain why α-integrin has this role]"
+        "explanation": "The two integrin proteins are largely responsible for the FA structure."
       },
       "functionQuestion": {
-        "prompt": "[PLACEHOLDER: Multiple-choice question about α-integrin's function]",
+        "prompt": "A cell is interacting with the extracellular matrix (ECM) through integrin receptors. A mutation alters the extracellular portion of the alpha (α) integrin subunit but leaves the beta (β) subunit's cytoplasmic tail intact. Which function would most likely be affected?",
         "options": [
-          { "id": "a", "text": "[PLACEHOLDER: Correct answer]" },
-          { "id": "b", "text": "[PLACEHOLDER: Wrong option 1]" },
-          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
-          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+          { "id": "a", "text": "Binding specificity for extracellular matrix ligands" },
+          { "id": "b", "text": "Direct binding to intracellular actin filaments" },
+          { "id": "c", "text": "Recruitment of talin to the integrin cytoplasmic tail" },
+          { "id": "d", "text": "Activation of downstream RhoA/ROCK signaling" }
         ],
         "correctOptionId": "a",
-        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+        "explanation": "The α integrin subunit helps determine which extracellular matrix proteins the integrin can recognize and bind to. It contributes to the receptor’s ligand-binding specificity."
       }
     },
     {
       "componentId": "beta-integrin",
-      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about β-integrin]",
+      "robotPrompt": "Let's quiz you on some β-integrin info.",
       "roleQuestion": {
-        "prompt": "[PLACEHOLDER: Ask if β-integrin is Structural, Signaling, or Both (test key: both)]",
-        "correctRole": "both",
-        "explanation": "[PLACEHOLDER: Explain why β-integrin has this role]"
+        "prompt": "Is β-integrin primarily Structural, Signaling, or Both?",
+        "correctRole": "structural",
+        "explanation": "β-integrin pairs with α-integrin to span the plasma membrane and anchor the focal adhesion's physical intracellular linkage."
       },
       "functionQuestion": {
-        "prompt": "[PLACEHOLDER: Multiple-choice question about β-integrin's function]",
+        "prompt": "What is the main protein that β-integrin connects directly to within the cell?",
         "options": [
-          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
-          { "id": "b", "text": "[PLACEHOLDER: Correct answer]" },
-          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
-          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+          { "id": "a", "text": "p130" },
+          { "id": "b", "text": "RhoA" },
+          { "id": "c", "text": "Talin" },
+          { "id": "d", "text": "Microtubule" }
         ],
-        "correctOptionId": "b",
-        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+        "correctOptionId": "c",
+        "explanation": "The β-integrin is the protein mainly responsible for the physical connection within the cell in an integrin unit."
       }
     },
     {
       "componentId": "paxillin",
-      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about Paxillin]",
+      "robotPrompt": "Let's quiz you on some Paxillin info.",
       "roleQuestion": {
-        "prompt": "[PLACEHOLDER: Ask if Paxillin is Structural, Signaling, or Both (test key: both)]",
-        "correctRole": "both",
-        "explanation": "[PLACEHOLDER: Explain why Paxillin has this role]"
+        "prompt": "Is Paxillin primarily Structural, Signaling, or Both?",
+        "correctRole": "signaling",
+        "explanation": "Paxillin sits near the integrins as a signaling adaptor phosphorylated by FAK–Src to coordinate downstream cellular responses."
       },
       "functionQuestion": {
-        "prompt": "[PLACEHOLDER: Multiple-choice question about Paxillin's function]",
+        "prompt": "What is the main role of Paxillin?",
         "options": [
-          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
-          { "id": "b", "text": "[PLACEHOLDER: Wrong option 2]" },
-          { "id": "c", "text": "[PLACEHOLDER: Correct answer]" },
-          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+          { "id": "a", "text": "Directly spans the plasma membrane to bind extracellular fibronectin." },
+          { "id": "b", "text": "Reinforces integrins so they can form and develop in early stages." },
+          { "id": "c", "text": "Actively polymerizes actin monomers along stress fibers." },
+          { "id": "d", "text": "Act as a scaffold for signaling proteins and growth factors." }
         ],
-        "correctOptionId": "c",
-        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+        "correctOptionId": "d",
+        "explanation": "Paxillin acts as a multidomain scaffold near the integrin cytoplasmic tail to recruit and coordinate signaling proteins and growth factor pathways."
       }
     },
     {
       "componentId": "fak",
-      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about FAK]",
+      "robotPrompt": "Let's quiz you on some FAK info.",
       "roleQuestion": {
-        "prompt": "[PLACEHOLDER: Ask if FAK is Structural, Signaling, or Both (test key: signaling)]",
+        "prompt": "Is FAK primarily Structural, Signaling, or Both?",
         "correctRole": "signaling",
-        "explanation": "[PLACEHOLDER: Explain why FAK has this role]"
+        "explanation": "FAK (Focal Adhesion Kinase) is a cytoplasmic tyrosine kinase that initiates downstream phosphorylation cascades at focal adhesions."
       },
       "functionQuestion": {
-        "prompt": "[PLACEHOLDER: Multiple-choice question about FAK's function]",
+        "prompt": "What are the two main jobs of FAK?",
         "options": [
-          { "id": "a", "text": "[PLACEHOLDER: Correct answer]" },
-          { "id": "b", "text": "[PLACEHOLDER: Wrong option 1]" },
-          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
-          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+          { "id": "a", "text": "1) signaling kinase, 2) scaffolding hub" },
+          { "id": "b", "text": "1) signaling kinase, 2) unfolds Talin" },
+          { "id": "c", "text": "1) ECM receptor, 2) actin filament polymerizer" },
+          { "id": "d", "text": "1) signaling kinase, 2) reinforces integrin" }
         ],
         "correctOptionId": "a",
-        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+        "explanation": "FAK is the start of a long phosphorylation cascade."
       }
     },
     {
@@ -91,115 +91,115 @@
         "explanation": "Src is a non-receptor tyrosine kinase that binds activated FAK and phosphorylates focal adhesion adaptors like p130Cas and Paxillin to drive downstream signaling."
       },
       "functionQuestion": {
-        "prompt": "How is c-Src recruited and activated at focal adhesions to propagate downstream signaling?",
+        "prompt": "Src is shown to be most abundant at focal adhesions under the most tension. A classmate says, \"That must mean Src is a structural component that helps carry the load.\" Which follow-up result would best show that Src does something different?",
         "options": [
-          { "id": "a", "text": "Its SH2 domain binds autophosphorylated FAK (Tyr397), releasing autoinhibition so FAK–Src can phosphorylate p130Cas and Paxillin" },
-          { "id": "b", "text": "It spans the plasma membrane to bind extracellular fibronectin directly" },
-          { "id": "c", "text": "It mechanically clamps F-actin directly to the β-integrin cytoplasmic tail" },
-          { "id": "d", "text": "It polymerizes actin monomers at the barbed end of stress fibers" }
+          { "id": "a", "text": "Src accumulates at the same adhesions as vinculin" },
+          { "id": "b", "text": "Src docks at adhesions after FAK phosphorylates itself" },
+          { "id": "c", "text": "p130Cas stretches whether or not Src is active, but is only phosphorylated when it is" },
+          { "id": "d", "text": "Src accumulates at adhesions as tension rises and leaves as tension falls" }
         ],
-        "correctOptionId": "a",
-        "explanation": "FAK autophosphorylation at Tyr397 creates a high-affinity docking site for Src's SH2 domain, relieving Src autoinhibition so the FAK–Src complex can phosphorylate substrates including p130Cas and Paxillin."
+        "correctOptionId": "c",
+        "explanation": "While tension exposes the sites, it's Src that turns that exposure into a biochemical signal. C separates what the force does (stretching) from what Src does (phosphorylation)."
       }
     },
     {
       "componentId": "talin",
-      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about Talin]",
+      "robotPrompt": "Let's quiz you on Talin.",
       "roleQuestion": {
-        "prompt": "[PLACEHOLDER: Ask if Talin is Structural, Signaling, or Both (test key: structural)]",
+        "prompt": "Is Talin primarily Structural, Signaling, or Both?",
         "correctRole": "structural",
-        "explanation": "[PLACEHOLDER: Explain why Talin has this role]"
+        "explanation": "Talin forms the primary physical bridge between the β-integrin cytoplasmic tail and F-actin to transmit mechanical force."
       },
       "functionQuestion": {
-        "prompt": "[PLACEHOLDER: Multiple-choice question about Talin's function]",
+        "prompt": "What happens as force is applied to Talin?",
         "options": [
-          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
-          { "id": "b", "text": "[PLACEHOLDER: Wrong option 2]" },
-          { "id": "c", "text": "[PLACEHOLDER: Wrong option 3]" },
-          { "id": "d", "text": "[PLACEHOLDER: Correct answer]" }
+          { "id": "a", "text": "With a force a conformation change happens to prevent binding." },
+          { "id": "b", "text": "As force increases, sites on Talin are exposed through domain unfolding." },
+          { "id": "c", "text": "As force decreases, sites on Talin are exposed through domain unfolding." },
+          { "id": "d", "text": "Talin is phosphorylated to bind with integrins with increasing force." }
         ],
-        "correctOptionId": "d",
-        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+        "correctOptionId": "b",
+        "explanation": "Domain unfolding is when mechanical force causes a protein’s folded structural region (domain) to stretch or unfold, exposing previously hidden binding sites or functional regions."
       }
     },
     {
       "componentId": "vinculin",
-      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about Vinculin]",
+      "robotPrompt": "Let's quiz you on some Vinculin info.",
       "roleQuestion": {
-        "prompt": "[PLACEHOLDER: Ask if Vinculin is Structural, Signaling, or Both (test key: structural)]",
+        "prompt": "Is Vinculin primarily Structural, Signaling, or Both?",
         "correctRole": "structural",
-        "explanation": "[PLACEHOLDER: Explain why Vinculin has this role]"
+        "explanation": "Vinculin reinforces the bond between Talin and F-actin."
       },
       "functionQuestion": {
-        "prompt": "[PLACEHOLDER: Multiple-choice question about Vinculin's function]",
+        "prompt": "What are Vinculin binding sites?",
         "options": [
-          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
-          { "id": "b", "text": "[PLACEHOLDER: Correct answer]" },
-          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
-          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+          { "id": "a", "text": "Areas on Vinculin where signaling proteins bond with Vinculin." },
+          { "id": "b", "text": "Spots on F-actin that allow a bond to the FA to be made." },
+          { "id": "c", "text": "Regions on Talin exposed by a mechanical-force-induced conformational change and binding." },
+          { "id": "d", "text": "Mechanically induced site on Vinculin." }
         ],
-        "correctOptionId": "b",
-        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+        "correctOptionId": "c",
+        "explanation": "Vinculin binding sites are cryptic helices inside Talin's rod domain that unfold under mechanical tension so Vinculin can bind and reinforce the Talin–F-actin link."
       }
     },
     {
       "componentId": "p130cas",
-      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about p130Cas]",
+      "robotPrompt": "Let's quiz you on some p130Cas info.",
       "roleQuestion": {
-        "prompt": "[PLACEHOLDER: Ask if p130Cas is Structural, Signaling, or Both (test key: signaling)]",
+        "prompt": "Is p130Cas primarily Structural, Signaling, or Both?",
         "correctRole": "signaling",
-        "explanation": "[PLACEHOLDER: Explain why p130Cas has this role]"
+        "explanation": "p130Cas primarily functions as a signaling adaptor, translating mechanical forces into biochemical signals inside the cell."
       },
       "functionQuestion": {
-        "prompt": "[PLACEHOLDER: Multiple-choice question about p130Cas's function]",
+        "prompt": "What happens when mechanical forces stretch p130Cas?",
         "options": [
-          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
-          { "id": "b", "text": "[PLACEHOLDER: Wrong option 2]" },
-          { "id": "c", "text": "[PLACEHOLDER: Correct answer]" },
-          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+          { "id": "a", "text": "It directly forms new integrin receptors in the cell membrane." },
+          { "id": "b", "text": "Its substrate domain unfolds, exposing sites for phosphorylation by Src-family kinases." },
+          { "id": "c", "text": "It breaks down actin filaments to release tension in the cell." },
+          { "id": "d", "text": "It binds extracellular fibronectin to strengthen cell attachment." }
         ],
-        "correctOptionId": "c",
-        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+        "correctOptionId": "b",
+        "explanation": "Mechanical stretching can unfold p130Cas's substrate domain, exposing tyrosine residues that Src-family kinases phosphorylate. This helps recruit signaling proteins such as Crk and activate downstream pathways."
       }
     },
     {
       "componentId": "zyxin",
-      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about Zyxin]",
+      "robotPrompt": "Let's quiz you on some Zyxin info.",
       "roleQuestion": {
-        "prompt": "[PLACEHOLDER: Ask if Zyxin is Structural, Signaling, or Both (test key: both)]",
+        "prompt": "Is Zyxin primarily Structural, Signaling, or Both?",
         "correctRole": "both",
-        "explanation": "[PLACEHOLDER: Explain why Zyxin has this role]"
+        "explanation": "Zyxin acts as a scaffolding protein that organizes actin-associated proteins and also helps coordinate signaling involved in cytoskeletal remodeling."
       },
       "functionQuestion": {
-        "prompt": "[PLACEHOLDER: Multiple-choice question about Zyxin's function]",
+        "prompt": "What is one important role of zyxin in focal adhesions?",
         "options": [
-          { "id": "a", "text": "[PLACEHOLDER: Correct answer]" },
-          { "id": "b", "text": "[PLACEHOLDER: Wrong option 1]" },
-          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
-          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+          { "id": "a", "text": "It binds extracellular fibronectin to initiate integrin activation." },
+          { "id": "b", "text": "It connects integrin directly to the cell membrane's ion channels." },
+          { "id": "c", "text": "It recruits actin-regulatory proteins to help organize and repair stressed actin filaments." },
+          { "id": "d", "text": "It phosphorylates FAK to initiate focal adhesion assembly." }
         ],
-        "correctOptionId": "a",
-        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+        "correctOptionId": "c",
+        "explanation": "Zyxin recruits actin-regulatory proteins, including Ena/VASP family proteins, to sites of mechanical stress. This supports actin filament assembly and cytoskeletal repair."
       }
     },
     {
       "componentId": "vasp",
-      "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about VASP]",
+      "robotPrompt": "Let's quiz you on some VASP info.",
       "roleQuestion": {
-        "prompt": "[PLACEHOLDER: Ask if VASP is Structural, Signaling, or Both (test key: structural)]",
-        "correctRole": "structural",
-        "explanation": "[PLACEHOLDER: Explain why VASP has this role]"
+        "prompt": "Is VASP primarily Structural, Signaling, or Both?",
+        "correctRole": "both",
+        "explanation": "VASP is primarily an actin-regulatory protein, but it also participates in signaling complexes that coordinate cytoskeletal organization and remodeling."
       },
       "functionQuestion": {
-        "prompt": "[PLACEHOLDER: Multiple-choice question about VASP's function]",
+        "prompt": "What is the primary function of VASP at focal adhesions?",
         "options": [
-          { "id": "a", "text": "[PLACEHOLDER: Wrong option 1]" },
-          { "id": "b", "text": "[PLACEHOLDER: Correct answer]" },
-          { "id": "c", "text": "[PLACEHOLDER: Wrong option 2]" },
-          { "id": "d", "text": "[PLACEHOLDER: Wrong option 3]" }
+          { "id": "a", "text": "It promotes actin filament elongation by facilitating actin assembly and opposing filament capping." },
+          { "id": "b", "text": "It binds extracellular fibronectin to activate integrin receptors." },
+          { "id": "c", "text": "It phosphorylates focal adhesion kinase to initiate downstream signaling." },
+          { "id": "d", "text": "It connects the integrin β subunit directly to the extracellular matrix." }
         ],
-        "correctOptionId": "b",
-        "explanation": "[PLACEHOLDER: Explain why the correct answer is right]"
+        "correctOptionId": "a",
+        "explanation": "VASP promotes actin filament elongation by helping add actin monomers to growing filaments and opposing capping proteins that stop filament growth. This supports cytoskeletal remodeling and focal adhesion stability."
       }
     }
   ]

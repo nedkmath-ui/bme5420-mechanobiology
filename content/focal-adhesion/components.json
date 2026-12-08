@@ -1,21 +1,21 @@
 {
-  "_instructions": "Replace each [PLACEHOLDER: ...] string inside quotes with your BME 5420 text. Keep ids, layers, and structure unchanged.",
+  "_instructions": "BME 5420 focal adhesion component copy. Keep ids, layers, and structure unchanged.",
   "module": "focal-adhesion",
   "layers": [
     {
       "id": "integrin-signaling",
       "label": "Integrin Signaling Layer",
-      "description": "[PLACEHOLDER: Brief summary of the Integrin Signaling Layer]"
+      "description": "This layer has two corresponding components that work together to span the membrane. This area is active with growth factors and signaling proteins."
     },
     {
       "id": "force-transduction",
       "label": "Force Transduction Layer",
-      "description": "[PLACEHOLDER: Brief summary of the Force Transduction Layer]"
+      "description": "This layer links the membrane-side attachment to the cytoskeleton, transmitting the cell's pull across the membrane to the matrix. Under tension, it can reinforce itself to sustain more force."
     },
     {
       "id": "actin-regulatory",
       "label": "Actin Regulatory Layer",
-      "description": "[PLACEHOLDER: Brief summary of the Actin Regulatory Layer]"
+      "description": "This layer faces the cytoskeleton and organizes the actin filaments where they meet the focal adhesion, shaping and maintaining the connection over time."
     }
   ],
   "components": [
@@ -24,9 +24,9 @@
       "name": "α-integrin",
       "shortLabel": "α integrin",
       "layer": "integrin-signaling",
-      "traySummary": "[PLACEHOLDER: Short clue for α-integrin]",
-      "placementHint": "[PLACEHOLDER: Positional hint if α-integrin is placed in the wrong spot]",
-      "roleSummary": "[PLACEHOLDER: Key takeaway for α-integrin]",
+      "traySummary": "One of two main focal adhesion proteins.",
+      "placementHint": "α-integrin is a transmembrane protein that connects to fibronectin.",
+      "roleSummary": "Integrin proteins are the start of the connection in a focal adhesion. The α-integrin binds with the β-integrin to connect the cell inside and outside. α-integrin is responsible for binding with specific proteins inside and outside the cell.",
       "recommendedStart": true
     },
     {
@@ -34,9 +34,9 @@
       "name": "β-integrin",
       "shortLabel": "β integrin",
       "layer": "integrin-signaling",
-      "traySummary": "[PLACEHOLDER: Short clue for β-integrin]",
-      "placementHint": "[PLACEHOLDER: Positional hint if β-integrin is placed in the wrong spot]",
-      "roleSummary": "[PLACEHOLDER: Key takeaway for β-integrin]",
+      "traySummary": "One of two main focal adhesion proteins.",
+      "placementHint": "β-integrin is a transmembrane protein that connects to fibronectin.",
+      "roleSummary": "β-integrin connects to the α integrin subunit to create the full integrin. β-integrin's intracellular tail recruits proteins such as Talin.",
       "recommendedStart": true
     },
     {
@@ -44,9 +44,9 @@
       "name": "Paxillin",
       "shortLabel": "Paxillin",
       "layer": "integrin-signaling",
-      "traySummary": "[PLACEHOLDER: Short clue for Paxillin]",
-      "placementHint": "[PLACEHOLDER: Positional hint if Paxillin is placed in the wrong spot]",
-      "roleSummary": "[PLACEHOLDER: Key takeaway for Paxillin]",
+      "traySummary": "Very chemically active.",
+      "placementHint": "One of the first proteins in the signaling process.",
+      "roleSummary": "Paxillin is seated near the integrins so that it can actively read incoming forces and help the cell respond accordingly.",
       "recommendedStart": false
     },
     {
@@ -54,9 +54,9 @@
       "name": "FAK",
       "shortLabel": "FAK",
       "layer": "integrin-signaling",
-      "traySummary": "[PLACEHOLDER: Short clue for FAK]",
-      "placementHint": "[PLACEHOLDER: Positional hint if FAK is placed in the wrong spot]",
-      "roleSummary": "[PLACEHOLDER: Key takeaway for FAK]",
+      "traySummary": "Very chemically active.",
+      "placementHint": "One of the first proteins in the signaling cascade.",
+      "roleSummary": "Focal adhesion kinase is near the integrins within a FA so it can do its job. It plays a significant role in regulating cell adhesion, migration, and survival.",
       "recommendedStart": false
     },
     {
@@ -74,9 +74,9 @@
       "name": "Talin",
       "shortLabel": "Talin",
       "layer": "force-transduction",
-      "traySummary": "[PLACEHOLDER: Short clue for Talin]",
-      "placementHint": "[PLACEHOLDER: Positional hint if Talin is placed in the wrong spot]",
-      "roleSummary": "[PLACEHOLDER: Key takeaway for Talin]",
+      "traySummary": "Long protein involved in intracellular binding.",
+      "placementHint": "Connection between integrin and actin.",
+      "roleSummary": "Talin is an intracellular protein that binds the β-integrin tail and connects integrins to actin, helping activate and stabilize focal adhesions. Talin plays a role in mechanotransduction by recruiting signaling proteins; this interaction is essential for integrin activation, signaling, and cell movement.",
       "recommendedStart": false
     },
     {
@@ -84,9 +84,9 @@
       "name": "Vinculin",
       "shortLabel": "Vinculin",
       "layer": "force-transduction",
-      "traySummary": "[PLACEHOLDER: Short clue for Vinculin]",
-      "placementHint": "[PLACEHOLDER: Positional hint if Vinculin is placed in the wrong spot]",
-      "roleSummary": "[PLACEHOLDER: Key takeaway for Vinculin]",
+      "traySummary": "Protein that aids in binding.",
+      "placementHint": "Just barely within the force transduction layer.",
+      "roleSummary": "Vinculin's main role is to reinforce bonds between Talin and F-actin.",
       "recommendedStart": false
     },
     {
@@ -94,9 +94,9 @@
       "name": "p130Cas",
       "shortLabel": "p130Cas",
       "layer": "force-transduction",
-      "traySummary": "[PLACEHOLDER: Short clue for p130Cas]",
-      "placementHint": "[PLACEHOLDER: Positional hint if p130Cas is placed in the wrong spot]",
-      "roleSummary": "[PLACEHOLDER: Key takeaway for p130Cas]",
+      "traySummary": "An adaptor protein that converts mechanical stretching at focal adhesions into intracellular signaling.",
+      "placementHint": "p130Cas is a signaling protein associated with focal adhesions.",
+      "roleSummary": "p130Cas is a mechanosensitive signaling adaptor that can be stretched by mechanical forces, exposing sites for phosphorylation by Src-family kinases.",
       "recommendedStart": false,
       "mechanosensitive": true
     },
@@ -105,9 +105,9 @@
       "name": "Zyxin",
       "shortLabel": "Zyxin",
       "layer": "actin-regulatory",
-      "traySummary": "[PLACEHOLDER: Short clue for Zyxin]",
-      "placementHint": "[PLACEHOLDER: Positional hint if Zyxin is placed in the wrong spot]",
-      "roleSummary": "[PLACEHOLDER: Key takeaway for Zyxin]",
+      "traySummary": "A focal adhesion-associated protein that helps organize actin filaments and regulate cytoskeletal remodeling.",
+      "placementHint": "Zyxin helps connect focal adhesion signaling to actin organization.",
+      "roleSummary": "Zyxin is a focal adhesion-associated signaling and scaffolding protein that helps regulate actin filament assembly and repair. Mechanical forces can recruit zyxin to stressed regions of the cytoskeleton, where it helps coordinate actin remodeling.",
       "recommendedStart": false
     },
     {
@@ -115,9 +115,9 @@
       "name": "VASP",
       "shortLabel": "VASP",
       "layer": "actin-regulatory",
-      "traySummary": "[PLACEHOLDER: Short clue for VASP]",
-      "placementHint": "[PLACEHOLDER: Positional hint if VASP is placed in the wrong spot]",
-      "roleSummary": "[PLACEHOLDER: Key takeaway for VASP]",
+      "traySummary": "An actin-regulatory protein that promotes actin filament elongation and helps organize the cytoskeleton.",
+      "placementHint": "VASP works with actin filaments to promote their growth.",
+      "roleSummary": "VASP (vasodilator-stimulated phosphoprotein) is an actin-regulatory protein that promotes actin filament elongation by supporting actin assembly and limiting filament capping.",
       "recommendedStart": false
     }
   ]
