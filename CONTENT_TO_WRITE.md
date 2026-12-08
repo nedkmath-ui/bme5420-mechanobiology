@@ -16,7 +16,7 @@ I need help building a focal adhesion! Move the components into their correct lo
 ## Layer Hints (Shown When Hovering Layer Brackets)
 
 ### Integrin Signaling Layer — Summary
-*Short 1–2 sentence description shown when hovering the Integrin Signaling Layer bracket.*
+This layer has two corresponding components that work together to span the membrane. This area is active with growth factors and signaling proteins.
 
 ### Force Transduction Layer — Summary
 *Short 1–2 sentence description shown when hovering the Force Transduction Layer bracket.*
@@ -41,7 +41,7 @@ Integrin proteins are the start of the connection in a focal adhesion. The α-in
 *What the Robot says in the speech bubble when α-integrin's quiz pops up.*
 
 ### α-integrin — Question 1 (Role: Structural vs. Signaling)
-- Question Prompt: Is α-integrin is primarily Structural, Signaling, or Both.
+- Question Prompt: Is α-integrin is primarily Structural, Signaling, or Both?
 - Correct Role (`structural` / `signaling` / `both`): structural
 - Explanation (shown after answering correctly): The two integrin protein are largely responsible for the FA structure.
 
@@ -71,8 +71,8 @@ One of two main focal adhesion proteins.
 Lets quiz you on some β-integrin info.
 
 ### β-integrin — Question 1 (Role: Structural vs. Signaling)
-- **Question Prompt:** 
-- **Correct Role (`structural` / `signaling` / `both`):** 
+- **Question Prompt: Is β-integrin is primarily Structural, Signaling, or Both?
+- **Correct Role (`structural` / `signaling` / `both`): structual
 - **Explanation (shown after answering correctly):** 
 
 ### β-integrin — Question 2 (Function Multiple Choice)
@@ -89,29 +89,29 @@ Lets quiz you on some β-integrin info.
 ## 3. Paxillin
 
 ### Paxillin — Parts List Clue
-*1 short line shown under "Paxillin" in the Parts panel.*
+Very chemically active.
 
 ### Paxillin — Wrong-Spot Hint
-*What the Robot says if a student drops Paxillin onto the wrong dotted slot.*
+One of the first proteins in the signaling process. 
 
 ### Paxillin — Final Results Takeaway
-*1–2 sentences summarizing Paxillin in the end-of-session Results popup.*
+Paxillin is seated near the integrins so that is can actively read incoming forces and help the cell respond accordingly.
 
 ### Paxillin — Robot Quiz Greeting
-*What the Robot says in the speech bubble when Paxillin's quiz pops up.*
+Lets quiz you on some Paxillin info.
 
 ### Paxillin — Question 1 (Role: Structural vs. Signaling)
-- **Question Prompt:** 
-- **Correct Role (`structural` / `signaling` / `both`):** 
+- **Question Prompt:** Is Paxillin is primarily Structural, Signaling, or Both?
+- **Correct Role (`structural` / `signaling` / `both`): signaling 
 - **Explanation (shown after answering correctly):** 
 
 ### Paxillin — Question 2 (Function Multiple Choice)
-- **Question Prompt:** 
-- **Option A:** 
-- **Option B:** 
-- **Option C:** 
-- **Option D:** 
-- **Correct Option (`a` / `b` / `c` / `d`):** 
+- **Question Prompt: What is the main role of Paxillin?
+- **Option A:
+- **Option B: Reinforces integrins so they can form develop in early stages.
+- **Option C:To look cool.
+- **Option D: Act as a scaffold for signaling proteins and growth factors.
+- **Correct Option (`a` / `b` / `c` / `d`): d
 - **Explanation (shown after answering correctly):** 
 
 ---
@@ -119,30 +119,30 @@ Lets quiz you on some β-integrin info.
 ## 4. FAK
 
 ### FAK — Parts List Clue
-*1 short line shown under "FAK" in the Parts panel.*
+Very chemically active.
 
 ### FAK — Wrong-Spot Hint
-*What the Robot says if a student drops FAK onto the wrong dotted slot.*
+One of the first proteins in the signaling cascade
 
 ### FAK — Final Results Takeaway
-*1–2 sentences summarizing FAK in the end-of-session Results popup.*
+Focal adhesion kinase is near the integrins within a FA so they can do their job.  It plays a significant role in regulating cell adhesion, migration, and survival.
 
 ### FAK — Robot Quiz Greeting
-*What the Robot says in the speech bubble when FAK's quiz pops up.*
+Lets quiz you on some FAK info.
 
 ### FAK — Question 1 (Role: Structural vs. Signaling)
-- **Question Prompt:** 
-- **Correct Role (`structural` / `signaling` / `both`):** 
+- **Question Prompt:**  Is FAK is primarily Structural, Signaling, or Both?
+- **Correct Role (`structural` / `signaling` / `both`): signaling
 - **Explanation (shown after answering correctly):** 
 
 ### FAK — Question 2 (Function Multiple Choice)
-- **Question Prompt:** 
-- **Option A:** 
-- **Option B:** 
-- **Option C:** 
-- **Option D:** 
-- **Correct Option (`a` / `b` / `c` / `d`):** 
-- **Explanation (shown after answering correctly):** 
+- **Question Prompt: What are the two main jobs of FAK?
+- **Option A: 1) signaling kinase, 2) scaffolding hub 
+- **Option B: 1) signaling kinase, 2) unfolds Talin
+- **Option C: 1) scaffolding hub, 2) signaling kinase
+- **Option D: 1) signaling kinase, 2) reinforces integrin
+- **Correct Option (`a` / `b` / `c` / `d`): a 
+- **Explanation (shown after answering correctly): FAK is the start of a long phosphorylation cascade.  
 
 ---
 
@@ -161,8 +161,8 @@ Talin is an intracellular protein that binds the β-integrin tail and connects i
 Let's quiz you on Talin.
 
 ### Talin — Question 1 (Role: Structural vs. Signaling)
-- **Question Prompt:** 
-- **Correct Role (`structural` / `signaling` / `both`):** 
+- **Question Prompt:  Is Talin is primarily Structural, Signaling, or Both?
+- **Correct Role (`structural` / `signaling` / `both`): structural
 - **Explanation (shown after answering correctly):** 
 
 ### Talin — Question 2 (Function Multiple Choice)
@@ -179,29 +179,29 @@ Let's quiz you on Talin.
 ## 6. Vinculin
 
 ### Vinculin — Parts List Clue
-*1 short line shown under "Vinculin" in the Parts panel.*
+Protein that aids in binding.
 
 ### Vinculin — Wrong-Spot Hint
-*What the Robot says if a student drops Vinculin onto the wrong dotted slot.*
+Just barely within the force transduction layer.
 
 ### Vinculin — Final Results Takeaway
-*1–2 sentences summarizing Vinculin in the end-of-session Results popup.*
+Vinculin's main role is to reinforce bonds between Talin and F-actin.
 
 ### Vinculin — Robot Quiz Greeting
-*What the Robot says in the speech bubble when Vinculin's quiz pops up.*
+Lets quiz you on some Vinculin info.
 
 ### Vinculin — Question 1 (Role: Structural vs. Signaling)
-- **Question Prompt:** 
-- **Correct Role (`structural` / `signaling` / `both`):** 
-- **Explanation (shown after answering correctly):** 
+- **Question Prompt:  Is Vinculin is primarily Structural, Signaling, or Both?
+- **Correct Role (`structural` / `signaling` / `both`): structural 
+- **Explanation (shown after answering correctly): reinforces the bond between Talin and F-actin.
 
 ### Vinculin — Question 2 (Function Multiple Choice)
-- **Question Prompt:** 
-- **Option A:** 
-- **Option B:** 
-- **Option C:** 
-- **Option D:** 
-- **Correct Option (`a` / `b` / `c` / `d`):** 
+- **Question Prompt: What are Vinculin binding sites?
+- **Option A: Areas on the Vinculin where signaling proteins bond with Vinculin.
+- **Option B: Spot on F-actin that allows for a bond to the FA to be made.
+- **Option C: A conformational change in Talin that is exposed by mech. force and binding.
+- **Option D: Mechanically induced site on Vinculin.
+- **Correct Option (`a` / `b` / `c` / `d`): c
 - **Explanation (shown after answering correctly):** 
 
 ---
@@ -209,87 +209,87 @@ Let's quiz you on Talin.
 ## 7. p130Cas
 
 ### p130Cas — Parts List Clue
-*1 short line shown under "p130Cas" in the Parts panel.*
+An adaptor protein that converts mechanical stretching at focal adhesions into intracellular signaling.
 
 ### p130Cas — Wrong-Spot Hint
-*What the Robot says if a student drops p130Cas onto the wrong dotted slot.*
+p130Cas is a signaling protein associated with focal adhesions.
 
 ### p130Cas — Final Results Takeaway
-*1–2 sentences summarizing p130Cas in the end-of-session Results popup (you can also note its non-canonical layer placement from Slide 4).*
+p130Cas is a mechanosensitive signaling adaptor that can be stretched by mechanical forces, exposing sites for phosphorylation by Src-family kinases.
 
 ### p130Cas — Robot Quiz Greeting
-*What the Robot says in the speech bubble when p130Cas's quiz pops up.*
+Lets quiz you on some p130 info.
 
 ### p130Cas — Question 1 (Role: Structural vs. Signaling)
-- **Question Prompt:** 
-- **Correct Role (`structural` / `signaling` / `both`):** 
-- **Explanation (shown after answering correctly):** 
+- **Question Prompt:  Is p130Cas is primarily Structural, Signaling, or Both?
+- **Correct Role (`structural` / `signaling` / `both`): signaling
+- **Explanation (shown after answering correctly): p130Cas primarily functions as a signaling adaptor, translating mechanical forces into biochemical signals inside the cell.
 
 ### p130Cas — Question 2 (Function Multiple Choice)
-- **Question Prompt:** 
-- **Option A:** 
-- **Option B:** 
-- **Option C:** 
-- **Option D:** 
-- **Correct Option (`a` / `b` / `c` / `d`):** 
-- **Explanation (shown after answering correctly):** 
+- **Question Prompt: What happens when mechanical forces stretch p130Cas?
+- **Option A:It directly forms new integrin receptors in the cell membrane.
+- **Option B: Its substrate domain unfolds, exposing sites for phosphorylation by Src-family kinases.
+- **Option C:  It breaks down actin filaments to release tension in the cell.
+- **Option D: It binds extracellular fibronectin to strengthen cell attachment.
+- **Correct Option (`a` / `b` / `c` / `d`): b
+- **Explanation (shown after answering correctly): Mechanical stretching can unfold p130Cas's substrate domain, exposing tyrosine residues that Src-family kinases phosphorylate. This helps recruit signaling proteins such as Crk and activate downstream pathways.
 
 ---
 
 ## 8. Zyxin
 
 ### Zyxin — Parts List Clue
-*1 short line shown under "Zyxin" in the Parts panel.*
+A focal adhesion-associated protein that helps organize actin filaments and regulate cytoskeletal remodeling. 
 
 ### Zyxin — Wrong-Spot Hint
-*What the Robot says if a student drops Zyxin onto the wrong dotted slot.*
+Zyxin helps connect focal adhesion signaling to actin organization.
 
 ### Zyxin — Final Results Takeaway
-*1–2 sentences summarizing Zyxin in the end-of-session Results popup.*
+Zyxin is a focal adhesion-associated signaling and scaffolding protein that helps regulate actin filament assembly and repair. Mechanical forces can recruit zyxin to stressed regions of the cytoskeleton, where it helps coordinate actin remodeling.
 
 ### Zyxin — Robot Quiz Greeting
-*What the Robot says in the speech bubble when Zyxin's quiz pops up.*
+Lets quiz you on some Zyxin info.
 
 ### Zyxin — Question 1 (Role: Structural vs. Signaling)
-- **Question Prompt:** 
-- **Correct Role (`structural` / `signaling` / `both`):** 
-- **Explanation (shown after answering correctly):** 
+- **Question Prompt:  Is Zyxin is primarily Structural, Signaling, or Both?
+- **Correct Role (`structural` / `signaling` / `both`): both
+- **Explanation (shown after answering correctly): Zyxin acts as a scaffolding protein that organizes actin-associated proteins and also helps coordinate signaling involved in cytoskeletal remodeling.
 
 ### Zyxin — Question 2 (Function Multiple Choice)
-- **Question Prompt:** 
-- **Option A:** 
-- **Option B:** 
-- **Option C:** 
-- **Option D:** 
-- **Correct Option (`a` / `b` / `c` / `d`):** 
-- **Explanation (shown after answering correctly):** 
+- **Question Prompt: What is one important role of zyxin in focal adhesions?
+- **Option A: It binds extracellular fibronectin to initiate integrin activation.
+- **Option B:It connects integrin directly to the cell membrane's ion channels.
+- **Option C: It recruits actin-regulatory proteins to help organize and repair stressed actin filaments.
+- **Option D: It phosphorylates FAK to initiate focal adhesion assembly.
+- **Correct Option (`a` / `b` / `c` / `d`): c
+- **Explanation (shown after answering correctly): Zyxin recruits actin-regulatory proteins, including Ena/VASP family proteins, to sites of mechanical stress. This supports actin filament assembly and cytoskeletal repair.
 
 ---
 
 ## 9. VASP
 
 ### VASP — Parts List Clue
-*1 short line shown under "VASP" in the Parts panel.*
+An actin-regulatory protein that promotes actin filament elongation and helps organize the cytoskeleton.
 
 ### VASP — Wrong-Spot Hint
-*What the Robot says if a student drops VASP onto the wrong dotted slot.*
+VASP works with actin filaments to promote their growth.
 
 ### VASP — Final Results Takeaway
-*1–2 sentences summarizing VASP in the end-of-session Results popup.*
+VASP (vasodilator-stimulated phosphoprotein) is an actin-regulatory protein that promotes actin filament elongation by supporting actin assembly and limiting filament capping.
 
 ### VASP — Robot Quiz Greeting
-*What the Robot says in the speech bubble when VASP's quiz pops up.*
+Lets quiz you on some VASP info.
 
 ### VASP — Question 1 (Role: Structural vs. Signaling)
-- **Question Prompt:** 
-- **Correct Role (`structural` / `signaling` / `both`):** 
-- **Explanation (shown after answering correctly):** 
+- **Question Prompt:  Is VASP is primarily Structural, Signaling, or Both?
+- **Correct Role (`structural` / `signaling` / `both`): both
+- **Explanation (shown after answering correctly): VASP is primarily an actin-regulatory protein, but it also participates in signaling complexes that coordinate cytoskeletal organization and remodeling.
 
 ### VASP — Question 2 (Function Multiple Choice)
-- **Question Prompt:** 
-- **Option A:** 
-- **Option B:** 
-- **Option C:** 
-- **Option D:** 
-- **Correct Option (`a` / `b` / `c` / `d`):** 
-- **Explanation (shown after answering correctly):** 
+- **Question Prompt:What is the primary function of VASP at focal adhesions?
+- **Option A: It promotes actin filament elongation by facilitating actin assembly and opposing filament capping.
+- **Option B: It binds extracellular fibronectin to activate integrin receptors.
+- **Option C: It phosphorylates focal adhesion kinase to initiate downstream signaling.
+- **Option D: It connects the integrin β subunit directly to the extracellular matrix.
+- **Correct Option (`a` / `b` / `c` / `d`): a
+- **Explanation (shown after answering correctly): VASP promotes actin filament elongation by helping add actin monomers to growing filaments and opposing capping proteins that stop filament growth. This supports cytoskeletal remodeling and focal adhesion stability.
