@@ -92,7 +92,7 @@ export const PartsTray: React.FC<PartsTrayProps> = ({
                   background: `radial-gradient(circle at center, ${slot.accentColor}26, #0B2235 80%)`,
                 }}
               >
-                <svg viewBox="-46 -94 92 188" className="part-thumb-svg">
+                <svg viewBox="-50 -106 100 212" className="part-thumb-svg">
                   <ProteinArt id={comp.id} idPrefix="tray" />
                 </svg>
               </div>

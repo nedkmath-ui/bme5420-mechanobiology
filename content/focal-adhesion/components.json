@@ -60,6 +60,16 @@
       "recommendedStart": false
     },
     {
+      "id": "src",
+      "name": "Src",
+      "shortLabel": "Src",
+      "layer": "integrin-signaling",
+      "traySummary": "Tyrosine kinase recruited by autophosphorylated FAK to phosphorylate downstream FA substrates.",
+      "placementHint": "Src docks directly onto FAK in the Integrin Signaling Layer, positioned to phosphorylate p130Cas and Paxillin.",
+      "roleSummary": "Src (c-Src) binds FAK's autophosphorylated Tyr397 via its SH2 domain to form the active FAK–Src signaling complex, phosphorylating substrates such as p130Cas and Paxillin.",
+      "recommendedStart": false
+    },
+    {
       "id": "talin",
       "name": "Talin",
       "shortLabel": "Talin",

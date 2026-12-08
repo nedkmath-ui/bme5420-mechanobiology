@@ -487,16 +487,34 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
             </g>
           )}
 
-          {/* Subtle dashed tether linking p130Cas slot to Force Transduction complex */}
+          {/* Subtle dashed tethers linking FAK ↔ Src ↔ p130Cas signaling complex */}
           {explodedView && (
-            <path
-              d="M 570,235 Q 594,218 616,234"
-              fill="none"
-              stroke="#DDD6FE"
-              strokeWidth="2.5"
-              strokeDasharray="6 6"
-              opacity={placedSet.has("p130cas") ? "0.85" : "0.55"}
-            />
+            <g>
+              <path
+                d="M 570,235 Q 594,218 618,234"
+                fill="none"
+                stroke="#DDD6FE"
+                strokeWidth="2.5"
+                strokeDasharray="6 6"
+                opacity={placedSet.has("p130cas") ? "0.85" : "0.55"}
+              />
+              <path
+                d="M 598,338 L 635,338"
+                fill="none"
+                stroke="#6EE7B7"
+                strokeWidth="2.5"
+                strokeDasharray="5 5"
+                opacity={placedSet.has("src") && placedSet.has("fak") ? "0.9" : "0.5"}
+              />
+              <path
+                d="M 668,309 L 668,269"
+                fill="none"
+                stroke="#6EE7B7"
+                strokeWidth="2.5"
+                strokeDasharray="5 5"
+                opacity={placedSet.has("src") && placedSet.has("p130cas") ? "0.9" : "0.5"}
+              />
+            </g>
           )}
 
           {/* 9. Placed Protein Components (rendered behind unplaced slots so slots never hide) */}
@@ -507,6 +525,7 @@ export const FocalAdhesionStage: React.FC<FocalAdhesionStageProps> = ({
               "talin",
               "paxillin",
               "fak",
+              "src",
               "vinculin",
               "p130cas",
               "zyxin",

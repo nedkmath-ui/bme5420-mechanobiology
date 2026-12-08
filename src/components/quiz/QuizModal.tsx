@@ -142,7 +142,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
               className="modal-protein-badge"
               style={{ borderColor: slot.accentColor }}
             >
-              <svg viewBox="-46 -94 92 188" className="modal-protein-svg">
+              <svg viewBox="-50 -106 100 212" className="modal-protein-svg">
                 <ProteinArt id={componentId} idPrefix="modal" />
               </svg>
             </div>

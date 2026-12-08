@@ -77,7 +77,7 @@ export const App: React.FC = () => {
         setRobotMood("happy");
         setRobotHintLabel("FINISH QUIZZES");
         setRobotMessage(
-          "All 9 pieces are placed! Click any piece marked Needs Quiz to finish up."
+          `All ${total} pieces are placed! Click any piece marked Needs Quiz to finish up.`
         );
       } else if (nextPlacedCount === 0) {
         setRobotMood("idle");

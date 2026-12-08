@@ -145,6 +145,36 @@ Lets quiz you on some FAK info.
 
 ---
 
+## 5. Src
+
+### Src — Parts List Clue
+Tyrosine kinase recruited by autophosphorylated FAK to phosphorylate downstream FA substrates.
+
+### Src — Wrong-Spot Hint
+Src docks directly onto FAK in the Integrin Signaling Layer, positioned to phosphorylate p130Cas and Paxillin.
+
+### Src — Final Results Takeaway
+Src (c-Src) binds FAK's autophosphorylated Tyr397 via its SH2 domain to form the active FAK–Src signaling complex, phosphorylating substrates such as p130Cas and Paxillin.
+
+### Src — Robot Quiz Greeting
+Let's check how Src interacts with the focal adhesion signaling complex!
+
+### Src — Question 1 (Role: Structural vs. Signaling)
+- **Question Prompt:** Is Src primarily Structural, Signaling, or Both?
+- **Correct Role (`structural` / `signaling` / `both`):** signaling
+- **Explanation (shown after answering correctly):** Src is a non-receptor tyrosine kinase that binds activated FAK and phosphorylates focal adhesion adaptors like p130Cas and Paxillin to drive downstream signaling.
+
+### Src — Question 2 (Function Multiple Choice)
+- **Question Prompt:** How is c-Src recruited and activated at focal adhesions to propagate downstream signaling?
+- **Option A:** Its SH2 domain binds autophosphorylated FAK (Tyr397), releasing autoinhibition so FAK–Src can phosphorylate p130Cas and Paxillin
+- **Option B:** It spans the plasma membrane to bind extracellular fibronectin directly
+- **Option C:** It mechanically clamps F-actin directly to the β-integrin cytoplasmic tail
+- **Option D:** It polymerizes actin monomers at the barbed end of stress fibers
+- **Correct Option (`a` / `b` / `c` / `d`):** a
+- **Explanation (shown after answering correctly):** FAK autophosphorylation at Tyr397 creates a high-affinity docking site for Src's SH2 domain, relieving Src autoinhibition so the FAK–Src complex can phosphorylate substrates including p130Cas and Paxillin.
+
+---
+
 ## 5. Talin
 
 ### Talin — Parts List Clue

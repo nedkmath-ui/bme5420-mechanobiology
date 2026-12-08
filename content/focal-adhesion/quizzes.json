@@ -83,6 +83,26 @@
       }
     },
     {
+      "componentId": "src",
+      "robotPrompt": "Let's check how Src interacts with the focal adhesion signaling complex!",
+      "roleQuestion": {
+        "prompt": "Is Src primarily Structural, Signaling, or Both?",
+        "correctRole": "signaling",
+        "explanation": "Src is a non-receptor tyrosine kinase that binds activated FAK and phosphorylates focal adhesion adaptors like p130Cas and Paxillin to drive downstream signaling."
+      },
+      "functionQuestion": {
+        "prompt": "How is c-Src recruited and activated at focal adhesions to propagate downstream signaling?",
+        "options": [
+          { "id": "a", "text": "Its SH2 domain binds autophosphorylated FAK (Tyr397), releasing autoinhibition so FAK–Src can phosphorylate p130Cas and Paxillin" },
+          { "id": "b", "text": "It spans the plasma membrane to bind extracellular fibronectin directly" },
+          { "id": "c", "text": "It mechanically clamps F-actin directly to the β-integrin cytoplasmic tail" },
+          { "id": "d", "text": "It polymerizes actin monomers at the barbed end of stress fibers" }
+        ],
+        "correctOptionId": "a",
+        "explanation": "FAK autophosphorylation at Tyr397 creates a high-affinity docking site for Src's SH2 domain, relieving Src autoinhibition so the FAK–Src complex can phosphorylate substrates including p130Cas and Paxillin."
+      }
+    },
+    {
       "componentId": "talin",
       "robotPrompt": "[PLACEHOLDER: Robot speech asking the student about Talin]",
       "roleQuestion": {
