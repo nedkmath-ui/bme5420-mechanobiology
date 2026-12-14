@@ -1,5 +1,5 @@
 {
-  "_instructions": "BME 5420 focal adhesion component copy. Keep ids, layers, and structure unchanged.",
+  "_instructions": "BME 5420 focal adhesion component copy. Keep ids, layers, and structure unchanged. Avoid assuming other proteins are already placed or leaking quiz answers in traySummary / placementHint.",
   "module": "focal-adhesion",
   "layers": [
     {
@@ -24,8 +24,8 @@
       "name": "α-integrin",
       "shortLabel": "α integrin",
       "layer": "integrin-signaling",
-      "traySummary": "Transmembrane integrin subunit that pairs with β-integrin to anchor to the ECM.",
-      "placementHint": "α-integrin spans the membrane on the left side of the integrin pair to bind fibronectin.",
+      "traySummary": "Transmembrane integrin subunit spanning the cell membrane.",
+      "placementHint": "α-integrin spans the plasma membrane on the left side of the transmembrane receptor pair.",
       "roleSummary": "α-integrin pairs with β-integrin across the plasma membrane to initiate focal adhesion anchorage, and its extracellular head domain determines specificity for particular ECM ligands such as fibronectin.",
       "recommendedStart": true
     },
@@ -34,8 +34,8 @@
       "name": "β-integrin",
       "shortLabel": "β integrin",
       "layer": "integrin-signaling",
-      "traySummary": "Transmembrane integrin subunit whose intracellular tail links to force-transduction machinery.",
-      "placementHint": "β-integrin spans the membrane on the right side of the integrin pair, directly beneath Talin.",
+      "traySummary": "Transmembrane integrin subunit with an extended intracellular tail.",
+      "placementHint": "β-integrin spans the plasma membrane on the right side of the transmembrane receptor pair.",
       "roleSummary": "β-integrin pairs with α-integrin to form the transmembrane adhesion receptor, and its cytoplasmic tail binds Talin to activate the integrin and anchor the intracellular load path.",
       "recommendedStart": true
     },
@@ -44,8 +44,8 @@
       "name": "Paxillin",
       "shortLabel": "Paxillin",
       "layer": "integrin-signaling",
-      "traySummary": "Membrane-proximal signaling scaffold near the integrin cytoplasmic tail.",
-      "placementHint": "Paxillin sits in the Integrin Signaling Layer along β-integrin's curved cytoplasmic tail, bridging β-integrin and FAK.",
+      "traySummary": "Membrane-proximal adaptor located near the inner face of the membrane.",
+      "placementHint": "Paxillin sits in the lower intracellular layer, tucked just to the right of the transmembrane receptors.",
       "roleSummary": "Paxillin is a multidomain signaling scaffold phosphorylated by FAK–Src near the integrins, recruiting adaptors and regulatory proteins to coordinate focal adhesion assembly and turnover.",
       "recommendedStart": false
     },
@@ -54,8 +54,8 @@
       "name": "FAK",
       "shortLabel": "FAK",
       "layer": "integrin-signaling",
-      "traySummary": "Cytoplasmic tyrosine kinase positioned next to Paxillin in the signaling layer.",
-      "placementHint": "FAK docks in the Integrin Signaling Layer between Paxillin and Src, to the right of β-integrin.",
+      "traySummary": "Cytoplasmic focal adhesion protein positioned near the inner membrane face.",
+      "placementHint": "FAK sits in the lower intracellular layer near the membrane, toward the middle-right of the adhesion.",
       "roleSummary": "Focal Adhesion Kinase (FAK) autophosphorylates at Tyr397 upon integrin clustering and acts as both a tyrosine kinase and a scaffolding hub that recruits Src to drive downstream signaling.",
       "recommendedStart": false
     },
@@ -64,8 +64,8 @@
       "name": "Src",
       "shortLabel": "Src",
       "layer": "integrin-signaling",
-      "traySummary": "Non-receptor tyrosine kinase that complexes with activated FAK.",
-      "placementHint": "Src docks directly onto FAK in the Integrin Signaling Layer, positioned to phosphorylate p130Cas and Paxillin.",
+      "traySummary": "Cytoplasmic focal adhesion protein found on the right side near the membrane.",
+      "placementHint": "Src sits on the far right of the lower intracellular layer near the plasma membrane.",
       "roleSummary": "Src (c-Src) binds FAK's autophosphorylated Tyr397 via its SH2 domain to form the active FAK–Src signaling complex, converting mechanical cues into biochemical phosphorylation of substrates such as p130Cas and Paxillin.",
       "recommendedStart": false
     },
@@ -74,8 +74,8 @@
       "name": "Talin",
       "shortLabel": "Talin",
       "layer": "force-transduction",
-      "traySummary": "Elongated mechanosensitive linker spanning from β-integrin toward F-actin.",
-      "placementHint": "Talin spans the Force Transduction Layer directly above β-integrin, connecting the membrane to F-actin.",
+      "traySummary": "Large, elongated intracellular protein spanning the middle of the adhesion.",
+      "placementHint": "Talin spans vertically across the middle layer, reaching from the inner membrane region up toward the actin filaments.",
       "roleSummary": "Talin bridges the β-integrin cytoplasmic tail to F-actin, carrying mechanical load while dynamically activating integrins and unfolding its helical rod bundles under tension to expose cryptic Vinculin-binding sites.",
       "recommendedStart": false
     },
@@ -84,8 +84,8 @@
       "name": "Vinculin",
       "shortLabel": "Vinculin",
       "layer": "force-transduction",
-      "traySummary": "Tension-recruited reinforcement linker adjacent to Talin and F-actin.",
-      "placementHint": "Vinculin sits in the Force Transduction Layer beside Talin's rod, ready to reinforce the link to F-actin under tension.",
+      "traySummary": "Elongated intracellular protein located in the middle layer of the adhesion.",
+      "placementHint": "Vinculin sits in the middle layer of the focal adhesion, just to the right of the tall central vertical slot.",
       "roleSummary": "Vinculin binds force-exposed cryptic sites on unfolded Talin and engages F-actin simultaneously, adding a parallel mechanical bridge that reinforces the focal adhesion under load.",
       "recommendedStart": false
     },
@@ -94,8 +94,8 @@
       "name": "p130Cas",
       "shortLabel": "p130Cas",
       "layer": "force-transduction",
-      "traySummary": "Mechanosensitive signaling adaptor positioned near the FAK–Src complex.",
-      "placementHint": "p130Cas sits in the right side of the Force Transduction Layer, above Src so it can be phosphorylated when stretched.",
+      "traySummary": "Compact intracellular protein located on the right side of the middle layer.",
+      "placementHint": "p130Cas sits on the far right of the middle layer, above the lower membrane-proximal slots.",
       "roleSummary": "p130Cas is a mechanosensitive signaling adaptor whose accordion-like substrate domain unfolds under mechanical stretch, exposing buried tyrosine residues for phosphorylation by Src-family kinases.",
       "recommendedStart": false,
       "mechanosensitive": true
@@ -105,8 +105,8 @@
       "name": "Zyxin",
       "shortLabel": "Zyxin",
       "layer": "actin-regulatory",
-      "traySummary": "Strain-responsive actin-regulatory protein localized along stress fibers.",
-      "placementHint": "Zyxin sits in the Actin Regulatory Layer along the left side of the F-actin bundle, where it coordinates stress-fiber repair.",
+      "traySummary": "Upper-layer focal adhesion protein associated with cytoskeletal filaments.",
+      "placementHint": "Zyxin sits near the top of the diagram along the left side of the actin filament bundle.",
       "roleSummary": "Zyxin is a mechanosensitive scaffolding and signaling protein recruited to strained actin filaments, where it recruits partners such as VASP and α-actinin to repair and remodel the cytoskeleton.",
       "recommendedStart": false
     },
@@ -115,8 +115,8 @@
       "name": "VASP",
       "shortLabel": "VASP",
       "layer": "actin-regulatory",
-      "traySummary": "Actin-regulatory protein positioned near Zyxin at F-actin filament ends.",
-      "placementHint": "VASP sits in the Actin Regulatory Layer right beside F-actin and Zyxin to guide filament growth.",
+      "traySummary": "Upper-layer focal adhesion protein located near the actin filament bundle.",
+      "placementHint": "VASP sits near the top of the diagram along the right side of the actin filament bundle.",
       "roleSummary": "VASP (vasodilator-stimulated phosphoprotein) binds growing F-actin barbed ends to deliver actin monomers and antagonize capping proteins, supporting cytoskeletal remodeling and adhesion stability.",
       "recommendedStart": false
     }
